@@ -1,71 +1,10 @@
 "use client";
 
-import { useSimulation } from '@/context/SimulationContext';
 import { AlertCircle, Brain } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { buildPonneriFeatureVector } from '@/lib/featureMapper';
+import { usePassagePrediction, type Recording } from './usePassagePrediction';
 
-type ShapData = {
-  status: string;
-  message?: string;
-  prediction?: number;
-  probability?: number;
-  expected_value?: number;
-  base_value?: number;
-  shap_values?: Record<string, number>;
-  contributions?: { feature: string; value: number; contribution: number }[];
-  model_name?: string;
-  global_importance?: Record<string, number>;
-};
-
-export function ShapExplanation() {
-  const { currentData } = useSimulation();
-  const [shapData, setShapData] = useState<ShapData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [modelInfo, setModelInfo] = useState<any>(null);
-
-  useEffect(() => {
-    async function fetchExplanation() {
-      if (!currentData) return;
-      try {
-        const infoRes = await fetch('/api/model-info');
-        const info = await infoRes.json();
-        setModelInfo(info);
-        
-        let payloadFeatures: Record<string, number> = {};
-        
-        if (info.trained && info.features) {
-          payloadFeatures = buildPonneriFeatureVector(currentData, info.baseline, info.features);
-        } else {
-          const numericFeatures: Record<string, number> = {};
-          for (const [key, value] of Object.entries(currentData)) {
-            if (typeof value === 'number') {
-              numericFeatures[key] = value;
-            }
-          }
-          payloadFeatures = numericFeatures;
-        }
-
-        const res = await fetch('/api/explanation', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            features: payloadFeatures
-          }),
-        });
-        const data = await res.json();
-        setShapData(data);
-      } catch (error) {
-        console.error("Failed to fetch SHAP explanation:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchExplanation();
-  }, [currentData]);
+export function ShapExplanation({ recording }: { recording?: Recording }) {
+  const { prediction: shapData, loading } = usePassagePrediction(recording);
 
   if (loading) {
     return <div className="animate-pulse bg-[#F5F7FA] h-48 rounded-xl border border-[#E2E8F0]"></div>;
@@ -100,8 +39,8 @@ export function ShapExplanation() {
   // Top 10 by absolute contribution
   const sortedFeatures = contributions.slice(0, 10);
 
-  const predictionText = shapData.prediction === 1 ? 'VIBRATION ANOMALY' : 'AMBIENT NORMAL';
-  const confidence = shapData.probability !== undefined ? `${(shapData.probability * 100).toFixed(1)}%` : 'N/A';
+  const predictionText = shapData.prediction === 1 ? 'TRAIN PASSAGE' : 'AMBIENT';
+  const confidence = shapData.probability != null ? `${(shapData.probability * 100).toFixed(1)}%` : 'N/A';
 
   return (
     <div className="bg-white rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#E2E8F0] mt-6">
@@ -118,7 +57,7 @@ export function ShapExplanation() {
 
       <div className="mb-6 text-xs font-bold flex justify-between bg-gray-50 p-4 rounded-lg border border-gray-200">
          <span className="text-gray-500 uppercase tracking-wider">Prediction: <span className={shapData.prediction === 1 ? "text-red-600 ml-1" : "text-green-600 ml-1"}>{predictionText}</span></span>
-         <span className="text-gray-500 uppercase tracking-wider">Confidence: <span className="text-gray-800 ml-1">{confidence}</span></span>
+         <span className="text-gray-500 uppercase tracking-wider">Passage score: <span className="text-gray-800 ml-1">{confidence}</span></span>
       </div>
 
       <div className="mb-4">
@@ -126,8 +65,8 @@ export function ShapExplanation() {
           SHAP FEATURE CONTRIBUTIONS
         </h4>
         <p className="text-[9px] text-[#64748B] font-medium italic">
-          Positive contribution &rarr; pushes toward predicted anomaly class<br/>
-          Negative contribution &rarr; pushes away from predicted anomaly class
+          Positive contribution &rarr; pushes toward train passage<br/>
+          Negative contribution &rarr; pushes away from train passage
         </p>
       </div>
 
@@ -148,7 +87,7 @@ export function ShapExplanation() {
                    <div 
                       className={`absolute h-full rounded-full ${isPositive ? 'bg-red-500' : 'bg-green-500'}`}
                       style={{
-                         width: `${Math.min(Math.abs(numVal) * 40, 50)}%`, // Rough scaling for UI 
+                         width: `${50 * Math.abs(numVal) / (Math.abs(sortedFeatures[0].contribution) || 1)}%`,
                          [isPositive ? 'left' : 'right']: '50%'
                       }}
                    ></div>
@@ -163,15 +102,15 @@ export function ShapExplanation() {
       </div>
 
       <div className="pt-4 border-t border-[#E2E8F0] flex justify-between text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
-         <span>Base value: {shapData.expected_value !== undefined ? shapData.expected_value.toFixed(4) : shapData.base_value?.toFixed(4)}</span>
-         <span>Model: {shapData.model_name || modelInfo?.model}</span>
+         <span>Base value: {shapData.base_value?.toFixed(4)}</span>
+         <span>Model: {shapData.model_name}</span>
       </div>
 
       {/* Debug State */}
       <div className="mt-6 p-3 bg-slate-50 border border-slate-200 rounded-lg text-[10px] text-slate-500 font-mono flex flex-wrap gap-x-4 gap-y-2">
          <span><strong className="text-slate-700">SHAP STATUS:</strong> CONNECTED</span>
-         <span><strong className="text-slate-700">Features:</strong> {modelInfo?.features?.length || 24}</span>
-         <span><strong className="text-slate-700">Explainer:</strong> LinearExplainer</span>
+         <span><strong className="text-slate-700">Features:</strong> {contributions.length}</span>
+         <span><strong className="text-slate-700">Units:</strong> {shapData.contribution_units}</span>
          <span><strong className="text-slate-700">Explanation:</strong> Local</span>
       </div>
     </div>

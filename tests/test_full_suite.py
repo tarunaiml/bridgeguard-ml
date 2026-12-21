@@ -62,14 +62,57 @@ class TestDatasetAndFeatures(unittest.TestCase):
             self.assertIn(f"{ch}_peak", feat_df.columns)
             self.assertIn(f"{ch}_var", feat_df.columns)
 
-class TestLeakageSafeSplit(unittest.TestCase):
-    def test_non_overlapping_time_windows(self):
-        train_windows = set(range(0, 33)) # 0 to 32
-        test_windows = set(range(33, 53))  # 33 to 52
-        
-        # Intersection must be strictly empty
-        intersection = train_windows.intersection(test_windows)
-        self.assertEqual(len(intersection), 0, "Train and Test window indices must be strictly disjoint to prevent data leakage")
+class TestPipelineGuards(unittest.TestCase):
+    def test_selection_does_not_use_test_windows(self):
+        from train import select_model
+        from sklearn.dummy import DummyClassifier
+        candidates = {str(c): {"model": DummyClassifier(strategy="constant", constant=c)}
+                      for c in (0, 1)}
+        w = np.arange(33)
+        winner, scores = select_model(candidates, w[:, None], (w >= 27).astype(int), w)
+        self.assertEqual(winner, "1")
+        self.assertEqual(len(scores["1"]["fold_f1"]), 3)
+        with self.assertRaises(ValueError):
+            select_model(candidates, w[:, None], (w >= 27).astype(int), w + 33)
+
+    def test_reject_bad_channels_and_timestamps(self):
+        frame = pd.DataFrame({"Time (s)": [0, 1], **{c: [1., 2.] for c in CORE_CHANNELS}})
+        for bad in (frame.drop(columns=CORE_CHANNELS[0]), frame.iloc[::-1],
+                    frame.assign(A1_Acc_1_Y=np.nan)):
+            with self.assertRaises(ValueError):
+                extract_features_from_dataframe(bad, min_samples=1)
+
+    def test_recorded_replay_matches_evaluation(self):
+        with open("src/lib/ponneriReplay.json") as f:
+            rows = json.load(f)
+        self.assertEqual([row["second"] for row in rows], list(range(33, 53)))
+        matrix = np.zeros((2, 2), dtype=int)
+        client = app.test_client()
+        for row in rows:
+            self.assertEqual(row["label"], int(row["second"] < 38))
+            result = client.post("/api/explain", json={"features": row["features"]}).get_json()
+            self.assertEqual(result["imputed_features"], [])
+            matrix[row["label"], result["prediction"]] += 1
+        meta = client.get("/api/model-info").get_json()
+        self.assertEqual(matrix.tolist(), meta["all_results"][meta["model"]]["Confusion_Matrix"])
+
+    def test_invalid_payloads(self):
+        for payload in (None, [], {}, {"bad": 1}, {"A1_Acc_1_Y_rms": True},
+                        {"A1_Acc_1_Y_rms": "3"}, {"A1_Acc_1_Y_rms": -1},
+                        {"A1_Acc_1_Y_rms": float("inf")}):
+            response = app.test_client().post("/api/explain", json={"features": payload})
+            self.assertEqual(response.status_code, 400)
+
+    def test_partial_input_and_additivity(self):
+        data = app.test_client().post("/api/explain", json={
+            "features": {"A1_Acc_1_Y_rms": 0.005}}).get_json()
+        self.assertEqual(len(data["imputed_features"]), 23)
+        for item in data["contributions"]:
+            if item["feature"] in data["imputed_features"]:
+                self.assertEqual(item["value"], 0)
+        score = data["base_value"] + sum(x["contribution"] for x in data["contributions"])
+        self.assertAlmostEqual(1 / (1 + np.exp(-score)), data["probability"])
+
 
 class TestMultiModelEvaluation(unittest.TestCase):
     def setUp(self):

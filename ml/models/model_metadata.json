@@ -2,7 +2,43 @@
   "dataset": "Ponneri Bridge - Local Train",
   "task": "Operational State Detection (Dynamic Passage Anomaly)",
   "selected_model": "Logistic Regression",
-  "selection_rationale": "Selected Logistic Regression with F1-score 1.0000. It demonstrates 100% precision and recall on the held-out real-world test set while maintaining exact, closed-form SHAP LinearExplainer explainability without stochastic sampling approximation error.",
+  "validation": {
+    "Logistic Regression": {
+      "fold_f1": [
+        1.0,
+        1.0,
+        0.6666666666666666
+      ],
+      "mean_f1": 0.8888888888888888
+    },
+    "Decision Tree": {
+      "fold_f1": [
+        0.6666666666666666,
+        1.0,
+        1.0
+      ],
+      "mean_f1": 0.8888888888888888
+    },
+    "Random Forest": {
+      "fold_f1": [
+        0.6666666666666666,
+        1.0,
+        1.0
+      ],
+      "mean_f1": 0.8888888888888888
+    },
+    "Support Vector Machine": {
+      "fold_f1": [
+        0.6666666666666666,
+        1.0,
+        1.0
+      ],
+      "mean_f1": 0.8888888888888888
+    }
+  },
+  "label_source": "Ponneri passage at 27 <= time < 38 seconds",
+  "test_passage_windows": 5,
+  "selection_rationale": "Logistic Regression had the highest mean training-block validation F1 (0.889, ties resolved by candidate order). Test F1 was 1.000 on 20 windows from the same passage. Labels come from timing. Structural damage and other crossings were not evaluated.",
   "feature_names": [
     "A1_Acc_1_Y_rms",
     "A1_Acc_1_Y_peak",
@@ -109,8 +145,8 @@
           5
         ]
       ],
-      "Training_Time_ms": 49.61,
-      "Inference_Time_ms": 0.0
+      "Training_Time_ms": 39.39,
+      "Inference_Time_ms": 0.222
     },
     "Decision Tree": {
       "Accuracy": 0.95,
@@ -128,7 +164,7 @@
         ]
       ],
       "Training_Time_ms": 1.0,
-      "Inference_Time_ms": 0.0
+      "Inference_Time_ms": 0.173
     },
     "Random Forest": {
       "Accuracy": 1.0,
@@ -145,8 +181,8 @@
           5
         ]
       ],
-      "Training_Time_ms": 66.57,
-      "Inference_Time_ms": 4.118
+      "Training_Time_ms": 87.63,
+      "Inference_Time_ms": 3.272
     },
     "Support Vector Machine": {
       "Accuracy": 1.0,
@@ -163,8 +199,8 @@
           5
         ]
       ],
-      "Training_Time_ms": 1.93,
-      "Inference_Time_ms": 0.0
+      "Training_Time_ms": 0.68,
+      "Inference_Time_ms": 0.124
     },
     "Isolation Forest (Unsupervised Benchmark)": {
       "Accuracy": 0.6,
@@ -181,8 +217,8 @@
           5
         ]
       ],
-      "Training_Time_ms": 15.0,
-      "Inference_Time_ms": 1.0
+      "Training_Time_ms": 76.29,
+      "Inference_Time_ms": 3.608
     }
   },
   "candidate_models_detailed": {
@@ -201,8 +237,8 @@
           5
         ]
       ],
-      "training_time_ms": 49.61,
-      "inference_time_ms": 0.0,
+      "training_time_ms": 39.39,
+      "inference_time_ms": 0.222,
       "family": "Linear Model",
       "hyperparameters": {
         "penalty": "l2",
@@ -227,7 +263,7 @@
         ]
       ],
       "training_time_ms": 1.0,
-      "inference_time_ms": 0.0,
+      "inference_time_ms": 0.173,
       "family": "Tree-based",
       "hyperparameters": {
         "max_depth": 5,
@@ -250,8 +286,8 @@
           5
         ]
       ],
-      "training_time_ms": 66.57,
-      "inference_time_ms": 4.118,
+      "training_time_ms": 87.63,
+      "inference_time_ms": 3.272,
       "family": "Ensemble (Bagging)",
       "hyperparameters": {
         "n_estimators": 100,
@@ -274,12 +310,11 @@
           5
         ]
       ],
-      "training_time_ms": 1.93,
-      "inference_time_ms": 0.0,
+      "training_time_ms": 0.68,
+      "inference_time_ms": 0.124,
       "family": "Kernel Method",
       "hyperparameters": {
         "kernel": "linear",
-        "probability": true,
         "random_state": 42
       }
     },
@@ -298,8 +333,8 @@
           5
         ]
       ],
-      "training_time_ms": 15.0,
-      "inference_time_ms": 1.0,
+      "training_time_ms": 76.29,
+      "inference_time_ms": 3.608,
       "family": "Unsupervised Anomaly Detection",
       "hyperparameters": {
         "contamination": 0.2,

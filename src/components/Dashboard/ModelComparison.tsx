@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Cpu, CheckCircle2, ShieldCheck, Clock, Layers } from "lucide-react";
+import { Cpu, CheckCircle2, ShieldCheck } from "lucide-react";
 
 type ModelMetrics = {
   Accuracy: number;
@@ -22,6 +22,7 @@ type ComparisonData = {
   test_samples?: number;
   selected_model?: string;
   selection_rationale?: string;
+  validation?: Record<string, { mean_f1: number }>;
   summary_table?: Record<string, ModelMetrics>;
 };
 
@@ -51,6 +52,10 @@ export function ModelComparison() {
     );
   }
 
+  if (!data?.summary_table || data.status !== "ok") {
+    return <p role="status" className="rounded-xl bg-white p-6 text-sm text-slate-600">Model comparison unavailable.</p>;
+  }
+
   const models = data?.summary_table || {};
   const selectedModel = data?.selected_model;
 
@@ -64,7 +69,7 @@ export function ModelComparison() {
           </h3>
         </div>
         <span className="text-[10px] font-bold uppercase tracking-widest bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded w-fit">
-          Held-out Real Test Set
+          Single recording
         </span>
       </div>
 
@@ -76,7 +81,7 @@ export function ModelComparison() {
           <strong className="text-slate-900">Validation Protocol:</strong> {data?.split_method || "Strict time-based non-overlapping split (Train w<=32, Held-out Test w>32)"}
           {" · "}
           <span className="text-slate-500 font-mono">
-            Train: {data?.train_samples ?? 33} windows, Test: {data?.test_samples ?? 20} windows
+            Train: {data?.train_samples ?? "—"} windows, Test: {data?.test_samples ?? "—"} windows
           </span>
         </p>
       </div>
@@ -90,7 +95,8 @@ export function ModelComparison() {
               <th className="px-4 py-3 text-right">Accuracy</th>
               <th className="px-4 py-3 text-right">Precision</th>
               <th className="px-4 py-3 text-right">Recall</th>
-              <th className="px-4 py-3 text-right">F1 Score</th>
+              <th className="px-4 py-3 text-right">Validation F1</th>
+              <th className="px-4 py-3 text-right">Test F1</th>
               <th className="px-4 py-3 text-right">Train (ms)</th>
               <th className="px-4 py-3 text-right">Infer (ms)</th>
               <th className="px-4 py-3 text-center">Status</th>
@@ -111,6 +117,9 @@ export function ModelComparison() {
                   <td className="px-4 py-3.5 text-right font-mono">{(m.Accuracy * 100).toFixed(1)}%</td>
                   <td className="px-4 py-3.5 text-right font-mono">{(m.Precision * 100).toFixed(1)}%</td>
                   <td className="px-4 py-3.5 text-right font-mono">{(m.Recall * 100).toFixed(1)}%</td>
+                  <td className="px-4 py-3.5 text-right font-mono">
+                    {data.validation?.[name]?.mean_f1.toFixed(4) ?? "—"}
+                  </td>
                   <td className="px-4 py-3.5 text-right font-mono font-bold text-blue-700">
                     {m.F1.toFixed(4)}
                   </td>
@@ -149,7 +158,7 @@ export function ModelComparison() {
 
       {/* Honest Limitation / Notice */}
       <div className="text-[11px] text-slate-500 leading-relaxed border-t border-slate-100 pt-3">
-        * Evaluation was strictly conducted on real held-out time-windows without data leakage. Synthetic observations are never included in the test set.
+        Validation F1 averages three folds within training. Accuracy, precision, recall and test F1 use later windows from the same crossing. Isolation Forest serves as a benchmark only.
       </div>
     </div>
   );

@@ -13,7 +13,7 @@ export default function MethodologyPage() {
             Structural Health Monitoring (SHM)
           </h3>
           <p className="text-sm">
-            BridgeGuard ML implements a data-driven Structural Health Monitoring (SHM) methodology. Rather than relying solely on periodic manual inspections, this system utilizes continuous IoT sensor data to estimate structural integrity. The prototype simulates conditions to validate the ML pipeline before hardware deployment.
+            BridgeGuard ML compares published measurements from two Chambal Railway Bridge piers and classifies train passage on Ponneri Bridge. The simulated health score is a separate illustration.
           </p>
         </section>
 
@@ -35,10 +35,10 @@ export default function MethodologyPage() {
             Machine Learning Pipeline
           </h3>
           <p className="text-sm mb-4">
-            The project proposes a <strong className="text-slate-950">Random Forest Classifier</strong> for condition assessment. Random Forests are robust against overfitting and provide feature importance metrics, making them ideal for interpreting physical sensor data.
+            The Ponneri classifier uses logistic regression with 24 vibration features. The separate Chambal experiment fits a shallow tree to five modal frequencies per pier.
           </p>
           <p className="text-sm">
-            Currently, the dashboard utilizes a deterministic prototype scoring engine mapping simulated physical changes to health scores. This will be replaced by the trained Random Forest model in the final phase.
+            Only one cracked and one undamaged pier were available. The fitted split has no independent validation and cannot establish structural safety.
           </p>
         </section>
 

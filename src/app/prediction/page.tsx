@@ -1,5 +1,6 @@
-import { PredictionCard } from "@/components/Dashboard/PredictionCard";
-import { ShapExplanation } from "@/components/Dashboard/ShapExplanation";
+import { FieldEvidence } from "@/components/Dashboard/FieldEvidence";
+import { ChambalStudy } from "@/components/Dashboard/ChambalStudy";
+import { PassageExplorer } from "@/components/Dashboard/PassageExplorer";
 import { ModelComparison } from "@/components/Dashboard/ModelComparison";
 import { ScenarioCoverage } from "@/components/Dashboard/ScenarioCoverage";
 import { PageIntro } from "@/components/Layout/PageIntro";
@@ -7,14 +8,16 @@ import { PageIntro } from "@/components/Layout/PageIntro";
 export default function PredictionPage() {
   return (
     <div className="mx-auto max-w-[1100px] space-y-6 pb-12">
-      <PageIntro eyebrow="Model output" title="Condition prediction & Multi-Model Evaluation" description="Genuine model evaluation results, held-out real test set metrics, scenario matrix coverage, and SHAP feature-level explanations." />
-      <PredictionCard />
-      <ShapExplanation />
+      <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Review historical inspections, compare measured pier frequencies at Chambal and replay train passage at Ponneri." />
+      <FieldEvidence />
+      <ChambalStudy />
+      <h2 className="text-lg font-semibold text-slate-950">Ponneri Bridge · Train passage detection</h2>
+      <PassageExplorer />
       <ModelComparison />
       <ScenarioCoverage />
       
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h3 className="mb-6 text-sm font-semibold text-slate-950">Prototype health-score bands</h3>
+        <h3 className="mb-6 text-sm font-semibold text-slate-950">Simulation rules for health scores (separate from the classifier)</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="rounded-xl border border-slate-200 border-t-4 border-t-emerald-500 bg-white p-5">
             <div className="font-bold tracking-wide text-emerald-700">HEALTHY</div><div className="mt-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">Score: 76–100</div><div className="mt-3 text-xs text-slate-600">Routine operational state with baseline vibration.</div>

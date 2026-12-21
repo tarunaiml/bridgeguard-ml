@@ -1,4 +1,6 @@
 import os
+import math
+from functools import lru_cache
 import json
 import sqlite3
 import joblib
@@ -18,12 +20,18 @@ def get_model_path(filename):
 def get_db_path():
     return os.path.join(BASE_DIR, "bridgeguard.db")
 
+@lru_cache(maxsize=1)
+def _cached_model(path, modified):
+    return joblib.load(path)
+
+
 def load_model():
     path = get_model_path("selected_model.pkl")
     if os.path.exists(path):
-        return joblib.load(path)
+        return _cached_model(path, os.stat(path).st_mtime_ns)
     return None
 
+@lru_cache(maxsize=1)
 def get_or_create_explainer(model):
     try:
         import shap
@@ -48,26 +56,28 @@ def generate_local_explanation(features, feature_names):
     if model is None:
         return {"status": "NOT_TRAINED", "message": "SHAP READY — WAITING FOR TRAINED MODEL"}
         
-    explainer = get_or_create_explainer(model)
-    if explainer is None:
-        return {"status": "ERROR", "message": "Could not create SHAP explainer or SHAP not installed."}
+
         
     try:
         features_arr = np.array(features)
         prediction = int(model.predict(features_arr)[0])
         probability = float(model.predict_proba(features_arr)[0][1]) if hasattr(model, "predict_proba") else None
         
-        shap_values = explainer.shap_values(features_arr)
-        
-        if isinstance(shap_values, list):
-            shap_vals = shap_values[1][0] if len(shap_values) > 1 else shap_values[0][0]
+        if hasattr(model, "coef_"):
+            # Exact additive SHAP for a linear score against the normalized ambient mean.
+            shap_vals = features_arr[0] * model.coef_[0]
+            base_value = model.intercept_[0]
+            units = "log odds" if type(model).__name__ == "LogisticRegression" else "margin"
         else:
-            shap_vals = shap_values[0]
-            
-        base_value = explainer.expected_value
-        if isinstance(base_value, (list, tuple)):
-            base_value = base_value[1] if len(base_value) > 1 else base_value[0]
-            
+            explainer = get_or_create_explainer(model)
+            values = np.asarray(explainer.shap_values(features_arr))
+            # Older SHAP returns a list per class, newer releases put classes last.
+            shap_vals = values[1, 0] if values.shape[0] == 2 else values[0, :, 1]
+            base_value = np.asarray(explainer.expected_value).ravel()[1]
+            units = "probability"
+        if not np.isfinite(shap_vals).all():
+            raise ValueError("Non-finite contributions")
+
         contributions = []
         for i, name in enumerate(feature_names):
             contributions.append({
@@ -83,6 +93,7 @@ def generate_local_explanation(features, feature_names):
             "prediction": prediction,
             "probability": probability,
             "base_value": float(base_value),
+            "contribution_units": units,
             "contributions": contributions,
             "model_name": type(model).__name__
         }
@@ -135,6 +146,8 @@ def models_comparison():
             "status": "ok",
             "dataset": meta.get("dataset"),
             "task": meta.get("task"),
+            "validation": meta.get("validation"),
+            "label_source": meta.get("label_source"),
             "split_method": meta.get("split_method"),
             "train_samples": meta.get("train_samples"),
             "test_samples": meta.get("test_samples"),
@@ -181,7 +194,7 @@ def scenarios_coverage():
                     "synthetic_data_scenarios": syn_cnt,
                     "both_real_and_synthetic": both_cnt,
                     "uncalibrated_insufficient_evidence": uncal_cnt,
-                    "calibrated_percentage": round(((total - uncal_cnt) / total) * 100, 1)
+                    "calibrated_percentage": round(((total - uncal_cnt) / total) * 100, 1) if total else 0.0
                 },
                 "scenarios": scenarios
             })
@@ -238,12 +251,11 @@ def datasets_provenance():
 
 @app.route('/api/explain', methods=['POST'])
 def explain():
-    data = request.json
-    if not data or 'features' not in data:
-        return jsonify({"status": "ERROR", "message": "Missing features in request"})
-        
-    current_sensor_data = data.get('features')
-    
+    data = request.get_json(silent=True)
+    current_sensor_data = data.get("features") if isinstance(data, dict) else None
+    if not isinstance(current_sensor_data, dict) or not current_sensor_data:
+        return jsonify(status="ERROR", message="Expected a nonempty features object"), 400
+
     metadata_path = get_model_path("model_metadata.json")
     if not os.path.exists(metadata_path):
         return jsonify({"status": "NOT_TRAINED", "message": "SHAP READY — WAITING FOR TRAINED MODEL"})
@@ -255,19 +267,34 @@ def explain():
     baseline_std = meta.get("baseline", {}).get("std", {})
     feature_names = meta.get("feature_names", [])
     
-    feature_vector = []
-    for fn in feature_names:
-        val = current_sensor_data.get(fn, 0.0)
-        mean_val = baseline_mean.get(fn, 0.0)
-        std_val = baseline_std.get(fn, 1e-6)
-        normalized_val = (val - mean_val) / std_val
-        feature_vector.append(normalized_val)
-        
-    features_array = [feature_vector]
-    explanation = generate_local_explanation(features_array, feature_names)
-    
-    return jsonify(explanation)
+    unknown = sorted(set(current_sensor_data) - set(feature_names))
+    if unknown:
+        return jsonify(status="ERROR", message="Unknown features", unknown=unknown), 400
+    vector = []
+    imputed = []
+    for name in feature_names:
+        mean, std = baseline_mean.get(name), baseline_std.get(name)
+        if mean is None or std is None or not math.isfinite(mean) or not math.isfinite(std) or std <= 0:
+            return jsonify(status="ERROR", message="Invalid model baseline"), 503
+        if name not in current_sensor_data:
+            imputed.append(name)
+            vector.append(0.0)
+            continue
+        value = current_sensor_data[name]
+        try:
+            if type(value) not in (float, int) or not math.isfinite(value) or value < 0:
+                raise ValueError
+            z = (value - mean) / std
+            if not math.isfinite(z):
+                raise ValueError
+        except (ValueError, OverflowError):
+            return jsonify(status="ERROR", message=f"Invalid measurement for {name}"), 400
+        vector.append(z)
+
+    explanation = generate_local_explanation([vector], feature_names)
+    explanation["imputed_features"] = imputed
+    return jsonify(explanation), 200 if explanation["status"] == "EXPLAINABILITY_READY" else 503
 
 # Expose app for Vercel zero-config Python deployment
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(port=5000)

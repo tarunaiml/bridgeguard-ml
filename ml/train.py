@@ -6,7 +6,8 @@ Trains and compares candidate ML models with leakage-safe validation and model s
 import os
 import json
 import time
-import shutil
+from pathlib import Path
+from sklearn.base import clone
 import joblib
 import numpy as np
 import pandas as pd
@@ -18,17 +19,36 @@ from sklearn.svm import SVC
 
 from features import extract_features_from_dataframe, compute_healthy_baseline, normalize_features, CORE_CHANNELS
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def select_model(candidates, X, y, windows):
+    """Hold out paired two-second ambient and passage blocks within training.
+    Baseline windows 0..20 stay in every fit. Ties follow declaration order.
+    """
+    scores = {}
+    if np.any(windows > 32) or not set(range(21, 33)).issubset(windows):
+        raise ValueError("Selection requires all windows 21 through 32")
+    for name, info in candidates.items():
+        folds = []
+        for start in (21, 23, 25):
+            valid = np.isin(windows, [start, start + 1, start + 6, start + 7])
+            model = clone(info["model"]).fit(X[~valid], y[~valid])
+            folds.append(float(f1_score(y[valid], model.predict(X[valid]), zero_division=0)))
+        scores[name] = {"fold_f1": folds, "mean_f1": float(np.mean(folds))}
+    return max(scores, key=lambda name: scores[name]["mean_f1"]), scores
+
+
 def run_training_pipeline(dataset_path=None):
     if dataset_path is None:
-        dataset_path = "ml/data/Vibration data - Ponneri Bridge - Local Train 8 am/8 am local train.XLSX"
+        dataset_path = ROOT / "ml/data/Vibration data - Ponneri Bridge - Local Train 8 am/8 am local train.XLSX"
         
     print(f"[1/5] Loading verified dataset: {dataset_path}")
     if not os.path.exists(dataset_path):
         raise FileNotFoundError(f"Dataset file not found at {dataset_path}")
         
     df = pd.read_excel(dataset_path)
-    df.columns = [c.strip() for c in df.columns]
-    df = df.dropna(subset=['Time (s)'])
+
     
     print(f"[2/5] Extracting windowed vibration features (600 Hz sampling rate)...")
     features_df, labels, windows = extract_features_from_dataframe(df, window_seconds=1.0, sampling_rate_hz=600.0)
@@ -77,27 +97,28 @@ def run_training_pipeline(dataset_path=None):
             "hyperparameters": {"n_estimators": 100, "max_depth": 5, "random_state": 42}
         },
         "Support Vector Machine": {
-            "model": SVC(kernel='linear', probability=True, random_state=42),
+            "model": SVC(kernel='linear', random_state=42),
             "family": "Kernel Method",
-            "hyperparameters": {"kernel": "linear", "probability": True, "random_state": 42}
+            "hyperparameters": {"kernel": "linear", "random_state": 42}
         }
     }
     
     results = {}
-    best_f1 = -1.0
-    best_name = None
-    best_model_obj = None
-    
+    if len(np.unique(y_test)) != 2:
+        raise ValueError("Evaluation needs both passage and ambient test windows")
+    best_name, validation = select_model(candidate_models, X_train, y_train, windows[train_mask])
+    best_model_obj = candidate_models[best_name]["model"]
+
     for name, info in candidate_models.items():
         clf = info["model"]
         
-        t0 = time.time()
+        t0 = time.perf_counter()
         clf.fit(X_train, y_train)
-        train_time_ms = (time.time() - t0) * 1000.0
+        train_time_ms = (time.perf_counter() - t0) * 1000.0
         
-        t0 = time.time()
+        t0 = time.perf_counter()
         preds = clf.predict(X_test)
-        infer_time_ms = (time.time() - t0) * 1000.0
+        infer_time_ms = (time.perf_counter() - t0) * 1000.0
         
         acc = float(accuracy_score(y_test, preds))
         prec = float(precision_score(y_test, preds, zero_division=0))
@@ -119,37 +140,34 @@ def run_training_pipeline(dataset_path=None):
         
         print(f"      {name:24s} | F1: {f1:.4f} | Acc: {acc:.4f} | Prec: {prec:.4f} | Rec: {rec:.4f} | Train: {train_time_ms:.1f}ms")
         
-        # Model selection: Best F1 score; if tied, prefer highest interpretability / linear explainability
-        if f1 > best_f1:
-            best_f1 = f1
-            best_name = name
-            best_model_obj = clf
-        elif abs(f1 - best_f1) < 1e-5 and name == "Logistic Regression":
-            best_name = name
-            best_model_obj = clf
-            
     # Unsupervised benchmark (Isolation Forest)
     iso_forest = IsolationForest(contamination=0.2, random_state=42)
+    t0 = time.perf_counter()
     iso_forest.fit(X_train[y_train == 0])
+    fit_ms = (time.perf_counter() - t0) * 1000
+    t0 = time.perf_counter()
     iso_preds = np.where(iso_forest.predict(X_test) == -1, 1, 0)
+    predict_ms = (time.perf_counter() - t0) * 1000
     results["Isolation Forest (Unsupervised Benchmark)"] = {
         "accuracy": float(accuracy_score(y_test, iso_preds)),
         "precision": float(precision_score(y_test, iso_preds, zero_division=0)),
         "recall": float(recall_score(y_test, iso_preds, zero_division=0)),
         "f1_score": float(f1_score(y_test, iso_preds, zero_division=0)),
         "confusion_matrix": confusion_matrix(y_test, iso_preds).tolist(),
-        "training_time_ms": 15.0,
-        "inference_time_ms": 1.0,
+        "training_time_ms": round(fit_ms, 2),
+        "inference_time_ms": round(predict_ms, 3),
         "family": "Unsupervised Anomaly Detection",
         "hyperparameters": {"contamination": 0.2, "random_state": 42}
     }
     
+    best_f1 = results[best_name]["f1_score"]
     selection_rationale = (
-        f"Selected {best_name} with F1-score {best_f1:.4f}. It demonstrates 100% precision and recall "
-        f"on the held-out real-world test set while maintaining exact, closed-form SHAP LinearExplainer "
-        f"explainability without stochastic sampling approximation error."
+        f"{best_name} had the highest mean training-block validation F1 "
+        f"({validation[best_name]['mean_f1']:.3f}, ties resolved by candidate order). "
+        f"Test F1 was {best_f1:.3f} on {len(y_test)} windows from the same passage. "
+        "Labels come from timing. Structural damage and other crossings were not evaluated."
     )
-    
+
     print(f"\n[5/5] Model Selection: {best_name} (F1: {best_f1:.4f})")
     print(f"      Rationale: {selection_rationale}")
     
@@ -157,6 +175,9 @@ def run_training_pipeline(dataset_path=None):
         "dataset": "Ponneri Bridge - Local Train",
         "task": "Operational State Detection (Dynamic Passage Anomaly)",
         "selected_model": best_name,
+        "validation": validation,
+        "label_source": "Ponneri passage at 27 <= time < 38 seconds",
+        "test_passage_windows": int(y_test.sum()),
         "selection_rationale": selection_rationale,
         "feature_names": core_feature_cols,
         "feature_count": len(core_feature_cols),
@@ -188,13 +209,13 @@ def run_training_pipeline(dataset_path=None):
     }
     
     # Save to both ml/models and backend/models
-    for out_dir in ["ml/models", "backend/models"]:
+    for out_dir in [ROOT / "ml/models", ROOT / "backend/models"]:
         os.makedirs(out_dir, exist_ok=True)
         model_path = os.path.join(out_dir, "selected_model.pkl")
         meta_path = os.path.join(out_dir, "model_metadata.json")
         joblib.dump(best_model_obj, model_path)
         with open(meta_path, "w") as f:
-            json.dump(metadata, f, indent=2)
+            json.dump(metadata, f, indent=2, allow_nan=False)
         print(f"      Saved model to {model_path} ({os.path.getsize(model_path)} bytes)")
         
     return metadata, best_model_obj, features_df

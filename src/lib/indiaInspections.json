@@ -1,0 +1,110 @@
+[
+  {
+    "bridge": "Brahmani River",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Pier cracking",
+    "observation": "Cracks observed at pier tops",
+    "reference": "JSCE §5.3",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Rudramata",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Pier cracking",
+    "observation": "Pier and girder cracks with exposed reinforcement corrosion",
+    "reference": "JSCE §5.3",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Surajbari (old)",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Pier cracking",
+    "observation": "Pier 12 tilted and cracked at the well cap",
+    "reference": "GEER fig. 14",
+    "source": "https://geerassociation.org/components/com_geer_reports/geerfiles/Bhuj_2001/Surajbari.html"
+  },
+  {
+    "bridge": "Dakpathar Barrage",
+    "state": "Uttarakhand",
+    "year": 2022,
+    "label": "Pier cracking",
+    "observation": "Some pier heads cracked. Inspectors also reported bearing corrosion",
+    "reference": "CSIR-CRRI fig. 7",
+    "source": "https://crridom.gov.in/sites/default/files/publication/Annual%20Report%202022-23%20English.pdf#page=30"
+  },
+  {
+    "bridge": "Kankawati railway",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "No visible damage",
+    "observation": "No visible damage at inspection near Halvad",
+    "reference": "JSCE fig. 5.9",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Kankawati road",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Displacement",
+    "observation": "Girder movement observed near Halvad",
+    "reference": "JSCE §5.3",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Dhagadhra (Godra River)",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Displacement",
+    "observation": "Girder movement of 25 cm and slider damage",
+    "reference": "JSCE §5.3",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Malia Creek",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Displacement",
+    "observation": "Movement of girders on masonry piers",
+    "reference": "JSCE §5.3",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Macchu River",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Settlement",
+    "observation": "Embankment failure and parapet damage",
+    "reference": "JSCE fig. 5.11",
+    "source": "https://www.jsce.or.jp/report/12/Indian/Report/PDF/indo5.pdf"
+  },
+  {
+    "bridge": "Surajbari (new)",
+    "state": "Gujarat",
+    "year": 2001,
+    "label": "Restraint failure",
+    "observation": "Deck movement sheared restraint keys",
+    "reference": "GEER fig. 11",
+    "source": "https://geerassociation.org/components/com_geer_reports/geerfiles/Bhuj_2001/Surajbari.html"
+  },
+  {
+    "bridge": "Sonai",
+    "state": "Assam",
+    "year": 1984,
+    "label": "Pier cracking",
+    "observation": "Pier 4 tilted and developed horizontal cracks at multiple heights",
+    "reference": "10th WCEE · 1992",
+    "source": "https://www.iitk.ac.in/nicee/wcee/article/10_vol9_5269.pdf"
+  },
+  {
+    "bridge": "Kaliabhomra road",
+    "state": "Assam",
+    "year": 1988,
+    "label": "Pier tilt",
+    "observation": "Pier tilt and damage at girder supports",
+    "reference": "RDSO BS-76 1.4.1(d-e)",
+    "source": "https://rdso.indianrailways.gov.in/uploads/BS-76.pdf#page=8"
+  }
+]

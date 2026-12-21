@@ -1,0 +1,42 @@
+{
+  "source": "https://doi.org/10.1061/JSDCCC.SCENG-1639",
+  "cases": [
+    {
+      "pier": "P-7",
+      "condition": "undamaged",
+      "longitudinal": 4.4,
+      "transverse": [
+        3.42,
+        7.81,
+        16.6,
+        21.97
+      ]
+    },
+    {
+      "pier": "P-6",
+      "condition": "cracked",
+      "longitudinal": 3.93,
+      "transverse": [
+        3.42,
+        7.81,
+        16.6,
+        21.97
+      ]
+    }
+  ],
+  "reference_distance_pct": 10.682,
+  "change_pct": [
+    -10.682,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "exploratory_fit": {
+    "feature": "longitudinal_hz",
+    "split_hz": 4.165,
+    "training_piers": 2
+  },
+  "held_out_bridge_confusion_matrix": null,
+  "deployment": "research only"
+}
