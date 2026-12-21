@@ -5,8 +5,6 @@ import cases from "@/lib/indiaInspections.json";
 import study from "@/lib/chambalStudy.json";
 
 const labels = Array.from(new Set(cases.map(row => row.label)));
-const csv = [Object.keys(cases[0]), ...cases.map(row => Object.values(row))]
-  .map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\r\n");
 
 export function FieldEvidence() {
   const [query, setQuery] = useState("");
@@ -18,7 +16,7 @@ export function FieldEvidence() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-slate-950">Indian bridge inspections</h2>
         <a className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700"
-           download="BridgeGuard-ML-India-inspections.csv" href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}>
+           download="BridgeGuard-ML-India-inspections.csv" href="/api/inspections">
           Download all records
         </a>
       </div>
