@@ -16,7 +16,7 @@ export function Overview() {
         <div className="p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-              <Activity className="h-4 w-4 text-blue-600" /> Current structural state
+              <Activity className="h-4 w-4 text-blue-600" /> Prototype condition
             </div>
             <span className={clsx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold", isRunning ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700")}>
               <span className={clsx("h-1.5 w-1.5 rounded-full", isRunning ? "bg-emerald-500" : "bg-amber-500")} />
@@ -36,7 +36,19 @@ export function Overview() {
                 </span>
                 <span className="text-xs text-slate-500">{stateLabel} · {currentData?.timestamp ?? "Awaiting first reading"}</span>
               </div>
-              <p className="mt-5 max-w-2xl text-sm leading-6 text-slate-600">{health.recommendation.replace("Prototype Recommendation: ", "")}</p>
+              <p className="mt-4 text-sm text-slate-600">Simulated or manual readings drive these rules. Neither inspection model determines the condition or predicts structural failure.</p>
+              <details className="mt-4 text-sm leading-6 text-slate-700">
+                <summary className="cursor-pointer font-semibold text-blue-700">How health and risk are calculated</summary>
+                <p className="mt-3">Each component starts at 100. We subtract the penalties below, limit each component to 0–100 and round the weighted sum once.</p>
+                <ul className="my-3 space-y-2">
+                  <li><b>Vibration · 40%</b> · 50 × RMS + 20 × peak acceleration</li>
+                  <li><b>Tilt · 25%</b> · 25 × larger absolute tilt angle</li>
+                  <li><b>Frequency · 20%</b> · 10 × absolute deviation from 15 Hz</li>
+                  <li><b>Environment · 15%</b> · 2 × degrees from 25 °C + 0.5 × humidity points from 60%</li>
+                </ul>
+                <p><b>Risk index</b> = 20 × (1.5 × acceleration standard deviation + peak acceleration) + 0.5 × stress. We limit it to 5–95 and round. Health above 75 caps risk at 25. Health of 30 or below sets a minimum risk of 70.</p>
+                <p className="mt-2">These weights and reference values are assumptions for the demo. They have no calibration to the inspection data.</p>
+              </details>
             </>
           ) : (
             <div className="mt-7 animate-pulse space-y-3"><div className="h-12 w-36 rounded bg-slate-100" /><div className="h-4 w-2/3 rounded bg-slate-100" /></div>

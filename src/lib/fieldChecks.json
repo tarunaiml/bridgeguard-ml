@@ -1,0 +1,295 @@
+{
+  "visual": {
+    "cutoff": 0.6844704879226233,
+    "cases": [
+      {
+        "photo": "1",
+        "label": "loss",
+        "forced": "loss",
+        "similarity": 0.6970766469255684,
+        "accepted": true
+      },
+      {
+        "photo": "2",
+        "label": "crack",
+        "forced": "crack",
+        "similarity": 0.6213390539427738,
+        "accepted": false
+      },
+      {
+        "photo": "3",
+        "label": "crack",
+        "forced": "crack",
+        "similarity": 0.5825123001511685,
+        "accepted": false
+      },
+      {
+        "photo": "4",
+        "label": "crack",
+        "forced": "loss",
+        "similarity": 0.6464177115869507,
+        "accepted": false
+      },
+      {
+        "photo": "31",
+        "label": "no visible distress",
+        "forced": "loss",
+        "similarity": 0.7088843978788225,
+        "accepted": true
+      },
+      {
+        "photo": "31a",
+        "label": "no visible distress",
+        "forced": "loss",
+        "similarity": 0.6969078095574424,
+        "accepted": true
+      },
+      {
+        "photo": "35",
+        "label": "no visible distress",
+        "forced": "crack",
+        "similarity": 0.6837861479908091,
+        "accepted": false
+      },
+      {
+        "photo": "36",
+        "label": "no visible distress",
+        "forced": "crack",
+        "similarity": 0.6823013481080736,
+        "accepted": false
+      }
+    ]
+  },
+  "inventory": {
+    "previous": {
+      "count": 20,
+      "weights": [
+        0.06627254916255304,
+        -0.7137757671475077
+      ],
+      "intercept": 0.19539304111370454,
+      "median": 39.0,
+      "results": {
+        "geographic": {
+          "n": 7,
+          "correct": 5,
+          "tn": 0,
+          "fp": 2,
+          "fn": 0,
+          "tp": 5,
+          "baseline": 5,
+          "balanced": 0.5
+        },
+        "external": {
+          "n": 9,
+          "correct": 7,
+          "tn": 2,
+          "fp": 0,
+          "fn": 2,
+          "tp": 5,
+          "baseline": 7,
+          "balanced": 0.8571
+        },
+        "new": {
+          "n": 7,
+          "correct": 7,
+          "tn": 6,
+          "fp": 0,
+          "fn": 0,
+          "tp": 1,
+          "baseline": 1,
+          "balanced": 1.0
+        }
+      },
+      "cases": [
+        {
+          "bridge": "Tuirial",
+          "target": 0,
+          "age": 29,
+          "meanSpan": 23.666666666666668,
+          "score": 0.46477400455204404,
+          "earlier": 0.41582029862449843
+        },
+        {
+          "bridge": "Mat",
+          "target": 0,
+          "age": 26,
+          "meanSpan": 32.666666666666664,
+          "score": 0.3612376253161225,
+          "earlier": 0.31673567908629197
+        },
+        {
+          "bridge": "Kawlchaw",
+          "target": 0,
+          "age": 18,
+          "meanSpan": 71.25,
+          "score": 0.1601910104866292,
+          "earlier": 0.13521378574123807
+        },
+        {
+          "bridge": "Ganol",
+          "target": 0,
+          "age": 16,
+          "meanSpan": 24.725,
+          "score": 0.26232741072550175,
+          "earlier": 0.2257049573952938
+        },
+        {
+          "bridge": "Rongkhon North",
+          "target": 0,
+          "age": 15,
+          "meanSpan": 37.0,
+          "score": 0.19974251426095624,
+          "earlier": 0.16984557834074554
+        },
+        {
+          "bridge": "Rongkhon South",
+          "target": 0,
+          "age": 15,
+          "meanSpan": 17.1,
+          "score": 0.3021703410616868,
+          "earlier": 0.26196085573064587
+        },
+        {
+          "bridge": "Varsova NH48",
+          "target": 1,
+          "age": 46,
+          "meanSpan": 69.34,
+          "score": 0.5543393274824986,
+          "earlier": 0.5048502272932353
+        },
+        {
+          "bridge": "Rongnabak",
+          "target": null,
+          "age": 28,
+          "meanSpan": 25.8,
+          "score": 0.4331491409607072,
+          "earlier": 0.38512956129613357
+        },
+        {
+          "bridge": "Mason",
+          "target": null,
+          "age": 25,
+          "meanSpan": 25.3,
+          "score": 0.38844266918216336,
+          "earlier": 0.3423856879523826
+        }
+      ]
+    },
+    "expanded": {
+      "count": 22,
+      "weights": [
+        0.024886996450312324,
+        -1.095661005739203
+      ],
+      "intercept": 3.191454902049506,
+      "median": 35.0,
+      "results": {
+        "geographic": {
+          "n": 7,
+          "correct": 4,
+          "tn": 0,
+          "fp": 2,
+          "fn": 1,
+          "tp": 4,
+          "baseline": 5,
+          "balanced": 0.4
+        },
+        "external": {
+          "n": 9,
+          "correct": 6,
+          "tn": 1,
+          "fp": 1,
+          "fn": 2,
+          "tp": 5,
+          "baseline": 7,
+          "balanced": 0.6071
+        },
+        "new": {
+          "n": 7,
+          "correct": 2,
+          "tn": 2,
+          "fp": 4,
+          "fn": 1,
+          "tp": 0,
+          "baseline": 1,
+          "balanced": 0.1667
+        }
+      },
+      "cases": [
+        {
+          "bridge": "Tuirial",
+          "target": 0,
+          "age": 29,
+          "meanSpan": 23.666666666666668,
+          "score": 0.6097906527213521,
+          "earlier": 0.5918869256511671
+        },
+        {
+          "bridge": "Mat",
+          "target": 0,
+          "age": 26,
+          "meanSpan": 32.666666666666664,
+          "score": 0.5046632087666284,
+          "earlier": 0.4860017556524545
+        },
+        {
+          "bridge": "Kawlchaw",
+          "target": 0,
+          "age": 18,
+          "meanSpan": 71.25,
+          "score": 0.2621386314296423,
+          "earlier": 0.247956012005795
+        },
+        {
+          "bridge": "Ganol",
+          "target": 0,
+          "age": 16,
+          "meanSpan": 24.725,
+          "score": 0.5187335192870036,
+          "earlier": 0.5000770452461708
+        },
+        {
+          "bridge": "Rongkhon North",
+          "target": 0,
+          "age": 15,
+          "meanSpan": 37.0,
+          "score": 0.4033364996999566,
+          "earlier": 0.3855058378437271
+        },
+        {
+          "bridge": "Rongkhon South",
+          "target": 0,
+          "age": 15,
+          "meanSpan": 17.1,
+          "score": 0.6116117694720083,
+          "earlier": 0.5937359308242959
+        },
+        {
+          "bridge": "Varsova NH48",
+          "target": 1,
+          "age": 46,
+          "meanSpan": 69.34,
+          "score": 0.42353601756308806,
+          "earlier": 0.4054191356142909
+        },
+        {
+          "bridge": "Rongnabak",
+          "target": null,
+          "age": 28,
+          "meanSpan": 25.8,
+          "score": 0.5810249232908941,
+          "earlier": 0.5627477516191255
+        },
+        {
+          "bridge": "Mason",
+          "target": null,
+          "age": 25,
+          "meanSpan": 25.3,
+          "score": 0.5680165847046313,
+          "earlier": 0.5496118240336845
+        }
+      ]
+    }
+  }
+}

@@ -15,8 +15,8 @@ export function KPIs() {
           <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Prototype risk</span>
           <AlertTriangle className={`w-5 h-5 ${health.anomalyProbability > 50 ? 'text-red-500' : 'text-blue-600'}`} />
         </div>
-        <div className="mb-1 text-2xl font-semibold text-slate-950">{health.anomalyProbability}%</div>
-        <div className="text-xs text-slate-500">Heuristic score</div>
+        <div className="mb-1 text-2xl font-semibold text-slate-950">{health.anomalyProbability} / 100</div>
+        <div className="text-xs text-slate-500">Simulation index · no failure probability</div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

@@ -1,3 +1,4 @@
+import { FieldChecks } from "@/components/Dashboard/FieldChecks";
 import { DamageValidation } from "@/components/Dashboard/DamageValidation";
 import { FieldEvidence } from "@/components/Dashboard/FieldEvidence";
 import { ChambalStudy } from "@/components/Dashboard/ChambalStudy";
@@ -10,6 +11,7 @@ export default function PredictionPage() {
   return (
     <div className="mx-auto max-w-[1100px] space-y-6 pb-12">
       <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Compare predictions with published inspection findings, explore the Chambal pier study and replay train passage at Ponneri." />
+      <FieldChecks />
       <DamageValidation />
       <FieldEvidence />
       <ChambalStudy />
