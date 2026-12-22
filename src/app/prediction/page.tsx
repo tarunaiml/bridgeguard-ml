@@ -1,3 +1,4 @@
+import { DamageValidation } from "@/components/Dashboard/DamageValidation";
 import { FieldEvidence } from "@/components/Dashboard/FieldEvidence";
 import { ChambalStudy } from "@/components/Dashboard/ChambalStudy";
 import { PassageExplorer } from "@/components/Dashboard/PassageExplorer";
@@ -8,7 +9,8 @@ import { PageIntro } from "@/components/Layout/PageIntro";
 export default function PredictionPage() {
   return (
     <div className="mx-auto max-w-[1100px] space-y-6 pb-12">
-      <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Review historical inspections, compare measured pier frequencies at Chambal and replay train passage at Ponneri." />
+      <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Compare predictions with published inspection findings, explore the Chambal pier study and replay train passage at Ponneri." />
+      <DamageValidation />
       <FieldEvidence />
       <ChambalStudy />
       <h2 className="text-lg font-semibold text-slate-950">Ponneri Bridge · Train passage detection</h2>

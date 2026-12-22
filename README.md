@@ -2,6 +2,29 @@
 
 BridgeGuard ML demonstrates vibration monitoring with a Next.js dashboard and a Flask classifier. The classifier detects train passage. Structural condition scores elsewhere in the UI are simulation heuristics. Neither output establishes bridge safety.
 
+## Damage research on Indian bridges
+
+The Evidence page at /prediction runs the exported logistic models on held-out records. /api/damage-validation returns scores, class counts and source pages. These exploratory tests cannot establish structural safety. The original Chambal and passage studies remain separate.
+
+### Sources and reproduction
+
+* [JICA India visual inspection appendix](https://openjicareport.jica.go.jp/pdf/12150884_02.pdf) provides 25 bridge sheets dated November 2013 and the labelled damage photographs. Page numbers use PDF pagination.
+* [JICA road and railway survey](https://openjicareport.jica.go.jp/pdf/12288031_01.pdf) provides the separate 2016 field cohort. Tables 3.7.2, 3.7.4 and 3.7.5 and the corresponding individual records cover concrete girders. Steel structures were excluded. The construction year 1960 follows the summary table for the five bridges built during 1958–60.
+
+Run `python ml/train_girder.py` and `python ml/train_photos.py` from the root after installing ml/requirements.txt. The derived datasets are included. To rebuild photo descriptors, install pypdf==6.21.4 and Pillow==13.0.0 and run `python ml/extract_textures.py path/to/12150884_02.pdf`. The original photos are not redistributed. Run `python -m unittest discover -s tests`.
+
+### Girder screening
+
+One record per bridge in ml/data/girder_inventory.csv. A positive label means reported material defects of girder concrete including cracks, exposed reinforcement, honeycombing or spalling. Negative means no such report, including cases with cable, deformation or other problems. It never means a healthy bridge. Labels were manually coded from general and detailed observations. Two training labels were corrected after preliminary scoring when the detailed sheets at pages 41 and 53 revealed additional defects. Pages 28 and 29 clarify Sadarghat. This is retrospective evaluation with visible source labels, not a blinded trial.
+
+The model uses age at inspection and log mean span only. Missing construction year for Nizanuddin uses the training median age. Scaling and imputation are fitted inside each fold. Class-balanced logistic regression with C=1 and a 0.5 cutoff uses 18 bridges. Leave-one-region-out development predictions, all seven Himachal Pradesh bridges and nine later railway records are separate evaluations. The deployed coefficients exclude both holdouts. Only two later records are negative, five positives share the same feature vector and the two Vasai Creek bridges also share inputs. Count correlated cases cautiously. The model ties the always-positive baseline on both test sets.
+
+### Inspection photographs
+
+The second model distinguishes a sheet labelled for cracks from one labelled for concrete loss, including spalling, peeling and exposed reinforcement. It has no intact class. The page list and photo indices were selected manually from the 2013 detailed defect sheets. Mixed, unrelated and ambiguous pages were not targeted. Diagrams and thin fragments were excluded. Labels apply to sheets, not individual pixels or photos. Some photos show context, repairs or background. There is no independent image annotation.
+
+Six grayscale measurements per image are averaged per sheet. The pipeline uses training-only scaling and equal aggregate weight per training bridge. All selected Uttar Pradesh and Himachal Pradesh images are held out together. Repeated images are checked by decoded RGB hash. Scene, material and camera differences can affect scores. No later-survey image replication has been established. This and the inventory experiment share some bridges, so their counts cannot be pooled.
+
 ## Chambal Railway Bridge, India
 
 Run `python ml/damage_study.py` to regenerate the field comparison shown on /prediction. The CSV transcribes the two inspection labels and measured modal frequencies from [Ghosh et al., 2025](https://doi.org/10.1061/JSDCCC.SCENG-1639), figures 3, 6 and 7 and tables 3 and 4. The records are summaries, not raw accelerometer streams. Each row represents one pier. The five modes are features of that pier.
@@ -13,7 +36,7 @@ There are no independent test bridges. The null confusion matrix is intentional.
 The [Ponneri recording](https://data.mendeley.com/datasets/hh52mhtndg/2) has no verified damage labels. The [IIT Patna concrete dataset](https://data.mendeley.com/datasets/9t3y6hhddk/1) does not establish Indian bridge provenance for individual images. Neither contributes training examples to this experiment.
 
 
-## Independent damage evaluation
+## Independent evaluation of the Chambal vibration model
 
 The Evidence page at /prediction lists historical Indian inspections. The additional records in src/lib/indiaInspections.json are manual summaries of the linked reports. Their labels describe a selected observation, not a whole-bridge diagnosis. They have no paired five-mode measurements and are excluded from all fitting and scoring. Sonai's analytical vibration periods are excluded as well.
 

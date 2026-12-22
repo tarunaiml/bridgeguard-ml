@@ -29,8 +29,8 @@ export function FieldEvidence() {
           </div>)}
       </dl>
       <div className="rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-        <strong>Independent validation pending.</strong> These historical records describe visible conditions.
-        None supplies the five measured vibration modes for a matching pier. All are excluded from training and testing.
+        <strong>Separate historical archive.</strong> These historical records describe visible conditions.
+        None supplies the five measured vibration modes for a matching pier. These records are excluded from model fitting and evaluation.
         A visual inspection alone cannot rule out hidden damage.
       </div>
       <div className="my-4 flex flex-wrap gap-3 text-sm">

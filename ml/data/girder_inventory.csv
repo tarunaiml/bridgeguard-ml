@@ -1,0 +1,35 @@
+bridge,region,year,built,length_m,spans,inventory_page,inspection_page,defect,finding
+Jia-Bharali,Assam,2013,1962,625.4,16,3,8,0,None recorded on girder
+Kaliabhomora,Assam,2013,1987,3105,26,11,16,0,Level difference only
+Sadarghat,Assam,2013,1967,472,17,21,28,1,Further girder cracks after repair
+Badarpurghat,Assam,2013,1974,359.44,5,32,41,1,Girder cracks
+Zuari,Goa,2013,1982,809,11,46,53,1,Peeling and exposed reinforcement
+Mandvi older,Goa,2013,1993,741,18,59,64,0,None recorded on girder
+Mandvi newer,Goa,2013,1997,891,21,67,72,0,None recorded on girder
+Borim,Goa,2013,1983,411,7,75,80,0,Hinge offset
+Khanderpar,Goa,2013,1961,110,9,85,90,1,Flange crack
+Mahe,Kerala,2013,1930,117,5,95,100,1,Flange and web cracks
+Valapattanam,Kerala,2013,1980,420.77,15,108,113,0,None recorded on girder
+Perumba,Kerala,2013,1952,146.8,7,121,126,1,Web cracks
+Kariyangodu,Kerala,2013,1960,187.5,16,133,138,1,Cracked girder underside
+Shetrunji,Gujarat,2013,1985,240,10,144,149,1,Spalling
+Medhacreek,Gujarat,2013,1978,831,21,153,158,1,Spalling under repair
+Nizanuddin,Delhi,2013,,520,13,164,169,1,Spalling
+Sharada,Uttar Pradesh,2013,1967,581,11,178,183,1,Web cracks
+Ghaghra,Uttar Pradesh,2013,1968,837,16,190,195,1,Web cracks
+Dehra,Himachal Pradesh,2013,1962,357,11,201,206,0,None recorded on girder
+Kandrour,Himachal Pradesh,2013,1962,280,6,210,215,1,Web cracks
+Nadaun,Himachal Pradesh,2013,1974,324,7,218,223,1,Honeycombing
+Man Khad,Himachal Pradesh,2013,1968,181,8,230,235,1,Corroded exposed reinforcement
+Kheran Khad,Himachal Pradesh,2013,1975,53.2,4,241,246,1,Exposed reinforcement
+Swan River,Himachal Pradesh,2013,1968,175,13,251,256,1,Spalling
+Shivbari Khad II,Himachal Pradesh,2013,1968,41,3,262,267,0,None recorded on girder
+Mahim ROB,Mumbai,2016,1993,80,3,93,94,0,Cable issue only in superstructure
+Goregaon ROB,Mumbai,2016,1993,79,2,95,96,0,Cable issue only in superstructure
+Vasai Creek 73,Mumbai,2016,1993,1450,29,102,101,1,Fine web cracks
+Vasai Creek 75,Mumbai,2016,1993,550,11,102,101,1,Fine web cracks
+Western Railway 114,Ratlam division,2016,1960,80,4,107,107,1,Web cracks with repairs
+Western Railway 129,Ratlam division,2016,1960,60,3,110,107,1,Crack repairs in progress
+Western Railway 132,Ratlam division,2016,1960,20,1,109,107,1,Web cracks with repairs
+Western Railway R5,Ratlam division,2016,1960,20,1,112,107,1,Web cracks with repairs
+Western Railway R8,Ratlam division,2016,1960,20,1,114,107,1,Web cracks with repairs

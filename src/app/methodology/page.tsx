@@ -13,7 +13,7 @@ export default function MethodologyPage() {
             Structural Health Monitoring (SHM)
           </h3>
           <p className="text-sm">
-            BridgeGuard ML compares published measurements from two Chambal Railway Bridge piers and classifies train passage on Ponneri Bridge. The simulated health score is a separate illustration.
+            BridgeGuard ML tests two inspection models on unseen Indian bridges. One classifies photographs of reported damage. Another screens for recorded girder defects from bridge age and span geometry. The Evidence page lists every test case and its source. The separate vibration study compares published measurements from two Chambal Railway Bridge piers and classifies train passage on Ponneri Bridge. The simulated health score is a separate illustration.
           </p>
         </section>
 
