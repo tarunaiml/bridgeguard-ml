@@ -9,6 +9,7 @@ import { HealthTrend } from "@/components/Charts/HealthTrend";
 import { SystemStatus } from "@/components/Dashboard/SystemStatus";
 import { HealthScore } from "@/components/Dashboard/HealthScore";
 import { KPIs } from "@/components/Dashboard/KPIs";
+import { ConditionStudy } from "@/components/Dashboard/ConditionStudy";
 import { DeckStudy } from "@/components/Dashboard/DeckStudy";
 import { Overview } from "@/components/Dashboard/Overview";
 import { PageIntro } from "@/components/Layout/PageIntro";
@@ -20,7 +21,8 @@ import { ScenarioCoverage } from "@/components/Dashboard/ScenarioCoverage";
 export default function Dashboard() {
   return (
     <div className="mx-auto max-w-[1280px] space-y-6 pb-12">
-      <PageIntro eyebrow="BridgeGuard ML" title="Bridge condition studies" description="Explore measured concrete tests, model predictions and inspection findings from two Indian sites." />
+      <PageIntro eyebrow="BridgeGuard ML" title="Bridge condition studies" description="Compare historical engineer ratings with model predictions from concrete radar, rebound hammer and ultrasonic measurements across India." />
+      <ConditionStudy />
       <DeckStudy />
       <details className="rounded-xl border border-slate-200 bg-slate-50 p-4">
         <summary className="cursor-pointer font-semibold text-slate-900">Open the sensor simulator and rule-based demo scores</summary>
