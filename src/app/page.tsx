@@ -9,6 +9,7 @@ import { HealthTrend } from "@/components/Charts/HealthTrend";
 import { SystemStatus } from "@/components/Dashboard/SystemStatus";
 import { HealthScore } from "@/components/Dashboard/HealthScore";
 import { KPIs } from "@/components/Dashboard/KPIs";
+import { DeckStudy } from "@/components/Dashboard/DeckStudy";
 import { Overview } from "@/components/Dashboard/Overview";
 import { PageIntro } from "@/components/Layout/PageIntro";
 
@@ -19,8 +20,12 @@ import { ScenarioCoverage } from "@/components/Dashboard/ScenarioCoverage";
 export default function Dashboard() {
   return (
     <div className="mx-auto max-w-[1280px] space-y-6 pb-12">
-      <PageIntro eyebrow="BridgeGuard ML" title="Structural health overview" description="A focused view of the current prototype feed, condition assessment, and available ML evidence." />
-      <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm leading-6 text-blue-900">This academic prototype uses simulation or user-entered values until the physical sensor pipeline is connected. It is not a certified bridge-safety system.</div>
+      <PageIntro eyebrow="BridgeGuard ML" title="Bridge condition studies" description="Explore measured concrete tests, model predictions and inspection findings from two Indian sites." />
+      <DeckStudy />
+      <details className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <summary className="cursor-pointer font-semibold text-slate-900">Open the sensor simulator and rule-based demo scores</summary>
+        <div className="mt-5 space-y-6">
+          <p className="text-sm text-slate-700">Simulated and manual inputs use illustrative health and risk formulas. These values are separate from the field model.</p>
       <Overview />
       <div className="grid gap-6 xl:grid-cols-[290px_1fr]">
         <HealthScore />
@@ -35,6 +40,8 @@ export default function Dashboard() {
         <PredictionCard />
       </div>
       <ShapExplanation />
+        </div>
+      </details>
       <ModelComparison />
       <ScenarioCoverage />
       <DatasetCaseStudy />

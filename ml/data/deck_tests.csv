@@ -1,0 +1,44 @@
+site,unit,finding,inspection,velocity,rebound,velocity_refs,rebound_refs
+Delhi,P11-P12 panel 12,major,38/3,2.297,42.0,51/23,62/26
+Delhi,P11-P12 panel 5,major,38/5,2.237,47.0,51/24,62/27
+Delhi,P12-P13 panel 3,major,38/6,2.072,48.0,52/39,62/43
+Delhi,P12-P13 panel 27,none,38/11,3.071,51.0,52/43,62/47
+Delhi,P13-P14 panel 10,none,38/12,2.874,53.0,52/51,63/56
+Delhi,P13-P14 panel 11,none,38/13,2.921,50.0,52/52,63/57
+Delhi,P13-P14 panel 17,none,38/14,2.461,49.0,52/53,63/58
+Delhi,P13-P14 panel 18,none,38/15,2.693,54.0,52/54,63/59
+Delhi,P13-P14 panel 19,none,38/16,2.688,53.0,52/55,63/60
+Delhi,P13-P14 panel 24,none,38/17,2.071,53.0,52/57,63/63
+Delhi,P16-P17 panel 17,none,38/20,2.737,58.0,52/64,63/71
+Delhi,P16-P17 panel 18,none,38/21,2.137,57.0,52/65,63/72
+Delhi,P17-P18 panel 10,none,38/24,2.309,55.0,52/67,63/74
+Delhi,P17-P18 panel 17,major,38/26,2.122,41.0,52/68,63/75
+Delhi,P17-P18 panel 18,major,38/27,0.988,28.0,52/71,63/78
+Delhi,P19-P20 panel 3,minor,38/30,1.661,49.0,52/49,62/54
+Delhi,P3-P4 panel 9,none,38/31,2.457,47.0,53/91,64/98
+Delhi,P3-P4 panel 23,none,38/32,2.339,45.0,53/90,64/97
+Delhi,P5-P6 panel 25,minor,39/41,3.632,45.0,51/14,61/14
+Delhi,P5-P6 panel 19,none,39/42,3.55,57.0,51/15,61/15
+Delhi,P5-P6 panel 4,major,39/43,2.05,44.0,51/17,61/17
+Delhi,P7-P8 panel 20,none,39/48,3.024,57.0,51/10,61/10
+Delhi,P7-P8 panel 17,none,39/49,2.573,55.0,51/9,61/9
+Delhi,P8-P9 panel 3,none,39/50,3.311,54.0,51/7,61/7
+Delhi,P9-P10 panel 18,none,39/52,2.878,49.0,51/1 51/2,61/1 61/2
+Delhi,P10-P11 panel 19,minor,39/54,2.28,54.0,51/28,62/31
+Delhi,P18-P19 panel 11,none,39/56,3.308,48.0,52/73,63/80
+Delhi,P21-A2 panel 6,none,39/60,2.865,48.0,52/82,64/89
+Tamil Nadu,P5-P6 L,hairline,35,2.4,46.5,145/117,123/129 123/135
+Tamil Nadu,P5-P6 R,hairline,65,2.5,49.5,147/132,123/138 123/139
+Tamil Nadu,P6-P7 L,hairline,33,2.36667,48.83333,147/137 147/143 148/151,124/146 124/147 124/148 124/149 124/156 124/157
+Tamil Nadu,P6-P7 R,hairline,63,2.7,49.5,150/169,124/165 124/166
+Tamil Nadu,P8-P9 L,hairline,29,2.1,51.5,152/195,125/187 125/188
+Tamil Nadu,P8-P9 R,hairline,59,1.9,53.5,152/199,125/192 125/201
+Tamil Nadu,P10-P11 L,wide,26,2.0,52.0,154/224,127/246 127/247
+Tamil Nadu,P10-P11 R,hairline,55,2.35,50.25,156/240 156/243,127/258 127/259 128/266 128/267
+Tamil Nadu,P11-P12 L,wide,24,2.05,50.0,157/253 157/257,128/269
+Tamil Nadu,P12-P13 L,wide,21,2.05,39.0,159/273 159/277,129/295
+Tamil Nadu,P12-P13 R,hairline,52,2.0,45.0,160/285,129/310 129/317 129/318
+Tamil Nadu,P13-P14 L,hairline,19,2.4,58.0,161/294,130/325 130/326
+Tamil Nadu,P13-P14 R,hairline,49,1.9,49.25,161/301 161/304,130/333 130/334 130/341 130/342
+Tamil Nadu,P14-A2 L,hairline,16,2.4,47.5,163/318,131/351 131/352
+Tamil Nadu,P14-A2 R,hairline,47,2.9,54.25,163/321 163/324,131/371 131/372 131/379 132/380
