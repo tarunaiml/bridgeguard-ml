@@ -1,0 +1,17 @@
+# BridgeGuard ML retrospective comparison
+
+Run `python ml/train_upgrade.py` from the project root with the ML requirements. Run `python -m unittest discover -s tests -p test_upgrade.py` to check reproducibility and invariance to test data changes. The public endpoint /api/damage-validation returns the original results at the top level and new predictions under updated with a separate cutoff per study. The site scores stored evaluation inputs. It does not accept arbitrary photographs or assess structural safety.
+
+## Evidence and feature extraction
+
+- [JICA field sheets](https://openjicareport.jica.go.jp/pdf/12150884_02.pdf) supply the original records. The inventory page in girder_inventory.csv gives the superstructure description. design.csv records explicit mentions of prestressing, box form and Gerber construction. A centre hinge alone was not coded as an explicit Gerber designation.
+- [JICA railway and road survey](https://openjicareport.jica.go.jp/pdf/12288031_01.pdf) supplies design details for the nine later bridges and seven additional photographs. PDF pages 70 and 103 show cracks, 113 shows exposed reinforcement, and 114 has separate exposure and crack captions. The grouped photos from this survey only enter photo training. Some sites are in the independent girder test. The two endpoints share no fitted parameters or scores.
+- [CRRI report](https://nhai.gov.in/nhai/sites/default/files/2020/04CRRIReport.pdf) pages 12, 16 and 47 give two separate RCC boxes with 15 spans of 26.4 m and web cracking. We used nominal span total and missing age. Both sides together receive one site weight before class balancing. Pages 18 and 21 supply seven crack photos after excluding the abutment image and one repeated image. All CRRI examples are positive. They cannot establish specificity.
+
+To rebuild photo_features.npz and photo_groups.csv, use `python ml/extract_transfer.py 12150884_02.pdf 12288031_01.pdf 04CRRIReport.pdf mobilenetv2-12.onnx`. Use pypdf 6.21.4, Pillow 13.0.0, ONNX 1.19.1, protobuf, ONNX Runtime 1.23.2 and [MobileNetV2](https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet). The manifest uses zero-based pypdf image positions. The extractor verifies the encoder digest, rejects exact repeats, normalizes each 1280-dimensional embedding and averages within each group. Labels are weak caption or sheet labels. No intact controls are available.
+
+## Selection and limits
+
+We left one training region out at a time and ranked pooled balanced accuracy, then fewer false positives, then correct count. Cutoffs ranged from 0.50 to 0.65 in 0.05 steps. Candidates included texture, pretrained features and combinations for photographs, plus logistic, kernel and randomized tree models of age, geometry and design for girders. We explored nonlinear variants after seeing the initial girder tie. All rankings use training data. Existing evaluations have been seen before and are retrospective. Further confirmation needs new bridges with both positive and negative inspections.
+
+The photo classifier identified 12 of 13 sheets across six bridges, with one false crack call and zero misses. The original identified nine. The majority training class identified four. The retrained girder model tied the original and majority accuracy in both cohorts. It flagged both negative cases in Himachal Pradesh and missed both Vasai Creek cases. Repeated sheets and shared designs limit independence. Do not use these results for maintenance or access decisions.
