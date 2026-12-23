@@ -1,3 +1,4 @@
+import { RepairEvidence } from "@/components/Dashboard/RepairEvidence";
 import Link from "next/link";
 import { FieldChecks } from "@/components/Dashboard/FieldChecks";
 import { DamageValidation } from "@/components/Dashboard/DamageValidation";
@@ -14,6 +15,7 @@ export default function PredictionPage() {
       <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Compare predictions with published inspection findings, explore the Chambal pier study and replay train passage at Ponneri." />
       <Link href="/#deck-study" className="block font-semibold text-blue-700 underline">Explore the independent ultrasonic and rebound hammer study</Link>
       <Link href="/#condition" className="block font-semibold text-blue-700 underline">Compare engineer ratings and condition predictions</Link>
+      <RepairEvidence />
       <FieldChecks />
       <DamageValidation />
       <FieldEvidence />

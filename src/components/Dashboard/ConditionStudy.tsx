@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { conditionCases } from "@/lib/conditionCases";
 import study from "@/lib/conditionStudy.json";
@@ -50,7 +51,7 @@ export function ConditionStudy() {
         </div>
       </div>
       <p><b>Held-out results · {m.correct}/{m.n} correct.</b> Always predicting repair matched {m.baseline}/{m.n}. The model flagged Shetrunji correctly and overestimated Valapattanam. Holding out each state in turn gave {bridges.regionCV.correct}/{bridges.regionCV.n} correct in a separate check.</p>
-      <p className="my-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-amber-950"><b>Future deterioration risk is unavailable.</b> The model reconstructs earlier inspection labels from later tests. It cannot establish present health, failure probability or fitness for use.</p>
+      <p className="my-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 p-4 text-amber-950"><b>Future deterioration risk is unavailable.</b> The model reconstructs earlier inspection labels from later tests. It cannot establish present health, failure probability or fitness for use. <Link href="/prediction#repairs" className="font-medium underline">Explore the before-and-after repair studies</Link></p>
       <details>
         <summary className="cursor-pointer font-semibold text-blue-800">Training data and limitations</summary>
         <p className="my-2">We averaged the reported radar cover values and direction-corrected rebound numbers for each bridge. Tests sampled different components. A class-balanced logistic regression learned the two inspection categories from just four examples, including one very serious case. Its score is uncalibrated. Two of the four test bridges lacked rebound measurements.</p>

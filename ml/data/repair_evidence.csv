@@ -1,0 +1,8 @@
+site,scope,intervention,metric,unit,reference,before,after,reported_change_pct,source
+Nakdi River,Span 2,CFRP strengthening,Natural frequency,Hz,9.574,8.6435,9.2885,,https://www.dgc24.com/technical-papers/5.pdf
+Nakdi River,Span 2,CFRP strengthening,Static deflection,mm,2.728,3.9656,3.08,,https://www.dgc24.com/technical-papers/5.pdf
+Nakdi River,Span 2,CFRP strengthening,Dynamic deflection,mm,2.644,3.9055,3.01,,https://www.dgc24.com/technical-papers/5.pdf
+Karal Junction,14 spans monitored,CFRP strengthening,Deflection,percent change,,,,-26,https://ijret.org/volumes/2015v04/i25/IJRET20150425078.pdf
+Karal Junction,14 spans monitored,CFRP strengthening,Flexural strain,percent change,,,,-53,https://ijret.org/volumes/2015v04/i25/IJRET20150425078.pdf
+Karal Junction,14 spans monitored,CFRP strengthening,Shear strain,percent change,,,,-56.8,https://ijret.org/volumes/2015v04/i25/IJRET20150425078.pdf
+Old Pamban,March-July 2021 and March-July 2022,Retrofit between periods,Monitoring duration per period,days,,136,136,,https://dpi-proceedings.com/index.php/shm2023/article/download/36928/35504
