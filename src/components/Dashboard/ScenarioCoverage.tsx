@@ -67,7 +67,7 @@ export function ScenarioCoverage() {
         <div className="flex items-center space-x-2">
           <Grid className="w-5 h-5 text-[#2563EB]" />
           <h3 className="text-[#111827] font-bold uppercase text-xs tracking-widest">
-            132-SCENARIO MATRIX & STATISTICAL COVERAGE
+            132-SCENARIO MATRIX & DATA COVERAGE
           </h3>
         </div>
         <span className="text-[10px] font-bold uppercase tracking-widest bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1 rounded w-fit">
@@ -75,7 +75,7 @@ export function ScenarioCoverage() {
         </span>
       </div>
 
-      {/* Coverage KPI Grid */}
+      <p className="text-sm text-slate-600">Counts describe the scenario catalog. Calibration here refers to synthetic data generation. Light and heavy traffic are timing proxies from a single Ponneri crossing. The catalog provides no independent scenario validation.</p>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col justify-between">
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Scenarios</span>
@@ -84,13 +84,13 @@ export function ScenarioCoverage() {
         </div>
 
         <div className="bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 flex flex-col justify-between">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Real Data Anchors</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Catalog proxies</span>
           <span className="text-2xl font-bold text-emerald-700 mt-1">{summary?.real_data_scenarios ?? 2}</span>
-          <span className="text-[10px] text-emerald-700 mt-1">Ponneri Bridge observations</span>
+          <span className="text-[10px] text-emerald-700 mt-1">One Ponneri crossing</span>
         </div>
 
         <div className="bg-blue-50/70 border border-blue-200 rounded-lg p-4 flex flex-col justify-between">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-800">Calibrated Synthetic</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-800">Synthetic scenarios</span>
           <span className="text-2xl font-bold text-blue-700 mt-1">{summary?.synthetic_data_scenarios ?? 12}</span>
           <span className="text-[10px] text-blue-700 mt-1">Covariance-preserving Gaussian</span>
         </div>
@@ -133,11 +133,11 @@ export function ScenarioCoverage() {
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
             Scenario Inventory ({filteredScenarios.length} shown)
           </span>
-          <div className="flex space-x-1">
+          <div className="flex flex-wrap gap-1">
             {[
               { id: "all", label: "All (132)" },
-              { id: "calibrated", label: "Calibrated (12)" },
-              { id: "real", label: "Real Anchors (2)" },
+              { id: "calibrated", label: "With simulations (12)" },
+              { id: "real", label: "Ponneri proxies (2)" },
               { id: "uncalibrated", label: "Uncalibrated (120)" }
             ].map((tab) => (
               <button
@@ -169,7 +169,7 @@ export function ScenarioCoverage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filteredScenarios.slice(0, 30).map((s) => (
+              {filteredScenarios.map((s) => (
                 <tr key={s.scenario_id} className="hover:bg-slate-50">
                   <td className="px-3 py-2 font-mono text-slate-500">{s.scenario_id}</td>
                   <td className="px-3 py-2 font-medium text-slate-900">{s.bridge_type}</td>

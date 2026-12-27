@@ -218,7 +218,7 @@ def migrate_database(db_path="ml/data/bridgeguard.db"):
         for idx, row in features_df.iterrows():
             w_idx = int(row["Window"])
             is_anomaly = int(labels[idx])
-            scn_id = "SCN_003" if is_anomaly == 1 else "SCN_001" # Heavy vs Light Steel Truss
+            scn_id = "SCN_009" if is_anomaly == 1 else "SCN_001" # Heavy vs Light Steel Truss
             
             feat_dict = {c: float(row[c]) for c in features_df.columns if c not in ["Window", "Time_Start", "Time_End", "Sample_Count"]}
             win_id = f"WIN_REAL_{w_idx:04d}"

@@ -1,3 +1,4 @@
+import { ScenarioRouter } from "@/components/Dashboard/ScenarioRouter";
 import { RepairEvidence } from "@/components/Dashboard/RepairEvidence";
 import Link from "next/link";
 import { FieldChecks } from "@/components/Dashboard/FieldChecks";
@@ -15,12 +16,13 @@ export default function PredictionPage() {
       <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Compare predictions with published inspection findings, explore the Chambal pier study and replay train passage at Ponneri." />
       <Link href="/#deck-study" className="block font-semibold text-blue-700 underline">Explore the independent ultrasonic and rebound hammer study</Link>
       <Link href="/#condition" className="block font-semibold text-blue-700 underline">Compare engineer ratings and condition predictions</Link>
+      <ScenarioRouter />
       <RepairEvidence />
       <FieldChecks />
       <DamageValidation />
       <FieldEvidence />
       <ChambalStudy />
-      <h2 className="text-lg font-semibold text-slate-950">Ponneri Bridge · Train passage detection</h2>
+      <h2 className="text-lg font-semibold text-slate-950">Ponneri Bridge · Original fixed classifier</h2>
       <PassageExplorer />
       <ModelComparison />
       <ScenarioCoverage />
