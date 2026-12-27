@@ -1,8 +1,7 @@
 import { BridgeHealth, ConditionClass, SensorData } from '../types/bridge';
 
 export const calculateHealthScore = (data: SensorData): BridgeHealth => {
-  // This prototype scoring layer is temporary and will be replaced/validated 
-  // with the trained Random Forest model after hardware data collection.
+  // Illustrative simulator only. Field models are independent.
   // Prototype weighting: Vibration 40%, Tilt 25%, Frequency 20%, Environment 15%
 
   // 1. Vibration Score (0-100)

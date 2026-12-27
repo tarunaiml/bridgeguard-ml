@@ -19,10 +19,10 @@ export default function MethodologyPage() {
 
         <section>
           <h3 className="mb-4 flex text-lg font-semibold tracking-tight text-slate-950"><span className="mr-4 flex h-8 w-8 items-center justify-center rounded border border-blue-200 bg-blue-50 text-sm text-blue-700">2</span>
-            Sensor Acquisition & Feature Extraction
+            Software inputs and features
           </h3>
           <p className="text-sm mb-4">
-            In the hardware phase, an ESP32 microcontroller will collect data from MPU6050 (accelerometer/gyroscope) and DHT11 (temperature/humidity) sensors.
+            BridgeGuard ML is software only. The workspace screens historical girder findings using assessment age and log mean span. Paired deck measurements and photo regions run through separate models. The simulator below uses illustrative inputs only.
           </p>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm"><div className="mb-4 text-[10px] font-bold uppercase tracking-widest text-slate-700">Key features extracted</div><ul className="space-y-3 text-slate-600">
               <li className="flex"><span className="mr-2 w-32 shrink-0 font-bold tracking-wider text-blue-700">RMS</span> Indicates overall vibration energy.</li><li className="flex"><span className="mr-2 w-32 shrink-0 font-bold tracking-wider text-blue-700">PEAK ACCEL</span> Maximum shock or stress event.</li><li className="flex"><span className="mr-2 w-32 shrink-0 font-bold tracking-wider text-blue-700">STD DEV</span> Variance in structural response.</li><li className="flex"><span className="mr-2 w-32 shrink-0 font-bold tracking-wider text-blue-700">DOM FREQ</span> Shifts indicate stiffness changes.</li><li className="flex"><span className="mr-2 w-32 shrink-0 font-bold tracking-wider text-blue-700">TILT</span> Static deformation or settlement.</li>

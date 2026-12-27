@@ -12,7 +12,7 @@ import { KPIs } from "@/components/Dashboard/KPIs";
 import { ConditionStudy } from "@/components/Dashboard/ConditionStudy";
 import { DeckStudy } from "@/components/Dashboard/DeckStudy";
 import { Overview } from "@/components/Dashboard/Overview";
-import { PageIntro } from "@/components/Layout/PageIntro";
+import { Studio } from "@/components/Studio/Studio";
 
 import { ModelComparison } from "@/components/Dashboard/ModelComparison";
 import { DatasetCaseStudy } from "@/components/Dashboard/DatasetCaseStudy";
@@ -21,7 +21,7 @@ import { ScenarioCoverage } from "@/components/Dashboard/ScenarioCoverage";
 export default function Dashboard() {
   return (
     <div className="mx-auto max-w-[1280px] space-y-6 pb-12">
-      <PageIntro eyebrow="BridgeGuard ML" title="Bridge condition studies" description="Compare historical engineer ratings with model predictions from concrete radar, rebound hammer and ultrasonic measurements across India." />
+      <Studio />
       <ConditionStudy />
       <DeckStudy />
       <details className="rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -41,13 +41,13 @@ export default function Dashboard() {
         <HealthTrend />
         <PredictionCard />
       </div>
+      <SensorInputs />
       <ShapExplanation />
         </div>
       </details>
       <ModelComparison />
       <ScenarioCoverage />
       <DatasetCaseStudy />
-      <SensorInputs />
       <SystemStatus />
       <div className="border-t border-slate-200 pt-6 text-center text-xs leading-5 text-slate-500">SHAP indicates model-feature contribution, not structural causality. Review data and methodology before drawing engineering conclusions.</div>
 

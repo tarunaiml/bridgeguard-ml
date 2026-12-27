@@ -52,15 +52,15 @@ export function SystemStatus() {
           </span>
         </div>
 
-        {/* Hardware */}
+        {/* Workspace */}
         <div className="bg-[#eff6ff] p-4 rounded-lg border border-[#bfdbfe] flex flex-col justify-between">
           <div className="flex items-center gap-2 mb-3 text-[#1D4ED8]">
             <Zap className="w-4 h-4" />
-            <span className="text-[10px] font-bold uppercase tracking-widest">Hardware</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest">Workspace</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[11px] font-bold text-[#1E3A8A]">ESP32 + MPU6050 + DHT11</span>
-            <span className="text-[9px] font-bold text-[#3B82F6] uppercase tracking-widest mt-1">Planned / In Development</span>
+            <span className="text-[11px] font-bold text-[#1E3A8A]">Browser storage</span>
+            <span className="text-[9px] font-bold text-[#3B82F6] uppercase tracking-widest mt-1">Software only</span>
           </div>
         </div>
 

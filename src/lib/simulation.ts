@@ -1,8 +1,9 @@
 import { ConditionClass, SensorData } from '../types/bridge';
 
-const generateNoise = (magnitude: number) => (Math.random() - 0.5) * magnitude;
 
-export const generateSimulatedData = (condition: ConditionClass, previousData?: SensorData): SensorData => {
+export const generateSimulatedData = (condition: ConditionClass, previousData?: SensorData, sample=0): SensorData => {
+  let channel=0;
+  const generateNoise=(magnitude:number)=>0.5*magnitude*Math.sin(sample*.73+(++channel)*2.39);
   const now = new Date();
   const timestamp = now.toISOString().substring(11, 19); // HH:MM:SS
 

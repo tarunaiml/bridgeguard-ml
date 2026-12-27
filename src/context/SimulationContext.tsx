@@ -22,6 +22,7 @@ interface SimulationContextType {
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined);
 
 export const SimulationProvider = ({ children }: { children: ReactNode }) => {
+  const sample = React.useRef(0);
   const [mode, setMode] = useState<'SIMULATION' | 'MANUAL INPUT'>('SIMULATION');
   const [isRunning, setIsRunning] = useState(true);
   const [condition, setCondition] = useState<ConditionClass>('HEALTHY');
@@ -34,7 +35,7 @@ export const SimulationProvider = ({ children }: { children: ReactNode }) => {
 
     if (mode === 'SIMULATION' && isRunning) {
       interval = setInterval(() => {
-        const newData = generateSimulatedData(condition, currentData || undefined);
+        const newData = generateSimulatedData(condition, currentData || undefined, sample.current++);
         const newHealth = calculateHealthScore(newData);
 
         setCurrentData(newData);

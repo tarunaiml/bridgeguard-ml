@@ -1,8 +1,8 @@
 export function ArchitectureDiagram() {
   const steps = [
-    'ESP32 + Sensors',
-    'Sensor measurements',
-    'Data acquisition / transmission',
+    'Historical records',
+    'Software import',
+    'Input checks',
     'Preprocessing',
     'Health-relative feature extraction',
     'Normalization',
@@ -16,7 +16,7 @@ export function ArchitectureDiagram() {
   return (
     <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
       <h3 className="text-[#111827] font-bold uppercase text-xs tracking-widest mb-2 text-center">System Architecture</h3>
-      <p className="text-center text-[10px] font-bold text-[#64748B] tracking-widest uppercase mb-8">PLANNED HARDWARE PIPELINE</p>
+      <p className="text-center text-[10px] font-bold text-[#64748B] tracking-widest uppercase mb-8">SOFTWARE WORKFLOW</p>
       
       <div className="flex flex-col md:flex-row items-center justify-center space-y-2 md:space-y-0 md:space-x-2 w-full overflow-x-auto pb-4">
         {steps.map((step, idx) => (

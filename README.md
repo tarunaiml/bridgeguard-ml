@@ -1,5 +1,14 @@
 # BridgeGuard ML
 
+## Software-only scope
+
+BridgeGuard ML covers the workspace, model assessment and inspection records. No device integration is planned. The simulator is a deterministic software demonstration. User additions are local to IndexedDB in this browser. Export logs and the register as CSV or print a bridge report to PDF before clearing storage. Map tiles come from OpenStreetMap on request.
+
+The workspace uses the frozen 20-record logistic fit in fieldChecks.inventory.previous with assessment age and log(length / spans). Its percentage measures the model's tendency to flag a recorded girder defect. It is uncalibrated and cannot establish failure risk or safety. Comparison values are sensitivity checks. Survey map positions are transcribed from the 2013 JICA report for a subset with usable coordinates. The deck model screens for wide cracks independently. The photo model requires human confirmation of visible damage and distinguishes crack from concrete loss. Single crops are experimental.
+
+The browser photo encoder is the [ONNX Model Zoo MobileNetV2](https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet) opset 12 with the final classifier removed. ONNX Runtime Web 1.22.0 WASM runs locally. Licenses and model notes are in public/vision. Existing training data and model coefficients remain unchanged.
+
+
 BridgeGuard ML demonstrates vibration monitoring with a Next.js dashboard and a Flask classifier. The classifier detects train passage. Structural condition scores elsewhere in the UI are simulation heuristics. Neither output establishes bridge safety.
 
 ## Damage research on Indian bridges
