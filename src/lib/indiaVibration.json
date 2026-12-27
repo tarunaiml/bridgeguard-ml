@@ -1,0 +1,68 @@
+{
+  "mumbai": {
+    "name": "Amarmahal flyover",
+    "location": "Mumbai · Composite road girders",
+    "date": "2019-12-14",
+    "source": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=2729#page=48",
+    "table": "Indian Roads Congress · Paper 740 · Table 3",
+    "rate_hz": 400,
+    "readings": [
+      {
+        "time": "00:30",
+        "temperature_c": 27.06,
+        "frequency_hz": 3.326,
+        "damping_pct": 2.315,
+        "peak_g": 0.071,
+        "rms_g": 0.0059
+      },
+      {
+        "time": "18:30",
+        "temperature_c": 29.81,
+        "frequency_hz": 3.334,
+        "damping_pct": 2.16,
+        "peak_g": 0.109,
+        "rms_g": 0.0094
+      }
+    ]
+  },
+  "arches": {
+    "name": "Kalka–Shimla Mountain Railway",
+    "source": "https://www.researchgate.net/publication/354454293_Present_Day_Status_and_Numerical_Modeling_of_Heritage_Masonry_Bridges_of_Kalka-Shimla_Mountain_Railways",
+    "alternate": "https://doi.org/10.7764/rdlc.20.1.178",
+    "modes": [
+      {
+        "bridge": 493,
+        "transverse1_hz": 7.11,
+        "transverse2_hz": 11.77,
+        "vertical_hz": 22.41
+      },
+      {
+        "bridge": 541,
+        "transverse1_hz": 4.65,
+        "transverse2_hz": 11.38,
+        "vertical_hz": 23.85
+      }
+    ],
+    "alternate_541_transverse2_hz": 11.88
+  },
+  "leads": [
+    {
+      "site": "Gadwal 375",
+      "type": "Prestressed concrete box girder",
+      "observations": "Train vibrations before and after bearing replacement. No downloadable labeled crossing record located.",
+      "source": "https://kdmengineers.com/gadwal-bridge/"
+    },
+    {
+      "site": "Anji Khad",
+      "type": "Cable-stayed railway bridge",
+      "observations": "Accelerometers and temperature sensors in a wind-exposed setting. No synchronized crossing file located.",
+      "source": "https://www.proqio.com/use-cases/anji-khad-bridge"
+    },
+    {
+      "site": "Bogibeel",
+      "type": "Combined rail and road bridge",
+      "observations": "Load tests and monitoring of concrete and steel temperatures, wind and humidity. No matching eight-channel train windows located.",
+      "source": "https://www.encardio.com/blogs/bogibeel-bridge-asias-second-longest-rail-road-bridge"
+    }
+  ]
+}
