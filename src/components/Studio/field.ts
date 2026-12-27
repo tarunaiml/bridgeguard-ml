@@ -30,6 +30,8 @@ export type Entry = {
   result?: string;
   cost?: number;
   done?: boolean;
+  width?: number;
+  point?: string;
 };
 export type Workspace = {
   bridges: Bridge[];

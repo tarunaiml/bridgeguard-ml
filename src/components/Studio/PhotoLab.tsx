@@ -28,7 +28,7 @@ async function load() {
   const ort = win.ort!;
   ort.env.wasm.numThreads = 1;
   ort.env.wasm.wasmPaths = "/vision/";
-  const net = await ort.InferenceSession.create("/vision/encoder.onnx", {
+  const net = await ort.InferenceSession.create("/vision/regions.onnx", {
     executionProviders: ["wasm"],
   });
   return { net, ort };
@@ -55,8 +55,9 @@ async function infer(canvas: HTMLCanvasElement) {
     import("@/lib/upgradeStudy.json"),
   ]);
   const tensor = new ort.Tensor("float32", x, [1, 3, 224, 224]);
-  const z = (await net.run({ [net.inputNames[0]]: tensor }))[net.outputNames[0]]
-    .data;
+  const outputs = await net.run({ [net.inputNames[0]]: tensor });
+  const z = outputs["472"].data,
+    spatial = outputs["463"].data;
   const norm = Math.hypot(...z),
     m = study.photo;
   if (!norm || z.length !== m.weights.length)
@@ -66,13 +67,31 @@ async function infer(canvas: HTMLCanvasElement) {
     m.intercept,
   );
   const p = 1 / (1 + Math.exp(-logit));
-  return (
+  // Linear head over global average pooling. Each cell contributes to the
+  // same logit as the original classifier, before the intercept.
+  const sign = p >= m.threshold ? 1 : -1;
+  const cells = Array.from({ length: 49 }, (_, i) =>
+    m.weights.reduce(
+      (a, w, k) => a + (sign * w * spatial[49 * k + i]) / norm,
+      0,
+    ),
+  );
+  const peak = Math.max(...cells),
+    best = cells.indexOf(peak);
+  const location =
+    peak > 0
+      ? String.fromCharCode(65 + (best % 7)) + (1 + Math.floor(best / 7))
+      : "none";
+  const label =
     (p >= m.threshold ? "Crack" : "Concrete loss") +
     " · crack score " +
     pct(p) +
     " · cutoff " +
-    pct(m.threshold)
-  );
+    pct(m.threshold);
+  return {
+    label: label + " · strongest region " + location,
+    cells: cells.map((v) => (peak > 0 ? Math.max(0, v / peak) : 0)),
+  };
 }
 
 export function PhotoLab({
@@ -86,6 +105,7 @@ export function PhotoLab({
     [result, show] = useState(""),
     [error, fail] = useState(""),
     [note, annotate] = useState("");
+  const [cells, map] = useState<number[]>([]);
   const [crop, adjust] = useState([1, 50, 50]);
   const preview = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -114,6 +134,7 @@ export function PhotoLab({
     run(true);
     fail("");
     show("");
+    map([]);
     confirm(false);
     set(undefined);
     adjust([1, 50, 50]);
@@ -158,7 +179,44 @@ export function PhotoLab({
           disabled={busy}
           onChange={(e) => upload(e.target.files?.[0])}
         />
-        <canvas ref={preview} hidden={!image} className="bg-photo" />
+        <div style={{ position: "relative", maxWidth: 480 }} hidden={!image}>
+          <canvas
+            ref={preview}
+            className="bg-photo"
+            style={{ display: "block" }}
+          />
+          {cells.length > 0 && (
+            <div
+              aria-label="Class activation map"
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "grid",
+                gridTemplateColumns: "repeat(7,1fr)",
+                gridTemplateRows: "repeat(7,1fr)",
+              }}
+            >
+              {cells.map((v, i) => (
+                <span
+                  key={i}
+                  style={{
+                    background: "rgba(255,92,0," + v * 0.55 + ")",
+                    border:
+                      v === 1 ? "3px solid #fef08a" : "1px solid #ffffff22",
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+        {cells.length > 0 && (
+          <small>
+            Orange marks regions supporting the predicted class. Yellow outlines
+            the strongest positive region, if any. Columns A–G run left to right
+            and rows 1–7 from top to bottom. These are model cues, not verified
+            damage boundaries. The gallery saves the clean view and region ID.
+          </small>
+        )}
         {image &&
           ["Zoom", "Horizontal position", "Vertical position"].map(
             (label, i) => (
@@ -179,6 +237,7 @@ export function PhotoLab({
                     confirm(false);
                     adjust(crop.map((v, k) => (i === k ? +e.target.value : v)));
                     show("");
+                    map([]);
                   }}
                 />
               </label>
@@ -202,6 +261,7 @@ export function PhotoLab({
             onChange={(e) => {
               confirm(e.target.checked);
               show("");
+              map([]);
             }}
           />
           I can see cracking or concrete loss in this region.
@@ -218,7 +278,9 @@ export function PhotoLab({
               canvas
                 .getContext("2d")!
                 .drawImage(preview.current!, 0, 0, 224, 224);
-              show(await infer(canvas));
+              const prediction = await infer(canvas);
+              show(prediction.label);
+              map(prediction.cells);
             } catch (err) {
               ready = undefined;
               fail(

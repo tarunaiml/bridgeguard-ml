@@ -1,7 +1,10 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
+import { Vault } from "./Vault";
+import { Outlook } from "./Outlook";
 import Image from "next/image";
 import {
+  Cloud,
   Plus,
   Printer,
   MapPinned,
@@ -35,8 +38,22 @@ import { SurveyMap } from "./SurveyMap";
 import { BridgeScene } from "./BridgeScene";
 import { PhotoLab } from "./PhotoLab";
 import "./studio.css";
-const tabs = ["Overview", "Register", "Deck tests", "Logbook", "Photo lab"];
-const icons = [LayoutGrid, Rows3, ChartNoAxesCombined, BookOpen, ScanLine];
+const tabs = [
+  "Overview",
+  "Register",
+  "Deck tests",
+  "Logbook",
+  "Photo lab",
+  "Cloud",
+];
+const icons = [
+  LayoutGrid,
+  Rows3,
+  ChartNoAxesCombined,
+  BookOpen,
+  ScanLine,
+  Cloud,
+];
 const today = () => new Date().toISOString().slice(0, 10);
 function result(e: Entry) {
   const v = deck(e);
@@ -347,6 +364,11 @@ export function Studio() {
           src={e.photo}
         />
       )}
+      {e.width != null && (
+        <p>
+          {e.point} · {e.width} mm
+        </p>
+      )}
       {e.velocity && (
         <p>
           {e.velocity} km/s · rebound {e.rebound}
@@ -379,7 +401,11 @@ export function Studio() {
         {tabs.map((t, i) => {
           const Icon = icons[i];
           return (
-            <button key={t} aria-pressed={tab === i} onClick={() => move(i)}>
+            <button
+              key={t}
+              aria-pressed={tab === (i === 5 ? 7 : i)}
+              onClick={() => move(i === 5 ? 7 : i)}
+            >
               <Icon />
               {t}
             </button>
@@ -484,6 +510,7 @@ export function Studio() {
               )}
             </section>
           </div>
+          <Outlook bridge={b} entries={list} key={b.id} />
           <div className="bg-stats">
             {[
               ["Built", b.built || "Unknown"],
@@ -675,6 +702,14 @@ export function Studio() {
                 e.preventDefault();
                 const el = e.currentTarget,
                   f = new FormData(el);
+                const point = String(f.get("point") || "").trim(),
+                  width = f.get("width");
+                if (!!point != !!width) {
+                  tell(
+                    "Enter both the crack location and width, or leave both empty.",
+                  );
+                  return;
+                }
                 if (
                   await add([
                     {
@@ -683,6 +718,8 @@ export function Studio() {
                       date: String(f.get("date")),
                       note: String(f.get("note")),
                       bridge: b.id,
+                      point: point || undefined,
+                      width: width ? Number(width) : undefined,
                       cost: f.get("cost") ? Number(f.get("cost")) : undefined,
                     },
                   ])
@@ -707,6 +744,31 @@ export function Studio() {
                   max={type === "Reminder" ? undefined : today()}
                 />
               </label>
+              {type === "Inspection" && (
+                <>
+                  <label>
+                    Crack location ID (optional)
+                    <input
+                      name="point"
+                      maxLength={80}
+                      placeholder="Pier 2 · north face · C1"
+                    />
+                  </label>
+                  <label>
+                    Measured width (mm)
+                    <input
+                      type="number"
+                      name="width"
+                      step="any"
+                      min="0"
+                      max="1000"
+                    />
+                  </label>
+                  <small>
+                    Use the same ID on each visit for the forecast in Overview.
+                  </small>
+                </>
+              )}
               {type === "Repair" && (
                 <label>
                   Cost (₹)
@@ -775,7 +837,8 @@ export function Studio() {
           }}
         />
       )}
-      {tab >= 5 && (
+      {tab === 7 && <Vault data={data} restore={(next) => save(next, 0)} />}
+      {(tab === 5 || tab === 6) && (
         <section className="bg-panel">
           <h3>
             {tab === 5
@@ -853,8 +916,8 @@ export function Studio() {
         </section>
       )}
       <small>
-        Changes and saved crops stay in this browser. Clearing site data removes
-        them. Map tiles load from OpenStreetMap when requested.
+        Changes stay in this browser until you export or back up. Clearing site
+        data removes them. Map tiles load from OpenStreetMap when requested.
       </small>
       <div className="bg-report">
         <h1>BridgeGuard ML · Inspection report</h1>
