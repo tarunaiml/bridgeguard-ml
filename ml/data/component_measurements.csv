@@ -1,0 +1,23 @@
+bridge,location,measure,unit,values,page,source,qualification
+Nand Nagri,Panel P6-P7/13,Crack width,mm,0.1,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P11-P12/12,Crack width,mm,1.2,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P12-P13/26,Crack width,mm,0.3,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P12-P13/24,Crack width,mm,1.1,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P16-P17/25,Crack width,mm,0.1,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P17-P18/17,Crack width,mm,0.5,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P20-P21/13,Crack width,mm,0.3,76,Delhi,Deck panel measurement
+Nand Nagri,Panel P13-P14/25,Crack width,mm,0.1,76,Delhi,Deck panel measurement
+Nand Nagri,Panel cores,Equivalent cube strength,MPa,31 to 43,84,Delhi,Mean 37. Damaged panels excluded from coring
+Nand Nagri,Steel girder plates,Thickness,mm,16 28.5 16.1 28.6 16.2 28.7,77,Delhi,No thickness loss or corrosion reported at these six test points
+Nand Nagri,P17-P18 panels 17 and 18,Repair,record,Recast,87,Delhi,Panel record only
+Nand Nagri,Ten test points,Carbonation depth,mm,12 11 10 16 8 10 9 10 11 10,69,Delhi,Below cover depth. Not a corrosion rate
+Thamirabarani,P14-P13 LHS,Crack width notation,mm,0.22,20,CRRI,Figure 5 schematic legend only. Excluded from training
+Thamirabarani,S1 to S9,Equivalent cube strength,MPa,35 23.3 27 17.9 27.4 22.2 27.8 36.8 15.9,89,CRRI,Table 33 cores across abutments piers and slabs
+Thamirabarani,S10 S12 S13 S14,Equivalent cube strength,MPa,26 19.3 28 22.3,90,CRRI,Table 33 cores from piers and abutments
+Thamirabarani,LHS carriageway,Repair,record,Completed 29 Oct 2018,11,CRRI,Epoxy grouting and patch repairs described on p.101
+Thamirabarani,P6-P7 RHS web,Carbonation depth,mm,30,85,CRRI,Downstream face. Carbonation does not quantify section loss
+Birendra Sasmal Setu,Surface,Rebound estimate,MPa,30 to 40,25,Bengal,Range only. Visibly deteriorated zones were excluded
+Birendra Sasmal Setu,Girder cores,Core strength,MPa,Below 30,25,Bengal,Almost all tested girder locations
+Birendra Sasmal Setu,Concrete,Minimum ultrasonic pulse velocity,km/s,1.69,25,Bengal,Reported low value
+Birendra Sasmal Setu,Reinforcement,Corrosion,description,Significant,25,Bengal,Exposed corroded bars and damaged tendons. No quantitative loss inferred
+Birendra Sasmal Setu,Girders,Repair,record,Epoxy injection,28,Bengal,After assessment. Excluded as a predictor

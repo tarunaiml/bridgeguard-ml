@@ -370,6 +370,7 @@ export default function Page() {
           <span className="bg-kicker">India / Inspection evidence</span>
           <h1>Defects and deterioration</h1>
         </div>
+        <Link href="/materials">Field measurements ↗</Link>
         <Link href="/">Bridge workspace ↗</Link>
       </div>
       <p>
