@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import audit from "@/lib/inspectionAudit.json";
-import { estimate, type Study } from "@/lib/inspectionRisk";
+import audit from "@/lib/inspectionCalibration.json";
+import history from "@/lib/inspectionHistory.json";
+import { calibrated, type Study } from "@/lib/inspectionRisk";
 import { csv } from "@/components/Studio/field";
 import "@/components/Studio/studio.css";
 
@@ -21,13 +22,15 @@ function Experiment({ id }: { id: Study }) {
   const [age, setAge] = useState(String(record.age ?? ""));
   const [length, setLength] = useState(String(record.length));
   const [spans, setSpans] = useState(String(record.spans ?? ""));
+  const [structure, setStructure] = useState<string>(record.structure);
   let result;
   try {
-    result = estimate(
+    result = calibrated(
       id,
       age === "" ? null : Number(age),
       Number(length),
       Number(spans),
+      structure,
     );
   } catch {
     result = null;
@@ -76,7 +79,9 @@ function Experiment({ id }: { id: Study }) {
           </p>
           {(
             [
-              ["Model", r.brier],
+              ["Calibrated", r.brier],
+              ["Before calibration", m.raw.brier],
+              ["Previous release", m.original.brier],
               ["Baseline", r.constant],
             ] as const
           ).map(([name, value]) => (
@@ -88,6 +93,11 @@ function Experiment({ id }: { id: Study }) {
               <progress max={1} value={value} />
             </div>
           ))}
+          <small>
+            Calibration used predictions made with each training site left out
+            in turn ({m.sites} groups). No test labels were used to fit the
+            adjustment.
+          </small>
           <div className="bg-callout">
             <b>
               At a 50% cutoff · {r.n - r.fn - r.fp}/{r.n} matched
@@ -159,6 +169,7 @@ function Experiment({ id }: { id: Study }) {
                 pick(i);
                 if (i >= 0) {
                   const row = m.test[i];
+                  setStructure(row.structure);
                   setAge(String(row.age ?? ""));
                   setLength(String(row.length));
                   setSpans(String(row.spans ?? ""));
@@ -170,6 +181,20 @@ function Experiment({ id }: { id: Study }) {
                 <option key={x.bridge} value={i}>
                   {x.bridge}
                 </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {defect ? "Girder material" : "Superstructure"}
+            <select
+              value={structure}
+              onChange={(e) => {
+                pick(-1);
+                setStructure(e.target.value);
+              }}
+            >
+              {Object.keys(m.counts).map((k) => (
+                <option key={k}>{k}</option>
               ))}
             </select>
           </label>
@@ -215,14 +240,20 @@ function Experiment({ id }: { id: Study }) {
           {result ? (
             <div className="bg-callout">
               <div className="bg-row">
-                <b>Experimental estimate</b>
+                <b>Calibrated estimate · research only</b>
                 <strong style={{ fontSize: 24 }}>
                   {fmt(result.probability)}
                 </strong>
               </div>
+              <small>
+                Previous model {fmt(result.previous)} · Before calibration{" "}
+                {fmt(result.raw)} · {result.trainingExamples} training records
+                for this form
+              </small>
               {result.imputedAge && (
                 <small>
-                  Missing age replaced with training median of {m.median} years.
+                  Missing age replaced with training median of{" "}
+                  {Math.expm1(m.imputedLogAge).toFixed(1)} years.
                 </small>
               )}
               {result.outside && <b>Outside the training range</b>}
@@ -244,8 +275,8 @@ function Experiment({ id }: { id: Study }) {
             <p role="alert">Check age, length and any required span count.</p>
           )}
           <small>
-            Only dimensions and age enter this model. This result cannot
-            estimate future failure, change an alert or certify a bridge.
+            The model uses dimensions, structural form and age. This result
+            cannot estimate future failure, change an alert or certify a bridge.
           </small>
         </section>
       </div>
@@ -262,7 +293,10 @@ function Experiment({ id }: { id: Study }) {
               <tr>
                 <th>Bridge and source</th>
                 <th>Group</th>
-                <th>Prediction</th>
+                <th>Form</th>
+                <th>Previous</th>
+                <th>Before calibration</th>
+                <th>Calibrated</th>
                 <th>Finding</th>
                 <th>At 50%</th>
               </tr>
@@ -276,6 +310,9 @@ function Experiment({ id }: { id: Study }) {
                     </a>
                   </td>
                   <td>{x.cohort}</td>
+                  <td>{x.structure}</td>
+                  <td>{fmt(x.previous)}</td>
+                  <td>{fmt(x.raw)}</td>
                   <td>
                     {fmt(x.probability)} {x.outside ? "*" : ""}
                   </td>
@@ -301,6 +338,26 @@ function Experiment({ id }: { id: Study }) {
           Download training records
         </button>
       </section>
+      {m.additional.length > 0 && (
+        <section className="bg-panel">
+          <h3>Additional checks outside the comparison</h3>
+          <p>
+            All these reports contain findings. They cannot measure false alarms
+            and are excluded from the comparison above.
+          </p>
+          {m.additional.map((x) => (
+            <div key={x.bridge}>
+              <a href={x.url} target="_blank" rel="noreferrer">
+                {x.bridge} ↗
+              </a>{" "}
+              · {fmt(x.probability)} · {x.probability < 0.5 ? "Miss" : "Match"}
+              {x.outside ? " · Outside training range" : ""}
+              {x.age === null ? " · Age imputed" : ""}
+              <small>{x.note}</small>
+            </div>
+          ))}
+        </section>
+      )}
     </>
   );
 }
@@ -327,23 +384,39 @@ export default function Page() {
           </button>
         ))}
       </div>
+      <p className="bg-warn">
+        {id === "defect"
+          ? "The updated model still has higher probability error than the constant baseline. Five false alarms and four misses remain."
+          : "These models overestimate deterioration on NH54 and underestimate it on NH51. Calibration does not establish reliable individual risks."}
+      </p>
       <Experiment key={id} id={id} />
       <section className="bg-panel">
-        <span className="bg-kicker">Repeat observations</span>
-        <h3>Mahi Bridge 65 · Gujarat</h3>
+        <div className="bg-row">
+          <h3>Repeat observations</h3>
+          <button onClick={() => csv("inspection-history.csv", history)}>
+            Download history
+          </button>
+        </div>
         <p>
-          A diagonal crack in span 17 was repaired in 1994. Another was repaired
-          in span 1 in 2002. Inspectors recorded six more cracks in 2011–13.
-          These events concern different members and include repairs. They
-          cannot establish a growth rate for a single crack.
+          Earlier inspections, repairs and follow-ups are grouped by site. Dates
+          and components vary. These reports cannot support an annual
+          deterioration rate and are excluded from model inputs.
         </p>
-        <a
-          href="https://iricen.gov.in/iricen/journals/June-2021.pdf#page=55"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Indian Railways case history · pp. 55–56 ↗
-        </a>
+        {Array.from(new Set(history.map((r) => r.site))).map((site) => (
+          <details key={site}>
+            <summary>{site}</summary>
+            {history
+              .filter((r) => r.site === site)
+              .map((r) => (
+                <article key={r.period}>
+                  <a href={r.url} target="_blank" rel="noreferrer">
+                    {r.period} · {r.kind} ↗
+                  </a>
+                  <p>{r.observation}</p>
+                </article>
+              ))}
+          </details>
+        ))}
       </section>
     </section>
   );

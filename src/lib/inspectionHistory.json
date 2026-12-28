@@ -1,0 +1,107 @@
+[
+  {
+    "site": "Vasai Creek 73 and 75",
+    "period": "2003",
+    "kind": "Inspection",
+    "observation": "Cracks noted during annual inspections after earlier visits without visible surface cracks.",
+    "url": "https://openjicareport.jica.go.jp/pdf/12288031_01.pdf#page=102"
+  },
+  {
+    "site": "Vasai Creek 73 and 75",
+    "period": "After 2003",
+    "kind": "Monitoring",
+    "observation": "Quarterly monitoring found length increases. The report also describes epoxy treatment without a treatment date.",
+    "url": "https://openjicareport.jica.go.jp/pdf/12288031_01.pdf#page=102"
+  },
+  {
+    "site": "Vasai Creek 73 and 75",
+    "period": "2015",
+    "kind": "Follow-up",
+    "observation": "No further increase in crack count or length was reported when the speed restriction was lifted.",
+    "url": "https://openjicareport.jica.go.jp/pdf/12288031_01.pdf#page=103"
+  },
+  {
+    "site": "Vasai Creek 73 and 75",
+    "period": "2016",
+    "kind": "Survey",
+    "observation": "Surveyors documented fine cracks. The two bridges share one account.",
+    "url": "https://openjicareport.jica.go.jp/pdf/12288031_01.pdf#page=102"
+  },
+  {
+    "site": "Delisle ROB",
+    "period": "2016",
+    "kind": "Survey",
+    "observation": "Lower Parel bridge listed as Delise in the survey. Inspectors confirmed bottom flange section loss and substantial rust.",
+    "url": "https://openjicareport.jica.go.jp/pdf/12288031_01.pdf#page=90"
+  },
+  {
+    "site": "Delisle ROB",
+    "period": "July 2018",
+    "kind": "Audit",
+    "observation": "An IIT audit again identified extensive corrosion and recommended closure. No comparable thickness measurement was published.",
+    "url": "https://indianexpress.com/article/cities/mumbai/iit-six-of-10-bridges-checked-need-repair-close-traffic-on-lower-parel-rob-5270382/"
+  },
+  {
+    "site": "Palarivattom",
+    "period": "16 Mar 2018",
+    "kind": "Inspection",
+    "observation": "The inspection consultant reported cracks and recommended rehabilitation.",
+    "url": "https://api.sci.gov.in/supremecourt/2020/1642/1642_2020_33_22_24074_Judgement_22-Sep-2020.pdf#page=2"
+  },
+  {
+    "site": "Palarivattom",
+    "period": "2019",
+    "kind": "Engineering assessment",
+    "observation": "IIT findings cited in the judgment indicated that 97 of 102 RCC girders needed strengthening. That count cannot be compared with an earlier count of cracks.",
+    "url": "https://api.sci.gov.in/supremecourt/2020/1642/1642_2020_33_22_24074_Judgement_22-Sep-2020.pdf#page=4"
+  },
+  {
+    "site": "Gokhale ROB",
+    "period": "July 2018",
+    "kind": "Incident and audit",
+    "observation": "An audit followed a partial collapse. Traffic was later allowed on only part of the bridge.",
+    "url": "https://www.hindustantimes.com/cities/mumbai-news/key-andheri-connector-gokhale-bridge-to-be-shut-for-2-years-101667417011716.html"
+  },
+  {
+    "site": "Gokhale ROB",
+    "period": "Sep 2022",
+    "kind": "Inspection",
+    "observation": "Inspectors reported cracking and steel corrosion on the operating portion. The component coverage differs from 2018.",
+    "url": "https://www.hindustantimes.com/cities/mumbai-news/key-andheri-connector-gokhale-bridge-to-be-shut-for-2-years-101667417011716.html"
+  },
+  {
+    "site": "Bilaspur 46",
+    "period": "Nov 2005 to Jul 2007",
+    "kind": "Inspection",
+    "observation": "Cracks were found on the up and middle lines. The report groups both lines.",
+    "url": "https://iricen.gov.in/iricen/books_jquery/inspection%20and%20maintenance%20of%20steel%20girders.pdf#page=257"
+  },
+  {
+    "site": "Bilaspur 46",
+    "period": "After repair",
+    "kind": "Follow-up",
+    "observation": "No cracks reported at the repaired location. The check date is unspecified.",
+    "url": "https://iricen.gov.in/iricen/books_jquery/inspection%20and%20maintenance%20of%20steel%20girders.pdf#page=259"
+  },
+  {
+    "site": "Mahi 65",
+    "period": "4 Aug 1994",
+    "kind": "Inspection and repair",
+    "observation": "Diagonal crack recorded in span 17 and repaired by splicing and welding.",
+    "url": "https://iricen.gov.in/iricen/journals/June-2021.pdf#page=55"
+  },
+  {
+    "site": "Mahi 65",
+    "period": "24 Sep 2002",
+    "kind": "Inspection and repair",
+    "observation": "Another diagonal crack was repaired in span 1.",
+    "url": "https://iricen.gov.in/iricen/journals/June-2021.pdf#page=56"
+  },
+  {
+    "site": "Mahi 65",
+    "period": "2011 to 2013",
+    "kind": "Inspection",
+    "observation": "Six further cracks observed across diagonal and vertical members.",
+    "url": "https://iricen.gov.in/iricen/journals/June-2021.pdf#page=56"
+  }
+]

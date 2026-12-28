@@ -162,3 +162,21 @@ Open /inspection-risk. Rebuild with `python ml/train_inspections.py` and run `no
 **Protocol.** Fixed logistic regression (C=0.25) using age and log mean span for defects, age and log total length for deterioration. No class reweighting or tuning against audit labels. Compare squared probability error (Brier) with the training proportion assigned to every test record. Defect error was 0.260 vs 0.194. NH54 error was 0.239 vs 0.347. NH51 error was 0.264 vs 0.305. The samples are small, correlated and subject to selection bias. The two corridor tests show poor agreement between predicted and observed rates. No model is established as calibrated.
 
 **Forecast checks.** The logbook tests the existing crack trend using earlier same-point observations after the latest repair. The first three dates must span at least 60 days. At each eligible later visit compare absolute error in mm with the previous reading carried forward, using only predictions within the original horizon. This local replay is separate from external validation.
+
+## Grouped inspection calibration
+
+The inspection dashboard now uses the calibrated research models. Rebuild with `python ml/calibrate_inspections.py` (NumPy, SciPy and scikit-learn). GET /api/inspection-risk?version=calibrated returns the updated studies. For POST add structure to the previous inputs. Use Steel, Prestressed or Reinforced for defect and Slab or Girder for deterioration and reverse. Omitting structure retains the prior version for existing integrations. The original selector, alerts and Studio dial remain unchanged.
+
+The defect model adds log span count and material indicators to log mean span and log(1 + age). The corridor models use slab versus girder, log length and log(1 + age). Structure comes from the inventory design table and linked case descriptions. Steel has only one training example. Mixed prestressed forms use the prestressed category. The Palarivattom extra case uses its original RC girders. The corridor labels are broad descriptions of current deterioration. Missing log age uses the fold median.
+
+For each training site, omit that site before fitting imputation, scaling and logistic regression. Keep paired Mandvi and Rongkhon structures together. Fit a nonnegative slope and offset to the out-of-fold logits by minimizing logistic loss with a quadratic penalty toward the identity transformation. Refit the classifier on all development rows and apply the frozen calibration to the held-out bridges. The previous release already reported these test sets, so this comparison is retrospective. The highway tests reverse training and testing on the same 16 bridges. They cannot be pooled as independent replications.
+
+| Test | Previous Brier | New inputs alone | Calibrated | Constant |
+| --- | ---: | ---: | ---: | ---: |
+| Girder defect | 0.260 | 0.318 | 0.228 | 0.194 |
+| NH54 | 0.239 | 0.210 | 0.179 | 0.347 |
+| NH51 | 0.264 | 0.203 | 0.189 | 0.305 |
+
+Calibration improved probability error across these tests but did not establish accurate individual probabilities. At 0.5, defect classification dropped from 12 to 11 correct out of 20. The railway case reports contain only positives. Three additional positive checks stay separate. Rudramata and Palarivattom appeared in earlier research. The unnamed NH51 crossing at km 140+690 lacks construction year and is evaluated with training median age only in the NH54-trained direction.
+
+The 15 observations in ml/data/inspection_history.csv are grouped into six histories with links. Some are summaries, repair events or retrospective accounts. Vasai 73 and 75 share one narrative. Delisle appears as Delise in JICA. The reports lack consistent intervals and matched measurements on the same member over time. History rows are excluded from both fitting and evaluation as independent samples. No future deterioration rate or safety recommendation follows from these scores.

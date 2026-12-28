@@ -1,3 +1,4 @@
+import models from "./inspectionCalibration.json" with { type: "json" };
 import audit from "./inspectionAudit.json" with { type: "json" };
 
 export type Study = keyof typeof audit;
@@ -88,4 +89,44 @@ export function checkTrend(visits: Visit[]) {
   return errors.length
     ? { n: errors.length, mae: avg(errors), constant: avg(unchanged) }
     : null;
+}
+
+export function calibrated(
+  study: Study,
+  age: number | null,
+  length: number,
+  spans: number | undefined,
+  structure: string,
+) {
+  const prior = estimate(study, age, length, spans);
+  const m = models[study];
+  if (typeof structure !== "string" || !Object.hasOwn(m.counts, structure))
+    throw Error("Unsupported structural form");
+  const logAge = age === null ? m.imputedLogAge : Math.log1p(age);
+  const x =
+    study === "defect"
+      ? [
+          logAge,
+          Math.log(length / spans!),
+          Math.log(spans!),
+          Number(structure === "Steel"),
+          Number(structure === "Prestressed"),
+        ]
+      : [logAge, Math.log(length), Number(structure === "Slab")];
+  const z = m.weights.reduce(
+    (sum, w, i) => sum + w * ((x[i] - m.mean[i]) / m.scale[i]),
+    m.intercept,
+  );
+  return {
+    ...prior,
+    structure,
+    previous: prior.probability,
+    raw: 1 / (1 + Math.exp(-z)),
+    probability: 1 / (1 + Math.exp(-(m.slope * z + m.bias))),
+    outside: x.some(
+      (v, i) => v < m.bounds[0][i] - 1e-10 || v > m.bounds[1][i] + 1e-10,
+    ),
+    calibration: "grouped-out-of-fold",
+    trainingExamples: (m.counts as Record<string, number>)[structure],
+  };
 }
