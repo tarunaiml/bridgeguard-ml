@@ -20,6 +20,7 @@ export default function FollowUp() {
           <span className="bg-kicker">BridgeGuard ML / Indian Railways</span>
           <h1>Dated bridge measurements</h1>
         </div>
+        <Link href="/crack-history">Crack history ↗</Link>
         <Link href="/transfer">Unseen bridge results ↗</Link>
       </div>
       <div className="bg-warn">

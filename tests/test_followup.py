@@ -22,7 +22,8 @@ class FollowupTests(unittest.TestCase):
 
     def fixture(self):
         # Fabricated unit-test records only. Never written to any dataset or report.
-        return [dict(site_id=f"test-{i}-{split}", component_id="mock", country="IN", split=split,
+        return [dict(site_id=f"test-{i}-{split}", component_id="mock", crack_id="marked", measurement_method="test",
+                     repair_log_start="2000-01-01",repair_log_end="2001-04-01", country="IN", split=split,
                      first_date="2000-01-01", second_date="2000-04-01", assessment_date="2001-04-01",
                      width1_mm="1", width2_mm=str(1+i), same_location_method="yes",
                      untreated_through_assessment="yes", engineer_change=label,
@@ -31,7 +32,8 @@ class FollowupTests(unittest.TestCase):
 
     def test_reject(self):
         for k,v in [("assessment_date","2000-03-01"), ("untreated_through_assessment","unknown"),
-                    ("same_location_method","no"), ("repair_log_source",""), ("width1_mm","nan"),
+                    ("same_location_method","no"), ("repair_log_start","2000-01-02"), ("repair_log_end","2001-03-31"),
+                    ("crack_id","unknown"), ("measurement_method",""), ("repair_log_source",""), ("width1_mm","nan"),
                     ("engineer_change","within limits"), ("site_id"," TEST-0-TRAIN ")]:
             rows = self.fixture()
             rows[-1][k] = v

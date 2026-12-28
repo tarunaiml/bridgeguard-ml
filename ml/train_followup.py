@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+import re
 from datetime import date
 from pathlib import Path
 
@@ -11,11 +12,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-FIELDS = "site_id,component_id,country,split,first_date,second_date,width1_mm,width2_mm,same_location_method,untreated_through_assessment,assessment_date,engineer_change,measurement_source,repair_log_source,assessment_source".split(",")
+FIELDS = "site_id,component_id,country,split,first_date,second_date,width1_mm,width2_mm,same_location_method,untreated_through_assessment,assessment_date,engineer_change,measurement_source,repair_log_source,assessment_source,crack_id,measurement_method,repair_log_start,repair_log_end".split(",")
 
 
 def extract(row):
-    if any(not (row.get(k) or "").strip() for k in FIELDS):
+    if None in row or any((row.get(k) or "").strip().casefold() in {"", "unknown", "none", "n/a", "na", "-"} for k in FIELDS):
         raise ValueError("Missing evidence or field")
     if row["country"] != "IN" or row["split"] not in ("train", "calibrate", "external"):
         raise ValueError("Expected IN and a predefined split")
@@ -24,6 +25,15 @@ def extract(row):
     if row["engineer_change"] not in ("worse", "stable"):
         raise ValueError("No verified engineer change label")
     a, b, c = (date.fromisoformat(row[k]) for k in ("first_date", "second_date", "assessment_date"))
+    start, end = (date.fromisoformat(row[k]) for k in ("repair_log_start", "repair_log_end"))
+    if start > a or end < c:
+        raise ValueError("Repair records must cover the first measurement through assessment")
+    for key in ("first_date","second_date","assessment_date","repair_log_start","repair_log_end"):
+        if date.fromisoformat(row[key]).isoformat() != row[key]:
+            raise ValueError("Use YYYY-MM-DD for all dates")
+    for key in ("width1_mm", "width2_mm"):
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", row[key]):
+            raise ValueError("Use decimal widths in millimetres")
     days = (b-a).days
     if days <= 0 or not 335 <= (c-b).days <= 395:
         raise ValueError("Expected two prior dates and an assessment at 365 ± 30 days")
@@ -39,7 +49,7 @@ def evaluate(rows):
     used = set()
     for row in rows:
         x,y = extract(row)
-        site = row["site_id"].strip().casefold()
+        site = " ".join(row["site_id"].split()).casefold()
         if site in used:
             raise ValueError("Only one preregistered component per canonical bridge site")
         used.add(site)

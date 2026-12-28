@@ -1,0 +1,74 @@
+[
+  {
+    "bridge": "Bridge 365",
+    "state": "Assam",
+    "component": "Side walls of first RCC box",
+    "period": "June 2016 – January 2018",
+    "observation": "Changes of about 0.3 mm and 0.2 mm",
+    "interpretation": "CRRI reviewed monitoring with vibrating wire gauges. These changes refer to side walls. They are not consecutive absolute widths of one crack.",
+    "missing": "Marked crack readings, repair log and later assessment",
+    "source": "CRRI • pp. 58–59",
+    "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=70",
+    "eligible": false
+  },
+  {
+    "bridge": "Tundla rail underbridge",
+    "state": "Uttar Pradesh",
+    "component": "Abutment cap A2",
+    "period": "August and September 2016 inspections",
+    "observation": "Glass tell-tales indicated stability",
+    "interpretation": "CRRI reported no further movement based on monitoring reports and recommended sealing. The recommendation does not establish when work happened.",
+    "missing": "Dated widths, repair log and dated outcome after the second reading",
+    "source": "CRRI • pp. 59–62",
+    "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=73",
+    "eligible": false
+  },
+  {
+    "bridge": "Visakhapatnam Port Trust",
+    "state": "Andhra Pradesh",
+    "component": "Girder G2 on spans 63–64 and 70–71",
+    "period": "Published March 2019",
+    "observation": "Opening under load of 0.9 mm and 0.6 mm",
+    "interpretation": "Engineers identified active cracks during a static load test. Each value describes a different span in the same test programme.",
+    "missing": "Comparable visits under matched loads, repair log and follow-up",
+    "source": "CEAI • Table 3",
+    "url": "https://www.ceai.org.in/Files/Events/698fe2f2-9a90-4bba-8e6c-62441a8e4d5d.pdf#page=45",
+    "eligible": false
+  },
+  {
+    "bridge": "Varsova road bridge",
+    "state": "Maharashtra",
+    "component": "Soffit on the Mumbai side",
+    "period": "Earlier main-span repairs in 2002",
+    "observation": "One crack estimated at 4–5 mm",
+    "interpretation": "The authors described an existing crack and earlier grouting. The two endpoints give a width range at one inspection.",
+    "missing": "Repeat measurement, complete repair records and outcome",
+    "source": "Indian Roads Congress • Paper 673",
+    "url": "https://irc.nic.in/admnis/admin/showimg.aspx?ID=691#page=19",
+    "eligible": false
+  },
+  {
+    "bridge": "Palarivattom flyover",
+    "state": "Kerala",
+    "component": "Girder inventory",
+    "period": "2018 inspection and 2019 reviews",
+    "observation": "99 of 2,183 girder cracks above 0.36 mm",
+    "interpretation": "The judgment reports counts by width threshold. It does not link individual readings across visits.",
+    "missing": "Same-crack histories, verified repair intervals and linked assessments",
+    "source": "Supreme Court • pp. 2–6",
+    "url": "https://api.sci.gov.in/supremecourt/2020/1642/1642_2020_33_22_24074_Judgement_22-Sep-2020.pdf#page=6",
+    "eligible": false
+  },
+  {
+    "bridge": "Nand Nagri flyover",
+    "state": "Delhi",
+    "component": "Eight deck panel locations",
+    "period": "Investigation in Delhi Assembly record",
+    "observation": "0.1–1.2 mm across panels",
+    "interpretation": "The smallest and largest widths are from different panels. Some panels were recast.",
+    "missing": "Dated repeats, untreated intervals and subsequent assessment",
+    "source": "Delhi Assembly • PDF p. 76",
+    "url": "https://delhiassembly.delhi.gov.in/sites/default/files/dlas/question/us-134-20220328.pdf#page=76",
+    "eligible": false
+  }
+]
