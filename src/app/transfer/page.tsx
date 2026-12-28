@@ -31,6 +31,7 @@ export default function Transfer() {
           <span className="bg-kicker">BridgeGuard ML / Independent checks</span>
           <h1>Unseen bridge results</h1>
         </div>
+        <Link href="/follow-up">Dated measurements ↗</Link>
         <Link href="/materials">Inspection measurements ↗</Link>
       </div>
       <div className="bg-warn">
