@@ -1,0 +1,24 @@
+bridge,cohort,age,length,spans,label,page,source,note
+Nand Nagri,Development,,651,21,0,30,Delhi,Steel girder survey found no corrosion. Deck cracking excluded. Span count follows the structure summary
+Thamirabarani,Development,,396,15,1,16,CRRI,Diagonal web cracks on both carriageways counted once. See also pages 12 and 47
+Delise ROB,Western Railway,,63.2,3,1,90,Western,Flange section loss. Construction years conflict between pages 85 and 90
+Bilaspur 46,Rail case reports,39,329.4,12,1,257,Steel,Up and middle lines grouped. Age from manufacture in 1966 to start of crack observation interval in 2005
+Kiul 136,Rail case reports,89,411.3,9,1,313,Steel,Corrosion and perforation. One alignment of nine spans. Age at distress classification from 1910 steelwork to 1999
+Katihar Mangal Bazar,Rail case reports,,70.159,3,1,322,Steel,Bottom chord corrosion. Implausible construction year on previous page excluded
+Mahi 65,Rail case reports,41,777.75,17,1,55,Mahi,First reported diagonal crack in 1994 after rebuilding in 1953. Clear span sum
+Tuirial,NH54,29,71,3,0,203,NE,No major girder damage. Pavement and railing distress excluded
+Maudarh,NH54,38,12,,1,204,NE,Reported widespread girder and pier aging
+Mat,NH54,26,98,3,0,204,NE,No major girder damage
+Zobawk,NH54,38,7.5,,1,204,NE,Reported widespread aging with scour at piers
+Kawlchaw,NH54,18,285,4,0,204,NE,No major girder damage
+Ganol,NH51,16,98.9,4,0,278,NE,No major damage identified
+Dapu,NH51,24,12.8,1,1,278,NE,Extensive deterioration reported on slab crossing
+Jongme,NH51,33,8.8,1,1,278,NE,Extensive deterioration reported on slab crossing
+Rongkhon North,NH51,15,37,1,0,278,NE,No major damage identified
+Rongkhon South,NH51,15,17.1,1,0,279,NE,No major damage identified
+Deran,NH51,28,11.5,1,1,279,NE,Deterioration with concrete loss and exposed steel
+Rongnabak,NH51,28,25.8,1,1,279,NE,Extensive deterioration reported without serious damage
+Mason,NH51,25,25.3,1,1,279,NE,Extensive deterioration reported without serious damage
+Jintal,NH51,22,35.4,3,1,279,NE,Side span deterioration
+Debok,NH51,28,29,3,1,280,NE,Extensive deterioration affecting several components
+NH51 km 141+928,NH51,27,7.5,1,1,280,NE,Exposed steel and widespread deterioration

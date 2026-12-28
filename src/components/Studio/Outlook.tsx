@@ -1,3 +1,4 @@
+import { medianRate, checkTrend } from "@/lib/inspectionRisk";
 import { useState } from "react";
 import calibration from "@/lib/girderCalibration.json";
 import { pct, score, type Entry, type Bridge } from "./field";
@@ -50,28 +51,19 @@ export function Outlook({
   const last = measurements.at(-1);
   const duration = last ? last.time - measurements[0].time : 0;
   const days = Math.min(365, Math.floor(duration / 2));
-  const slopes = measurements
-    .slice(1)
-    .map(
-      (x, i) =>
-        (x.width - measurements[i].width) / (x.time - measurements[i].time),
-    )
-    .sort((a, b) => a - b);
-  const middle = Math.floor(slopes.length / 2);
-  const rate =
-    slopes.length % 2
-      ? slopes[middle]
-      : (slopes[middle - 1] + slopes[middle]) / 2;
+  const rate = medianRate(measurements);
+  const replay = checkTrend(measurements);
   const s = score(bridge);
   return (
     <div className="bg-grid">
       <section className="bg-panel">
         <span className="bg-kicker">Girder · Research estimate</span>
         <h3>Calibration and age scenarios</h3>
+        <a href="/inspection-risk">Check predictions on unseen bridges ↗</a>
         {s && !s.outside ? (
           <>
             <div className="bg-callout bg-row">
-              <span>Calibrated defect estimate</span>
+              <span>Experimental defect estimate</span>
               <strong style={{ fontSize: 24 }}>{pct(adjusted(s.value))}</strong>
             </div>
             {[0, 1, 3, 5].map((n) => {
@@ -160,6 +152,13 @@ export function Outlook({
             Add measured crack widths in the logbook at the same point on three
             dates spanning at least 60 days after the latest repair.
           </p>
+        )}
+        {replay && (
+          <div className="bg-callout">
+            <b>Earlier forecasts checked against {replay.n} later visits</b>
+            <p>Mean absolute error · {replay.mae.toFixed(3)} mm for the trend and {replay.constant.toFixed(3)} mm for carrying forward the last reading.</p>
+            <small>Only earlier readings from this point are used for each prediction. Checks stay within the forecast horizon.</small>
+          </div>
         )}
         <small>
           Exploratory trend only. Same-day readings are averaged. The median
