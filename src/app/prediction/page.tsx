@@ -15,6 +15,7 @@ export default function PredictionPage() {
   return (
     <div className="mx-auto max-w-[1100px] space-y-6 pb-12">
       <PageIntro eyebrow="Model output" title="Damage study and train passage detection" description="Compare predictions with published inspection findings, explore the Chambal pier study and replay train passage at Ponneri." />
+      <Link href="/portable" className="block font-semibold text-blue-700 underline">Portable screening · Geometry and single-axis models ↗</Link>
       <a href="#independent" className="block font-semibold text-blue-700 underline">Independent validation and Indian vibration data ↓</a>
       <Link href="/#deck-study" className="block font-semibold text-blue-700 underline">Explore the independent ultrasonic and rebound hammer study</Link>
       <Link href="/#condition" className="block font-semibold text-blue-700 underline">Compare engineer ratings and condition predictions</Link>

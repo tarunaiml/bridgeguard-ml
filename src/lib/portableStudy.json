@@ -1,0 +1,1015 @@
+{
+  "geometry": {
+    "name": "Decision tree",
+    "cv": {
+      "Logistic regression": 0.3181818181818182,
+      "Decision tree": 0.4636363636363636,
+      "Random forest": 0.2727272727272727,
+      "Linear SVM": 0.3181818181818182
+    },
+    "mean": [
+      42.375,
+      3.3188114532183812,
+      2.3743986521415166
+    ],
+    "scale": [
+      10.499255926016852,
+      0.5575895046925662,
+      0.5664247960077886
+    ],
+    "low": [
+      16.0,
+      2.461190123170684,
+      1.0986122886681098
+    ],
+    "high": [
+      53.0,
+      3.9668554840535406,
+      3.044522437723423
+    ],
+    "model": {
+      "weights": [],
+      "bias": 0,
+      "trees": [
+        [
+          [
+            1,
+            2,
+            0,
+            -1.4167671203613281,
+            0.5
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            0.0
+          ],
+          [
+            3,
+            6,
+            1,
+            0.6333397030830383,
+            0.625
+          ],
+          [
+            4,
+            5,
+            1,
+            -1.2758727669715881,
+            0.4761904761904762
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            1.0
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            0.23255813953488372
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "majority": 1,
+    "train": 16,
+    "sites": [
+      "Jia-Bharali",
+      "Sadarghat",
+      "Mandvi older",
+      "Mandvi newer",
+      "Khanderpar",
+      "Kariyangodu",
+      "Medhacreek",
+      "Sharada",
+      "Ghaghra",
+      "Dehra",
+      "Kandrour",
+      "Nadaun",
+      "Man Khad",
+      "Kheran Khad",
+      "Swan River",
+      "Shivbari Khad II"
+    ],
+    "traffic": {
+      "rows": [
+        {
+          "bridge": "Kaliabhomora",
+          "region": "Assam",
+          "age": 26,
+          "metres": 3105.0,
+          "spans": 26,
+          "label": 0,
+          "year": 2013,
+          "page": 16,
+          "finding": "Level difference only",
+          "vehicles": "6576",
+          "pcu": "12990",
+          "form": "PSC Box Girder Bridge",
+          "exposure": "Water Level / Scour Fluctuations",
+          "basis": "Scour reported at some piers in the field survey",
+          "source": "https://openjicareport.jica.go.jp/pdf/12150892_03.pdf#page=9",
+          "level": "Light",
+          "scenario": "SCN_016",
+          "prediction": 0
+        },
+        {
+          "bridge": "Badarpurghat",
+          "region": "Assam",
+          "age": 39,
+          "metres": 359.44,
+          "spans": 5,
+          "label": 1,
+          "year": 2013,
+          "page": 41,
+          "finding": "Girder cracks",
+          "vehicles": "9804",
+          "pcu": "19413",
+          "form": "PSC Box Girder Bridge",
+          "exposure": "",
+          "basis": "Scour status unknown",
+          "source": "",
+          "level": "Light",
+          "scenario": "",
+          "prediction": 1
+        },
+        {
+          "bridge": "Zuari",
+          "region": "Goa",
+          "age": 31,
+          "metres": 809.0,
+          "spans": 11,
+          "label": 1,
+          "year": 2013,
+          "page": 53,
+          "finding": "Peeling and exposed reinforcement",
+          "vehicles": "31298",
+          "pcu": "31926",
+          "form": "PSC Box Girder Bridge",
+          "exposure": "Chemical / Saline Coastal Exposure",
+          "basis": "Strengthening contractor describes exposure to a saline environment",
+          "source": "https://www.freyssinet-india.com/pdf/companyprofile.pdf#page=41",
+          "level": "Heavy",
+          "scenario": "SCN_023",
+          "prediction": 1
+        },
+        {
+          "bridge": "Borim",
+          "region": "Goa",
+          "age": 30,
+          "metres": 411.0,
+          "spans": 7,
+          "label": 0,
+          "year": 2013,
+          "page": 80,
+          "finding": "Hinge offset",
+          "vehicles": "22694",
+          "pcu": "31575",
+          "form": "PSC Box Girder Bridge",
+          "exposure": "Chemical / Saline Coastal Exposure",
+          "basis": "Later reporting connects Borim maintenance with saline river conditions",
+          "source": "https://timesofindia.indiatimes.com/city/goa/state-pitches-rs-2000cr-plan-for-new-borim-bridge-seeks-centres-nod/articleshow/129910399.cms",
+          "level": "Moderate",
+          "scenario": "SCN_019",
+          "prediction": 1
+        },
+        {
+          "bridge": "Mahe",
+          "region": "Kerala",
+          "age": 83,
+          "metres": 117.0,
+          "spans": 5,
+          "label": 1,
+          "year": 2013,
+          "page": 100,
+          "finding": "Flange and web cracks",
+          "vehicles": "22388",
+          "pcu": "28473",
+          "form": "RC T-Beam Girder Bridge",
+          "exposure": "Chemical / Saline Coastal Exposure",
+          "basis": "Coastal proximity only. District describes an estuary walk toward Mahe Bridge",
+          "source": "https://mahe.gov.in/places-of-interest/",
+          "level": "Moderate",
+          "scenario": "SCN_031",
+          "prediction": 0
+        },
+        {
+          "bridge": "Valapattanam",
+          "region": "Kerala",
+          "age": 33,
+          "metres": 420.77,
+          "spans": 15,
+          "label": 0,
+          "year": 2013,
+          "page": 113,
+          "finding": "None recorded on girder",
+          "vehicles": "36929",
+          "pcu": "43155",
+          "form": "RC box girder",
+          "exposure": "",
+          "basis": "No matching RC box category",
+          "source": "",
+          "level": "Heavy",
+          "scenario": "",
+          "prediction": 0
+        },
+        {
+          "bridge": "Perumba",
+          "region": "Kerala",
+          "age": 61,
+          "metres": 146.8,
+          "spans": 7,
+          "label": 1,
+          "year": 2013,
+          "page": 126,
+          "finding": "Web cracks",
+          "vehicles": "25872",
+          "pcu": "30070",
+          "form": "RC T-Beam Girder Bridge",
+          "exposure": "",
+          "basis": "Scour status unknown",
+          "source": "",
+          "level": "Heavy",
+          "scenario": "",
+          "prediction": 0
+        },
+        {
+          "bridge": "Shetrunji",
+          "region": "Gujarat",
+          "age": 28,
+          "metres": 240.0,
+          "spans": 10,
+          "label": 1,
+          "year": 2013,
+          "page": 149,
+          "finding": "Spalling",
+          "vehicles": "12970",
+          "pcu": "17485",
+          "form": "RC T-Beam Girder Bridge",
+          "exposure": "",
+          "basis": "No exposure documented for this test",
+          "source": "",
+          "level": "Moderate",
+          "scenario": "",
+          "prediction": 0
+        }
+      ],
+      "metrics": {
+        "n": 8,
+        "correct": 4,
+        "tn": 2,
+        "fp": 1,
+        "fn": 3,
+        "tp": 2,
+        "balanced": 0.5333333333333333
+      },
+      "baseline": {
+        "n": 8,
+        "correct": 5,
+        "tn": 0,
+        "fp": 3,
+        "fn": 0,
+        "tp": 5,
+        "balanced": 0.5
+      }
+    },
+    "survey": {
+      "rows": [
+        {
+          "bridge": "Mahim ROB",
+          "region": "Mumbai",
+          "age": 23,
+          "metres": 80.0,
+          "spans": 3,
+          "label": 0,
+          "year": 2016,
+          "page": 94,
+          "finding": "Cable issue only in superstructure",
+          "prediction": 0
+        },
+        {
+          "bridge": "Goregaon ROB",
+          "region": "Mumbai",
+          "age": 23,
+          "metres": 79.0,
+          "spans": 2,
+          "label": 0,
+          "year": 2016,
+          "page": 96,
+          "finding": "Cable issue only in superstructure",
+          "prediction": 0
+        },
+        {
+          "bridge": "Vasai Creek 73",
+          "region": "Mumbai",
+          "age": 23,
+          "metres": 1450.0,
+          "spans": 29,
+          "label": 1,
+          "year": 2016,
+          "page": 101,
+          "finding": "Fine web cracks",
+          "prediction": 0
+        },
+        {
+          "bridge": "Vasai Creek 75",
+          "region": "Mumbai",
+          "age": 23,
+          "metres": 550.0,
+          "spans": 11,
+          "label": 1,
+          "year": 2016,
+          "page": 101,
+          "finding": "Fine web cracks",
+          "prediction": 0
+        },
+        {
+          "bridge": "Western Railway 114",
+          "region": "Ratlam division",
+          "age": 56,
+          "metres": 80.0,
+          "spans": 4,
+          "label": 1,
+          "year": 2016,
+          "page": 107,
+          "finding": "Web cracks with repairs",
+          "prediction": 0
+        },
+        {
+          "bridge": "Western Railway 129",
+          "region": "Ratlam division",
+          "age": 56,
+          "metres": 60.0,
+          "spans": 3,
+          "label": 1,
+          "year": 2016,
+          "page": 107,
+          "finding": "Crack repairs in progress",
+          "prediction": 0
+        },
+        {
+          "bridge": "Western Railway 132",
+          "region": "Ratlam division",
+          "age": 56,
+          "metres": 20.0,
+          "spans": 1,
+          "label": 1,
+          "year": 2016,
+          "page": 107,
+          "finding": "Web cracks with repairs",
+          "prediction": 0
+        },
+        {
+          "bridge": "Western Railway R5",
+          "region": "Ratlam division",
+          "age": 56,
+          "metres": 20.0,
+          "spans": 1,
+          "label": 1,
+          "year": 2016,
+          "page": 107,
+          "finding": "Web cracks with repairs",
+          "prediction": 0
+        },
+        {
+          "bridge": "Western Railway R8",
+          "region": "Ratlam division",
+          "age": 56,
+          "metres": 20.0,
+          "spans": 1,
+          "label": 1,
+          "year": 2016,
+          "page": 107,
+          "finding": "Web cracks with repairs",
+          "prediction": 0
+        }
+      ],
+      "metrics": {
+        "n": 9,
+        "correct": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 7,
+        "tp": 0,
+        "balanced": 0.5
+      },
+      "baseline": {
+        "n": 9,
+        "correct": 7,
+        "tn": 0,
+        "fp": 2,
+        "fn": 0,
+        "tp": 7,
+        "balanced": 0.5
+      }
+    },
+    "regional": {
+      "rows": [
+        {
+          "bridge": "Tuirial",
+          "age": 29,
+          "metres": 71,
+          "spans": 3,
+          "year": 2018,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "bridge": "Mat",
+          "age": 26,
+          "metres": 98,
+          "spans": 3,
+          "year": 2018,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "bridge": "Kawlchaw",
+          "age": 18,
+          "metres": 285,
+          "spans": 4,
+          "year": 2018,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "bridge": "Ganol",
+          "age": 16,
+          "metres": 98.9,
+          "spans": 4,
+          "year": 2018,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "bridge": "Rongkhon North",
+          "age": 15,
+          "metres": 37,
+          "spans": 1,
+          "year": 2018,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "bridge": "Rongkhon South",
+          "age": 15,
+          "metres": 17.1,
+          "spans": 1,
+          "year": 2018,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "bridge": "Varsova NH48",
+          "age": 46,
+          "metres": 554.72,
+          "spans": 8,
+          "year": 2016,
+          "label": 1,
+          "prediction": 1
+        }
+      ],
+      "metrics": {
+        "n": 7,
+        "correct": 7,
+        "tn": 6,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1,
+        "balanced": 1.0
+      },
+      "baseline": {
+        "n": 7,
+        "correct": 1,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "tp": 1,
+        "balanced": 0.5
+      }
+    }
+  },
+  "vibration": {
+    "name": "Decision tree",
+    "cv": {
+      "Logistic regression": 0.9166666666666667,
+      "Decision tree": 0.9305555555555556,
+      "Random forest": 0.9027777777777778,
+      "Linear SVM": 0.9166666666666667
+    },
+    "mean": [
+      1.018758945647335,
+      1.302023221172765
+    ],
+    "scale": [
+      2.1627601857136667,
+      0.29721679774670745
+    ],
+    "low": [
+      -1.389639446544718,
+      0.7769847120464105
+    ],
+    "high": [
+      6.761617738548282,
+      2.6957816788825495
+    ],
+    "model": {
+      "weights": [],
+      "bias": 0,
+      "trees": [
+        [
+          [
+            1,
+            8,
+            0,
+            0.9075008034706116,
+            0.5000000000000006
+          ],
+          [
+            2,
+            5,
+            0,
+            -0.5384659469127655,
+            0.1428571428571431
+          ],
+          [
+            3,
+            4,
+            0,
+            -0.5706169903278351,
+            0.47445255474452563
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            0.0
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            0.7831325301204818
+          ],
+          [
+            6,
+            7,
+            0,
+            -0.4950430244207382,
+            0.03178484107579468
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            0.20312500000000006
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            0.0
+          ],
+          [
+            -1,
+            -1,
+            -2,
+            -2.0,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "majority": 0,
+    "train": 192,
+    "axes": [
+      "A1_Acc_1_Y",
+      "A2_Acc_1_x",
+      "A3_Acc_1_Z",
+      "A4_Acc2_Y",
+      "B1_Acc_2_X",
+      "B2_Acc_2_Z"
+    ],
+    "yAxis": {
+      "rows": [
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 33,
+          "rms": 0.4229495092688476,
+          "peak": 2.0174278618407455,
+          "ambient": 0.00030506167254271176,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 34,
+          "rms": 0.4148136784126318,
+          "peak": 1.711849860768125,
+          "ambient": 0.00030506167254271176,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 35,
+          "rms": 0.4275904003164779,
+          "peak": 1.653706936049081,
+          "ambient": 0.00030506167254271176,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 36,
+          "rms": 0.44231641055204113,
+          "peak": 1.7751339033100522,
+          "ambient": 0.00030506167254271176,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 37,
+          "rms": 0.26255257374011903,
+          "peak": 1.7402063190054227,
+          "ambient": 0.00030506167254271176,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 38,
+          "rms": 0.03576259507192844,
+          "peak": 0.23162063624415016,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 39,
+          "rms": 0.012188535656373204,
+          "peak": 0.05078539249661693,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 40,
+          "rms": 0.005639590801763433,
+          "peak": 0.018352748967959086,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 41,
+          "rms": 0.004322427336986431,
+          "peak": 0.014704733618395048,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 42,
+          "rms": 0.0034418515138354205,
+          "peak": 0.009296065720624636,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 43,
+          "rms": 0.002125530837167827,
+          "peak": 0.00721919979157633,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 44,
+          "rms": 0.000718322384306431,
+          "peak": 0.0029382289940751132,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 45,
+          "rms": 0.00044831928679700875,
+          "peak": 0.0014044388473924247,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 46,
+          "rms": 0.0005632467945941502,
+          "peak": 0.0026425363646682834,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 47,
+          "rms": 0.0004629893217271767,
+          "peak": 0.0015587114538419418,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 48,
+          "rms": 0.0004060277920465816,
+          "peak": 0.0014640408916391104,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 49,
+          "rms": 0.0004290841989768817,
+          "peak": 0.0013519319386655344,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 50,
+          "rms": 0.00046803085049393426,
+          "peak": 0.0012920947205815974,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 51,
+          "rms": 0.00044442346640032244,
+          "peak": 0.001794276523116499,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B3_Acc_3_Y",
+          "second": 52,
+          "rms": 0.000757519172617364,
+          "peak": 0.003003904121589542,
+          "ambient": 0.00030506167254271176,
+          "label": 0,
+          "prediction": 0
+        }
+      ],
+      "metrics": {
+        "n": 20,
+        "correct": 18,
+        "tn": 13,
+        "fp": 2,
+        "fn": 0,
+        "tp": 5,
+        "balanced": 0.9333333333333333
+      },
+      "baseline": {
+        "n": 20,
+        "correct": 15,
+        "tn": 15,
+        "fp": 0,
+        "fn": 5,
+        "tp": 0,
+        "balanced": 0.5
+      }
+    },
+    "xAxis": {
+      "rows": [
+        {
+          "axis": "B4_Acc3_X",
+          "second": 33,
+          "rms": 0.16373778738709563,
+          "peak": 0.6659467144553249,
+          "ambient": 0.00020249482541744214,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 34,
+          "rms": 0.1402839887103432,
+          "peak": 0.5086107444501734,
+          "ambient": 0.00020249482541744214,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 35,
+          "rms": 0.14275094073921654,
+          "peak": 0.5894628133094132,
+          "ambient": 0.00020249482541744214,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 36,
+          "rms": 0.14806869984695537,
+          "peak": 0.5720029689686392,
+          "ambient": 0.00020249482541744214,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 37,
+          "rms": 0.09799408709560667,
+          "peak": 0.5204119456875196,
+          "ambient": 0.00020249482541744214,
+          "label": 1,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 38,
+          "rms": 0.021114945969345048,
+          "peak": 0.1019601278326445,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 39,
+          "rms": 0.01104376761298137,
+          "peak": 0.04455700139297316,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 40,
+          "rms": 0.005841743115492462,
+          "peak": 0.019607870249133345,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 41,
+          "rms": 0.004276909194133669,
+          "peak": 0.011804304616021,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 42,
+          "rms": 0.004014953934818501,
+          "peak": 0.012849286381674574,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 1
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 43,
+          "rms": 0.0019802568480221036,
+          "peak": 0.006945710584180725,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 44,
+          "rms": 0.0003954475664003066,
+          "peak": 0.0014721439353074098,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 45,
+          "rms": 0.0003703956095497505,
+          "peak": 0.0013027928769831713,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 46,
+          "rms": 0.0005681098757377071,
+          "peak": 0.0028161019137662416,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 47,
+          "rms": 0.00032716288182651137,
+          "peak": 0.0010608226373864226,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 48,
+          "rms": 0.0002808247323039658,
+          "peak": 0.0011396879567916803,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 49,
+          "rms": 0.000337137565277475,
+          "peak": 0.0012071294082365589,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 50,
+          "rms": 0.00043357422913311157,
+          "peak": 0.0015624163710117025,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 51,
+          "rms": 0.0003846456344666818,
+          "peak": 0.001296759769435596,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        },
+        {
+          "axis": "B4_Acc3_X",
+          "second": 52,
+          "rms": 0.00044848460403835793,
+          "peak": 0.0018205119628737047,
+          "ambient": 0.00020249482541744214,
+          "label": 0,
+          "prediction": 0
+        }
+      ],
+      "metrics": {
+        "n": 20,
+        "correct": 15,
+        "tn": 10,
+        "fp": 5,
+        "fn": 0,
+        "tp": 5,
+        "balanced": 0.8333333333333333
+      },
+      "baseline": {
+        "n": 20,
+        "correct": 15,
+        "tn": 15,
+        "fp": 0,
+        "fn": 5,
+        "tp": 0,
+        "balanced": 0.5
+      }
+    }
+  }
+}

@@ -387,6 +387,7 @@ export function Studio() {
           <h1>Bridge workspace</h1>
         </div>
         <div className="bg-inline">
+          <a href="/portable">Portable screening ↗</a>
           <a href="/prediction#selector">Model selector ↗</a>
           <button onClick={() => window.print()}>
             <Printer />
