@@ -12,15 +12,15 @@ import {
 const g = families.geometry,
   v = families.vibration;
 test("survey and traffic sites excluded from all geometry fitting", () => {
-  assert.equal(g.train, 16);
-  assert.equal(allSites.length, 24);
+  assert.equal(g.train, 17);
+  assert.equal(allSites.length, 29);
   assert.equal(
     new Set([...g.sites, ...allSites.map((r) => r.bridge)]).size,
-    40,
+    46,
   );
   for (const r of allSites)
     assert.equal(assess("geometry", r).prediction, r.prediction);
-  for (const group of [g.traffic, g.survey, g.regional, v.yAxis, v.xAxis]) {
+  for (const group of [g.traffic, g.survey, g.regional, g.additional, v.yAxis, v.xAxis]) {
     const m = group.metrics;
     assert.equal(
       m.correct,
@@ -40,7 +40,7 @@ test("survey and traffic sites excluded from all geometry fitting", () => {
 test("proxy cases never count as verified and metadata cannot affect predictions", () => {
   assert.equal(coverage.length, 132);
   assert.equal(coverage.filter((r) => r.verified).length, 0);
-  assert.equal(coverage.filter((r) => r.proxy_rows).length, 4);
+  assert.equal(coverage.filter((r) => r.proxy_rows).length, 5);
   for (const r of traffic) {
     assert.deepEqual(
       assess("geometry", r),
@@ -51,7 +51,7 @@ test("proxy cases never count as verified and metadata cannot affect predictions
         scenario: "SCN_132",
       }),
     );
-    if (r.scenario) assert.ok(assess("geometry", r).outside.length);
+    if (r.scenario) assert.equal(coverage.find(s => s.id === r.scenario).proxy_correct, Number(r.label === r.prediction));
   }
 });
 test("reserved channels and seconds match sklearn without device-specific units", () => {
@@ -87,4 +87,16 @@ test("single-axis preprocessing centers offsets and rejects malformed windows", 
   assert.throws(() => assess("vibration", { rms: 2, peak: 1, ambient: 1 }));
   assert.throws(() => assess("vibration", { rms: 2, peak: 3, ambient: 0 }));
   assert.throws(() => assess("other", {}));
+});
+test("separate new cases and preserve the timing holdout boundary", () => {
+  assert.equal(g.additional.metrics.n, 5);
+  assert.equal(g.additional.metrics.correct, 1);
+  assert.equal(g.additional.baseline.correct, 3);
+  assert.equal(v.train, 288);
+  for (const d of [v.xAxis, v.yAxis]) {
+    assert.equal(d.metrics.fp, 1);
+    assert.equal(d.metrics.fn, 0);
+    assert.equal(d.baseline.correct, 15);
+  }
+  assert.equal(assess("geometry", g.additional.rows[0]).path.length, 5);
 });

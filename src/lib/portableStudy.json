@@ -1,21 +1,24 @@
 {
   "geometry": {
-    "name": "Decision tree",
+    "name": "Regularized logistic",
     "cv": {
-      "Logistic regression": 0.3181818181818182,
-      "Decision tree": 0.4636363636363636,
-      "Random forest": 0.2727272727272727,
-      "Linear SVM": 0.3181818181818182
+      "Logistic regression": 0.3333333333333333,
+      "Decision tree": 0.475,
+      "Random forest": 0.375,
+      "Linear SVM": 0.4583333333333333,
+      "Constrained stump": 0.30833333333333335,
+      "Constrained tree": 0.3916666666666667,
+      "Regularized logistic": 0.5
     },
     "mean": [
-      42.375,
-      3.3188114532183812,
-      2.3743986521415166
+      42.529411764705884,
+      3.3405801591534146,
+      2.3856075171603415
     ],
     "scale": [
-      10.499255926016852,
-      0.5575895046925662,
-      0.5664247960077886
+      10.204483714979085,
+      0.5479046350947984,
+      0.5513388253996556
     ],
     "low": [
       16.0,
@@ -28,64 +31,16 @@
       3.044522437723423
     ],
     "model": {
-      "weights": [],
-      "bias": 0,
-      "trees": [
-        [
-          [
-            1,
-            2,
-            0,
-            -1.4167671203613281,
-            0.5
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            0.0
-          ],
-          [
-            3,
-            6,
-            1,
-            0.6333397030830383,
-            0.625
-          ],
-          [
-            4,
-            5,
-            1,
-            -1.2758727669715881,
-            0.4761904761904762
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            1.0
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            0.23255813953488372
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            1.0
-          ]
-        ]
-      ]
+      "weights": [
+        0.36354704316834435,
+        -0.07551326818823086,
+        0.004454652455654847
+      ],
+      "bias": 0.902202722176764,
+      "trees": []
     },
     "majority": 1,
-    "train": 16,
+    "train": 17,
     "sites": [
       "Jia-Bharali",
       "Sadarghat",
@@ -94,6 +49,7 @@
       "Khanderpar",
       "Kariyangodu",
       "Medhacreek",
+      "Nizanuddin",
       "Sharada",
       "Ghaghra",
       "Dehra",
@@ -124,7 +80,7 @@
           "source": "https://openjicareport.jica.go.jp/pdf/12150892_03.pdf#page=9",
           "level": "Light",
           "scenario": "SCN_016",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Badarpurghat",
@@ -204,7 +160,7 @@
           "source": "https://mahe.gov.in/places-of-interest/",
           "level": "Moderate",
           "scenario": "SCN_031",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Valapattanam",
@@ -224,7 +180,7 @@
           "source": "",
           "level": "Heavy",
           "scenario": "",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Perumba",
@@ -239,12 +195,12 @@
           "vehicles": "25872",
           "pcu": "30070",
           "form": "RC T-Beam Girder Bridge",
-          "exposure": "",
-          "basis": "Scour status unknown",
-          "source": "",
+          "exposure": "Chemical / Saline Coastal Exposure",
+          "basis": "Later Perumba River study reports saline intrusion near the river mouth. River-level proxy only without a bridge reading",
+          "source": "https://acscollegesonai.edu.in/wp-content/uploads/2022/01/Final-Abstract-Book-of-conferance.pdf#page=176",
           "level": "Heavy",
-          "scenario": "",
-          "prediction": 0
+          "scenario": "SCN_035",
+          "prediction": 1
         },
         {
           "bridge": "Shetrunji",
@@ -264,17 +220,17 @@
           "source": "",
           "level": "Moderate",
           "scenario": "",
-          "prediction": 0
+          "prediction": 1
         }
       ],
       "metrics": {
         "n": 8,
-        "correct": 4,
-        "tn": 2,
-        "fp": 1,
-        "fn": 3,
-        "tp": 2,
-        "balanced": 0.5333333333333333
+        "correct": 5,
+        "tn": 0,
+        "fp": 3,
+        "fn": 0,
+        "tp": 5,
+        "balanced": 0.5
       },
       "baseline": {
         "n": 8,
@@ -298,7 +254,7 @@
           "year": 2016,
           "page": 94,
           "finding": "Cable issue only in superstructure",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Goregaon ROB",
@@ -310,7 +266,7 @@
           "year": 2016,
           "page": 96,
           "finding": "Cable issue only in superstructure",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Vasai Creek 73",
@@ -322,7 +278,7 @@
           "year": 2016,
           "page": 101,
           "finding": "Fine web cracks",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Vasai Creek 75",
@@ -334,7 +290,7 @@
           "year": 2016,
           "page": 101,
           "finding": "Fine web cracks",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Western Railway 114",
@@ -346,7 +302,7 @@
           "year": 2016,
           "page": 107,
           "finding": "Web cracks with repairs",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Western Railway 129",
@@ -358,7 +314,7 @@
           "year": 2016,
           "page": 107,
           "finding": "Crack repairs in progress",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Western Railway 132",
@@ -370,7 +326,7 @@
           "year": 2016,
           "page": 107,
           "finding": "Web cracks with repairs",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Western Railway R5",
@@ -382,7 +338,7 @@
           "year": 2016,
           "page": 107,
           "finding": "Web cracks with repairs",
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Western Railway R8",
@@ -394,16 +350,16 @@
           "year": 2016,
           "page": 107,
           "finding": "Web cracks with repairs",
-          "prediction": 0
+          "prediction": 1
         }
       ],
       "metrics": {
         "n": 9,
-        "correct": 2,
-        "tn": 2,
-        "fp": 0,
-        "fn": 7,
-        "tp": 0,
+        "correct": 7,
+        "tn": 0,
+        "fp": 2,
+        "fn": 0,
+        "tp": 7,
         "balanced": 0.5
       },
       "baseline": {
@@ -425,7 +381,7 @@
           "spans": 3,
           "year": 2018,
           "label": 0,
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Mat",
@@ -434,7 +390,7 @@
           "spans": 3,
           "year": 2018,
           "label": 0,
-          "prediction": 0
+          "prediction": 1
         },
         {
           "bridge": "Kawlchaw",
@@ -484,12 +440,12 @@
       ],
       "metrics": {
         "n": 7,
-        "correct": 7,
-        "tn": 6,
-        "fp": 0,
+        "correct": 5,
+        "tn": 4,
+        "fp": 2,
         "fn": 0,
         "tp": 1,
-        "balanced": 1.0
+        "balanced": 0.8333333333333333
       },
       "baseline": {
         "n": 7,
@@ -500,105 +456,129 @@
         "tp": 1,
         "balanced": 0.5
       }
+    },
+    "additional": {
+      "rows": [
+        {
+          "bridge": "Ferere ROB",
+          "region": "Mumbai",
+          "year": 2016,
+          "built": 1921,
+          "metres": 25.36,
+          "spans": 1,
+          "label": 0,
+          "page": 86,
+          "finding": "Steel girder described as sound after repainting",
+          "age": 95,
+          "prediction": 1
+        },
+        {
+          "bridge": "Balasis ROB",
+          "region": "Mumbai",
+          "year": 2016,
+          "built": 1893,
+          "metres": 31.5,
+          "spans": 5,
+          "label": 1,
+          "page": 88,
+          "finding": "Flange section loss",
+          "age": 123,
+          "prediction": 1
+        },
+        {
+          "bridge": "Mahalaxmi ROB",
+          "region": "Mumbai",
+          "year": 2016,
+          "built": 1920,
+          "metres": 77.0,
+          "spans": 5,
+          "label": 0,
+          "page": 89,
+          "finding": "Minor rust only and described as relatively sound",
+          "age": 96,
+          "prediction": 1
+        },
+        {
+          "bridge": "LC 5/A",
+          "region": "Vadodara",
+          "year": 2016,
+          "built": 2012,
+          "metres": 85.0,
+          "spans": 2,
+          "label": 1,
+          "page": 98,
+          "finding": "Transverse web cracks in PSC box",
+          "age": 4,
+          "prediction": 0
+        },
+        {
+          "bridge": "LC 2/X",
+          "region": "Vadodara",
+          "year": 2016,
+          "built": 2008,
+          "metres": 35.08,
+          "spans": 1,
+          "label": 1,
+          "page": 100,
+          "finding": "Transverse web cracks counted once across both directions",
+          "age": 8,
+          "prediction": 0
+        }
+      ],
+      "metrics": {
+        "n": 5,
+        "correct": 1,
+        "tn": 0,
+        "fp": 2,
+        "fn": 2,
+        "tp": 1,
+        "balanced": 0.16666666666666666
+      },
+      "baseline": {
+        "n": 5,
+        "correct": 3,
+        "tn": 0,
+        "fp": 2,
+        "fn": 0,
+        "tp": 3,
+        "balanced": 0.5
+      }
     }
   },
   "vibration": {
-    "name": "Decision tree",
+    "name": "Logistic regression",
     "cv": {
-      "Logistic regression": 0.9166666666666667,
-      "Decision tree": 0.9305555555555556,
-      "Random forest": 0.9027777777777778,
-      "Linear SVM": 0.9166666666666667
+      "Logistic regression": 0.8888888888888888,
+      "Decision tree": 0.8796296296296297,
+      "Random forest": 0.8518518518518519,
+      "Linear SVM": 0.8611111111111112
     },
     "mean": [
-      1.018758945647335,
-      1.302023221172765
+      69.84868850370337,
+      1.2974283323768612
     ],
     "scale": [
-      2.1627601857136667,
-      0.29721679774670745
+      176.18017987305478,
+      0.28883750247053197
     ],
     "low": [
-      -1.389639446544718,
+      0.21369050222574837,
       0.7769847120464105
     ],
     "high": [
-      6.761617738548282,
+      864.0388547326492,
       2.6957816788825495
     ],
     "model": {
-      "weights": [],
-      "bias": 0,
-      "trees": [
-        [
-          [
-            1,
-            8,
-            0,
-            0.9075008034706116,
-            0.5000000000000006
-          ],
-          [
-            2,
-            5,
-            0,
-            -0.5384659469127655,
-            0.1428571428571431
-          ],
-          [
-            3,
-            4,
-            0,
-            -0.5706169903278351,
-            0.47445255474452563
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            0.0
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            0.7831325301204818
-          ],
-          [
-            6,
-            7,
-            0,
-            -0.4950430244207382,
-            0.03178484107579468
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            0.20312500000000006
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            0.0
-          ],
-          [
-            -1,
-            -1,
-            -2,
-            -2.0,
-            1.0
-          ]
-        ]
-      ]
+      "weights": [
+        2.97067010718009,
+        0.4727599449697455
+      ],
+      "bias": -0.45906736525906294,
+      "trees": []
     },
     "majority": 0,
-    "train": 192,
+    "train": 288,
     "axes": [
       "A1_Acc_1_Y",
       "A2_Acc_1_x",
@@ -670,7 +650,7 @@
           "peak": 0.05078539249661693,
           "ambient": 0.00030506167254271176,
           "label": 0,
-          "prediction": 1
+          "prediction": 0
         },
         {
           "axis": "B3_Acc_3_Y",
@@ -792,12 +772,12 @@
       ],
       "metrics": {
         "n": 20,
-        "correct": 18,
-        "tn": 13,
-        "fp": 2,
+        "correct": 19,
+        "tn": 14,
+        "fp": 1,
         "fn": 0,
         "tp": 5,
-        "balanced": 0.9333333333333333
+        "balanced": 0.9666666666666667
       },
       "baseline": {
         "n": 20,
@@ -872,7 +852,7 @@
           "peak": 0.04455700139297316,
           "ambient": 0.00020249482541744214,
           "label": 0,
-          "prediction": 1
+          "prediction": 0
         },
         {
           "axis": "B4_Acc3_X",
@@ -881,7 +861,7 @@
           "peak": 0.019607870249133345,
           "ambient": 0.00020249482541744214,
           "label": 0,
-          "prediction": 1
+          "prediction": 0
         },
         {
           "axis": "B4_Acc3_X",
@@ -890,7 +870,7 @@
           "peak": 0.011804304616021,
           "ambient": 0.00020249482541744214,
           "label": 0,
-          "prediction": 1
+          "prediction": 0
         },
         {
           "axis": "B4_Acc3_X",
@@ -899,7 +879,7 @@
           "peak": 0.012849286381674574,
           "ambient": 0.00020249482541744214,
           "label": 0,
-          "prediction": 1
+          "prediction": 0
         },
         {
           "axis": "B4_Acc3_X",
@@ -994,12 +974,12 @@
       ],
       "metrics": {
         "n": 20,
-        "correct": 15,
-        "tn": 10,
-        "fp": 5,
+        "correct": 19,
+        "tn": 14,
+        "fp": 1,
         "fn": 0,
         "tp": 5,
-        "balanced": 0.8333333333333333
+        "balanced": 0.9666666666666667
       },
       "baseline": {
         "n": 20,

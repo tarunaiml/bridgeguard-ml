@@ -16,6 +16,7 @@ export const allSites = [
   ...traffic,
   ...study.geometry.survey.rows,
   ...study.geometry.regional.rows,
+  ...study.geometry.additional.rows,
 ];
 export const coverage = catalog.map((s) => {
   const examples = traffic.filter((r) => r.scenario === s.scenario_id);
@@ -26,6 +27,9 @@ export const coverage = catalog.map((s) => {
     environment: s.environmental_condition,
     sites: examples.map((r) => r.bridge).join(", "),
     proxy_rows: examples.length,
+    proxy_correct: examples.filter(r => r.label === r.prediction).length,
+    evidence: examples.length ? "Different dates or approximate exposure" : "No linked observation",
+    sources: examples.map(r => r.source).join(" "),
     verified: false,
   };
 });
@@ -52,7 +56,7 @@ export function assess(task: Task, input: Fields) {
   const raw =
     task === "geometry"
       ? [age, Math.log(metres / spans), Math.log(spans)]
-      : [Math.log(rms / ambient), Math.log(peak / rms)];
+      : [rms / ambient, Math.log(peak / rms)];
   if (!raw.every(Number.isFinite)) throw Error("Invalid ratios.");
   const { low, high, mean, scale, model, name } = families[task];
   const labels =
@@ -72,17 +76,24 @@ export function assess(task: Task, input: Fields) {
       const i = node[2],
         left = Math.fround(x[i]) <= node[3],
         z = node[3] * scale[i] + mean[i];
-      const cutoff = task === "geometry" && i === 0 ? z : Math.exp(z);
+      const cutoff = i === 0 ? z : Math.exp(z);
       if (trees.length === 1)
         path.push(labels[i] + (left ? " ≤ " : " > ") + cutoff.toFixed(3));
       node = nodes[node[left ? 0 : 1]];
     }
     return node[4];
   });
+  const score = weights.reduce((s, w, i) => s + w * x[i], model.bias);
+  if (!trees.length) {
+    if (!Number.isFinite(score)) throw Error("Invalid model score.");
+    path.push("Intercept " + model.bias.toFixed(3));
+    weights.forEach((w, i) => path.push(labels[i] + " " + (w * x[i]).toFixed(3)));
+    path.push("Total " + score.toFixed(3));
+  }
   const prediction = Number(
     trees.length
       ? votes.reduce((a, b) => a + b, 0) / trees.length > 0.5
-      : weights.reduce((s, w, i) => s + w * x[i], model.bias) > 0,
+      : score > 0,
   );
   return {
     task,

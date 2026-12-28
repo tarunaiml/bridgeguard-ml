@@ -18,11 +18,12 @@ import { csv, download } from "@/components/Studio/field";
 import "@/components/Studio/studio.css";
 
 const { geometry: g, vibration: v } = families;
-const groups = [g.traffic, g.survey, g.regional, v.yAxis, v.xAxis];
+const groups = [g.traffic, g.survey, g.regional, g.additional, v.yAxis, v.xAxis];
 const headings = [
   "Traffic survey · 2013 inspections",
   "Separate survey · 2016",
   "Northeast and Varsova",
+  "New · Mumbai and Vadodara",
   "Ponneri · B3 Y",
   "Ponneri · B4 X",
 ];
@@ -32,7 +33,7 @@ const labels = {
 };
 const proxy = traffic.filter((r) => r.scenario);
 const totals = groups
-  .slice(0, 3)
+  .slice(0, 4)
   .reduce(
     (a, d) => [
       a[0] + d.metrics.correct,
@@ -75,11 +76,11 @@ function Result({ task, input }: { task: Task; input: Fields }) {
             {i + 1}. {s}
           </p>
         ))}
-        <small>Displayed cutoffs are rounded.</small>
+        <small>Rounded contributions to the model score. A positive total raises a flag.</small>
       </div>
       <small>
         {task === "geometry"
-          ? "The model missed all seven positive records in the separate 2016 survey. Do not use for clearance or inspection decisions."
+          ? "The model missed both Vadodara defects and raised two false alarms in Mumbai. Do not use for clearance or inspection decisions."
           : "Use one axis and consistent units. Transfer to another location or sampling rate remains unverified."}
       </small>
     </div>
@@ -246,14 +247,36 @@ function Lab({ task }: { task: Task }) {
             ))}
             <small>
               {geometry
-                ? "16 development records. The best training comparison was below 50% balanced accuracy."
-                : "Six channels from two instruments. Both axes of the third instrument were excluded from training."}
+                ? "17 development records. The best regional comparison reached only 50% balanced accuracy. Delhi’s missing age uses the training median in each fold."
+                : "Six channels from two instruments provide 288 overlapping windows. Both axes of the third instrument were excluded from training."}
             </small>
           </section>
         </div>
       </div>
       <section className="bg-panel">
         <h3>Held-out results</h3>
+        <div className="bg-callout">
+          {geometry ? (
+            <>
+              <b>New bridges · 1 of 5 correct against 3 of 5 for the baseline</b>
+              <p>On the original 24 records, matches rose from 13 to 17. Misses fell from 10 to zero, but false alarms rose from one to seven. Excluding the less specific regional checks, the model scores 13/22 against 15/22.</p>
+              <details>
+                <summary>Inspect the five new records</summary>
+                {g.additional.rows.map(r => (
+                  <p key={r.bridge}>
+                    <a href={byId + "12288031_01.pdf#page=" + r.page} target="_blank" rel="noreferrer">{r.bridge} ↗</a>
+                    {" · "}{r.finding} · {r.prediction === r.label ? "Matched" : r.prediction ? "False alarm" : "Missed defect"}
+                  </p>
+                ))}
+              </details>
+            </>
+          ) : (
+            <>
+              <b>Two false alarms across both axes, down from seven</b>
+              <p>Both vibration versions were compared on the same previously reviewed crossing. The extra windows reuse the training signal. No second crossing was available.</p>
+            </>
+          )}
+        </div>
         <div className="bg-scroll">
           <table>
             <thead>
@@ -273,7 +296,7 @@ function Lab({ task }: { task: Task }) {
             <tbody>
               {groups.map(
                 (d, i) =>
-                  (geometry ? i < 3 : i >= 3) && (
+                  (geometry ? i < 4 : i >= 4) && (
                     <tr key={i}>
                       <td>{headings[i]}</td>
                       <td>
@@ -293,7 +316,7 @@ function Lab({ task }: { task: Task }) {
         </div>
         <p>
           {geometry
-            ? "The majority baseline always flags a defect. These sites were excluded from this fit and model selection, but the project has examined these reports before. Some records share a corridor. The regional reports describe major damage, so their negative labels are less specific."
+            ? "The majority baseline always flags a defect. All test sites were excluded from fitting and candidate scoring. Previous results informed this redesign. Some records share a corridor. The regional reports describe major damage, so their negative labels are less specific."
             : "The two axes cover the same 20 seconds on the same Ponneri crossing. Each has five passage and fifteen ambient seconds. The baseline always predicts ambient. These are channel and time checks, not independent bridge tests."}
         </p>
         <button
@@ -307,6 +330,7 @@ function Lab({ task }: { task: Task }) {
                     age: r.age,
                     metres: r.metres,
                     spans: r.spans,
+                    finding: "finding" in r ? r.finding : "",
                     label: r.label,
                     prediction: r.prediction,
                     extrapolation: assess("geometry", {
@@ -342,7 +366,7 @@ function Coverage() {
         </h3>
         <p>
           Eight bridges have 2013 inspection labels and one weekday of traffic
-          counts from February 2014. Four have enough contextual evidence to
+          counts from February 2014. Five have enough contextual evidence to
           illustrate a scenario. Each has just one observation, and the
           environmental and traffic categories are retrospective approximations.
         </p>
@@ -404,7 +428,7 @@ function Coverage() {
                 : r.prediction
                   ? "False alarm"
                   : "Missed defect"}{" "}
-              · Outside training range.
+              · {assess("geometry", {age:r.age, metres:r.metres, spans:r.spans}).outside.length ? "Outside training range." : "Within individual training ranges."}
             </p>
           </article>
         ))}
@@ -431,8 +455,8 @@ function Coverage() {
           value={filter}
           onChange={(e) => select(e.target.value)}
         >
-          <option value="examples">Contextual examples (4)</option>
-          <option value="missing">No matching example (128)</option>
+          <option value="examples">Contextual examples ({proxy.length})</option>
+          <option value="missing">No matching example ({coverage.filter((r) => !r.proxy_rows).length})</option>
           <option value="all">Every scenario (132)</option>
         </select>
         <div className="bg-scroll">

@@ -5,6 +5,7 @@ import math
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import LeaveOneGroupOut
+from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import balanced_accuracy_score, confusion_matrix
 from sklearn.pipeline import make_pipeline
@@ -32,9 +33,19 @@ def fit(x, y, splits):
         "Random forest": RandomForestClassifier(n_estimators=64,max_depth=4,min_samples_leaf=2,class_weight="balanced",random_state=42),
         "Linear SVM": SVC(kernel="linear",class_weight="balanced",random_state=42),
     }
+    if x.shape[1]==3:
+        # Reduce variance on the small inventory. Restrict age splits to
+        # non-decreasing defect prevalence, leaving span effects unrestricted.
+        models.update({
+            "Constrained stump": DecisionTreeClassifier(max_depth=1,min_samples_leaf=3,
+                monotonic_cst=[1,0,0],class_weight="balanced",random_state=42),
+            "Constrained tree": DecisionTreeClassifier(max_depth=2,min_samples_leaf=3,
+                monotonic_cst=[1,0,0],class_weight="balanced",random_state=42),
+            "Regularized logistic": LogisticRegression(C=.25,random_state=42)
+        })
     scores = {}
     for name, model in models.items():
-        pipeline = make_pipeline(StandardScaler(), model)
+        pipeline = make_pipeline(SimpleImputer(strategy="median"),StandardScaler(), model)
         labels, calls = [], []
         for a, b in splits:
             assert not set(a)&set(b) and len(set(y[a]))==2
@@ -42,8 +53,9 @@ def fit(x, y, splits):
             calls.extend(clone(pipeline).fit(x[a], y[a]).predict(x[b]))
         scores[name] = float(balanced_accuracy_score(labels,calls))
     best = max(scores,key=scores.get)
-    pipeline = make_pipeline(StandardScaler(),models[best]).fit(x,y)
-    scaler, model = pipeline.steps[0][1], pipeline.steps[1][1]
+    pipeline = make_pipeline(SimpleImputer(strategy="median"),StandardScaler(),models[best]).fit(x,y)
+    scaler, model = pipeline.steps[-2][1], pipeline.steps[-1][1]
+    x=pipeline[0].transform(x)
     return pipeline,dict(name=best,cv=scores,mean=scaler.mean_.tolist(),scale=scaler.scale_.tolist(),
                          low=x.min(0).tolist(),high=x.max(0).tolist(),model=export(model),
                          majority=int(y.mean()>.5),train=len(y))
@@ -63,9 +75,7 @@ def geometry():
     catalog=json.loads((LIB/"passageScenarios.json").read_text())
     development, audit, survey, regional = [], [], [], []
     for r in read_data():
-        if not r["built"]:
-            continue
-        row=dict(bridge=r["bridge"],region=r["region"],age=r["year"]-r["built"],
+        row=dict(bridge=r["bridge"],region=r["region"],age=r["year"]-r["built"] if r["built"] else np.nan,
                  metres=r["length_m"],spans=r["spans"],label=r["defect"],year=r["year"],
                  page=r["inspection_page"],finding=r["finding"])
         if row["bridge"] in traffic:
@@ -84,6 +94,13 @@ def geometry():
         if label is not None:
             year=2016 if name=="Varsova NH48" else 2018
             regional.append(dict(bridge=name,age=year-built,metres=length,spans=spans,year=year,label=label))
+    additional=[]
+    with (ML/"data/portable_additions.csv").open() as f:
+        for r in csv.DictReader(f):
+            for k in ("year","built","spans","label","page"):
+                r[k]=int(r[k])
+            r.update(age=r["year"]-r["built"],metres=float(r["metres"]))
+            additional.append(r)
     def inputs(rows):
         return np.array([[r["age"],math.log(r["metres"]/r["spans"]),math.log(r["spans"])] for r in rows])
     x=inputs(development)
@@ -92,8 +109,10 @@ def geometry():
     splits=list(LeaveOneGroupOut().split(x,y,groups))
     model,artifact=fit(x,y,splits)
     artifact["sites"]=[r["bridge"] for r in development]
-    assert len(audit)==8 and len(set(artifact["sites"]) & {r["bridge"] for r in audit+survey+regional})==0
-    for key,rows in [("traffic",audit),("survey",survey),("regional",regional)]:
+    assert len({r["bridge"].casefold() for r in development+audit+survey+regional+additional})==46
+    assert [r["bridge"] for r in development if np.isnan(r["age"])]==["Nizanuddin"]
+    assert len(audit)==8 and len(set(artifact["sites"]) & {r["bridge"] for r in audit+survey+regional+additional})==0
+    for key,rows in [("traffic",audit),("survey",survey),("regional",regional),("additional",additional)]:
         artifact[key]=evaluate(model,artifact,inputs(rows),rows)
     return artifact
 
@@ -110,16 +129,26 @@ def vibration():
         rms=np.sqrt(np.mean(ac**2,axis=1))
         peak=np.max(np.abs(ac),axis=1)
         baseline=float(np.median(rms[:20]))
-        return [dict(axis=axis,second=t,rms=float(a),peak=float(b),ambient=baseline,label=int(27<=t<38))
-                for (t,_),a,b in zip(groups,rms,peak)]
+        rows=[dict(axis=axis,second=t,rms=float(a),peak=float(b),ambient=baseline,label=int(27<=t<38))
+              for (t,_),a,b in zip(groups,rms,peak)]
+        if axis in CORE_CHANNELS[:6]:
+            # Additional views confined to two-second blocks within the fit partition.
+            # Hold out the whole block across all axes during model selection.
+            for t in range(1,33,2):
+                wave=windows[t-1:t+1].ravel()[300:900]
+                centered=wave-wave.mean()
+                rows.append(dict(axis=axis,second=t+.5,rms=float(np.sqrt(np.mean(centered**2))),
+                    peak=float(np.max(np.abs(centered))),ambient=baseline,label=int(t>=27)))
+        return rows
     def inputs(rows):
-        return np.array([[math.log(r["rms"]/r["ambient"]),math.log(r["peak"]/r["rms"])] for r in rows])
+        return np.array([[r["rms"]/r["ambient"],math.log(r["peak"]/r["rms"])] for r in rows])
     rows=[r for axis in CORE_CHANNELS[:6] for r in features(axis) if r["second"]<=32]
     y=np.array([r["label"] for r in rows])
     times=np.array([r["second"] for r in rows])
     splits=[]
     for t in (21,23,25):
-        test=np.isin(times,[t,t+1,t+6,t+7])
+        test=((times>=t)&(times<t+2))|((times>=t+6)&(times<t+8))
+        assert test.sum()==36 and not np.any(times>32)
         splits.append((np.where(~test)[0],np.where(test)[0]))
     model,artifact=fit(inputs(rows),y,splits)
     artifact["axes"]=CORE_CHANNELS[:6]
