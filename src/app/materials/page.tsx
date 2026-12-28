@@ -35,6 +35,7 @@ export default function Materials() {
           <span className="bg-kicker">BridgeGuard ML / India</span>
           <h1>Inspection measurements</h1>
         </div>
+        <Link href="/transfer">Unseen bridge checks ↗</Link>
         <Link href="/inspection-risk">Inspection evidence ↗</Link>
       </div>
       <div className="bg-warn">

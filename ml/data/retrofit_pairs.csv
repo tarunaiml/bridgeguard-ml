@@ -1,0 +1,10 @@
+site,span,metric,unit,before,after,source
+Karal,1,Central deflection,mm,5.38,3.93,IJSEA
+Karal,2,Central deflection,mm,5.18,3.65,IJSEA
+Karal,1,Acceleration,mm/s²,21.38,11.43,IJSEA
+Karal,2,Acceleration,mm/s²,35.91,15.93,IJSEA
+Karal,1,Flexural strain,µε,450,198,IJSEA
+Karal,2,Flexural strain,µε,407,188,IJSEA
+Ratlam,2,Static deflection,mm,3.9656,3.08,IIBE
+Ratlam,2,Dynamic deflection,mm,3.9055,3.01,IIBE
+Ratlam,2,Dynamic frequency,Hz,8.6435,9.2885,IIBE

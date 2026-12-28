@@ -1,0 +1,541 @@
+{
+  "corridors": {
+    "NH54": {
+      "scores": [
+        {
+          "bridge": "Tuirial",
+          "label": 0,
+          "previous": 0.7021837235918215,
+          "missing": 0.5963336062583809,
+          "p": 0.5532008983174765,
+          "outside": false
+        },
+        {
+          "bridge": "Maudarh",
+          "label": 1,
+          "previous": 0.9277245081889688,
+          "missing": 0.7733992022137911,
+          "p": 0.675898450315807,
+          "outside": false
+        },
+        {
+          "bridge": "Mat",
+          "label": 0,
+          "previous": 0.5894517298419157,
+          "missing": 0.5593199640605885,
+          "p": 0.5297382974694508,
+          "outside": false
+        },
+        {
+          "bridge": "Zobawk",
+          "label": 1,
+          "previous": 0.9776185019481202,
+          "missing": 0.9207251490523797,
+          "p": 0.8191155454019263,
+          "outside": false
+        },
+        {
+          "bridge": "Kawlchaw",
+          "label": 0,
+          "previous": 0.21599686503995663,
+          "missing": 0.4342731096866135,
+          "p": 0.45165598045214894,
+          "outside": true
+        }
+      ],
+      "previous": 0.17857892947391285,
+      "missing": 0.1829356298993718,
+      "p": 0.18568160456124508
+    },
+    "NH51": {
+      "scores": [
+        {
+          "bridge": "Ganol",
+          "label": 0,
+          "previous": 0.2357493506517262,
+          "missing": 0.3569558083224229,
+          "p": 0.37422200725759447,
+          "outside": false
+        },
+        {
+          "bridge": "Dapu",
+          "label": 1,
+          "previous": 0.5457658341922778,
+          "missing": 0.591983555675427,
+          "p": 0.5587850595871758,
+          "outside": false
+        },
+        {
+          "bridge": "Jongme",
+          "label": 1,
+          "previous": 0.6437593999334904,
+          "missing": 0.6135476613776869,
+          "p": 0.5763760744188788,
+          "outside": false
+        },
+        {
+          "bridge": "Rongkhon North",
+          "label": 0,
+          "previous": 0.26845541697202935,
+          "missing": 0.412839877029589,
+          "p": 0.4192008229212383,
+          "outside": false
+        },
+        {
+          "bridge": "Rongkhon South",
+          "label": 0,
+          "previous": 0.3064179418462827,
+          "missing": 0.4584252115769723,
+          "p": 0.45551876238775413,
+          "outside": false
+        },
+        {
+          "bridge": "Deran",
+          "label": 1,
+          "previous": 0.5897302474175101,
+          "missing": 0.598187397589725,
+          "p": 0.5638301630824564,
+          "outside": false
+        },
+        {
+          "bridge": "Rongnabak",
+          "label": 1,
+          "previous": 0.4254036346137883,
+          "missing": 0.43399707282249617,
+          "p": 0.4360815378331906,
+          "outside": false
+        },
+        {
+          "bridge": "Mason",
+          "label": 1,
+          "previous": 0.3991805001703837,
+          "missing": 0.4351531192418527,
+          "p": 0.43700243580350434,
+          "outside": false
+        },
+        {
+          "bridge": "Jintal",
+          "label": 1,
+          "previous": 0.46325916457994754,
+          "missing": 0.5318607236875981,
+          "p": 0.5104040977813279,
+          "outside": false
+        },
+        {
+          "bridge": "Debok",
+          "label": 1,
+          "previous": 0.5350644498144845,
+          "missing": 0.5437767060107465,
+          "p": 0.5199324548510316,
+          "outside": false
+        },
+        {
+          "bridge": "NH51 km 141+928",
+          "label": 1,
+          "previous": 0.6057091859522298,
+          "missing": 0.6226185952954355,
+          "p": 0.5838247614599721,
+          "outside": false
+        },
+        {
+          "bridge": "NH51 km 140+690",
+          "label": 1,
+          "previous": 0.6351378611579672,
+          "missing": 0.6351378611579672,
+          "p": 0.5941584932202495,
+          "outside": true
+        }
+      ],
+      "previous": 0.18392381715447045,
+      "missing": 0.19396088144579507,
+      "p": 0.21089076721529101
+    }
+  },
+  "results": [
+    {
+      "bridge": "CL 6+861 Dikhu",
+      "length": 48.4,
+      "spans": 3,
+      "structure": "Steel",
+      "condition": "good",
+      "source": "Nagaland",
+      "page": "49",
+      "url": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/edcb1/2_2_Stage_4_Volume_II_Design%20Report%20Part%20II%20Bridge%20and%20Cross%20Drainage%20Structures.pdf#page=49",
+      "scores": {
+        "defect": {
+          "p": 0.5546312183444104,
+          "outside": false
+        },
+        "deterioration": {
+          "p": 0.638925331970547,
+          "outside": false
+        },
+        "reverse": {
+          "p": 0.3972812802567694,
+          "outside": false
+        },
+        "pooled": {
+          "p": 0.37151633641051446,
+          "outside": false
+        }
+      }
+    },
+    {
+      "bridge": "CZ 9+173",
+      "length": 12.3,
+      "spans": 1,
+      "structure": "Steel",
+      "condition": "poor",
+      "source": "Nagaland",
+      "page": "51",
+      "url": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/edcb1/2_2_Stage_4_Volume_II_Design%20Report%20Part%20II%20Bridge%20and%20Cross%20Drainage%20Structures.pdf#page=51",
+      "scores": {
+        "defect": {
+          "p": 0.5852337667769854,
+          "outside": true
+        },
+        "deterioration": {
+          "p": 0.7713543402432488,
+          "outside": false
+        },
+        "reverse": {
+          "p": 0.4781450106392436,
+          "outside": false
+        },
+        "pooled": {
+          "p": 0.6850959017154941,
+          "outside": false
+        }
+      }
+    },
+    {
+      "bridge": "CZ 10+638",
+      "length": 40.8,
+      "spans": 1,
+      "structure": "Prestressed",
+      "condition": "good",
+      "source": "Nagaland",
+      "page": "51",
+      "url": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/edcb1/2_2_Stage_4_Volume_II_Design%20Report%20Part%20II%20Bridge%20and%20Cross%20Drainage%20Structures.pdf#page=51",
+      "scores": {
+        "defect": {
+          "p": 0.7107983615470199,
+          "outside": true
+        },
+        "deterioration": {
+          "p": 0.6572727217186602,
+          "outside": false
+        },
+        "reverse": {
+          "p": 0.40715459571550067,
+          "outside": false
+        },
+        "pooled": {
+          "p": 0.4101753476823166,
+          "outside": false
+        }
+      }
+    },
+    {
+      "bridge": "CZ 14+085",
+      "length": 8.2,
+      "spans": 1,
+      "structure": "Steel",
+      "condition": "poor",
+      "source": "Nagaland",
+      "page": "52",
+      "url": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/edcb1/2_2_Stage_4_Volume_II_Design%20Report%20Part%20II%20Bridge%20and%20Cross%20Drainage%20Structures.pdf#page=52",
+      "scores": {
+        "defect": {
+          "p": 0.5942905720895195,
+          "outside": true
+        },
+        "deterioration": {
+          "p": 0.8032864519349227,
+          "outside": false
+        },
+        "reverse": {
+          "p": 0.5024999736589806,
+          "outside": false
+        },
+        "pooled": {
+          "p": 0.761869567504893,
+          "outside": false
+        }
+      }
+    },
+    {
+      "bridge": "CZ 18+120",
+      "length": 8.0,
+      "spans": 1,
+      "structure": "Steel",
+      "condition": "poor",
+      "source": "Nagaland",
+      "page": "52",
+      "url": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/edcb1/2_2_Stage_4_Volume_II_Design%20Report%20Part%20II%20Bridge%20and%20Cross%20Drainage%20Structures.pdf#page=52",
+      "scores": {
+        "defect": {
+          "p": 0.5948401259727814,
+          "outside": true
+        },
+        "deterioration": {
+          "p": 0.8051178850496808,
+          "outside": false
+        },
+        "reverse": {
+          "p": 0.5039839645290621,
+          "outside": false
+        },
+        "pooled": {
+          "p": 0.7661044151106412,
+          "outside": false
+        }
+      }
+    },
+    {
+      "bridge": "CZ 18+490",
+      "length": 9.4,
+      "spans": 1,
+      "structure": "Steel",
+      "condition": "poor",
+      "source": "Nagaland",
+      "page": "53",
+      "url": "https://www.nhidcl.com/sites/default/files/tenders/tendors/uploads/edcb1/2_2_Stage_4_Volume_II_Design%20Report%20Part%20II%20Bridge%20and%20Cross%20Drainage%20Structures.pdf#page=53",
+      "scores": {
+        "defect": {
+          "p": 0.5912467407527178,
+          "outside": true
+        },
+        "deterioration": {
+          "p": 0.7929222549647451,
+          "outside": false
+        },
+        "reverse": {
+          "p": 0.4942918961156377,
+          "outside": false
+        },
+        "pooled": {
+          "p": 0.737506832782624,
+          "outside": false
+        }
+      }
+    },
+    {
+      "bridge": "Karal ROB",
+      "length": 700.0,
+      "spans": 36,
+      "structure": "Reinforced",
+      "condition": "cracked",
+      "source": "IJSEA",
+      "page": "2",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=2",
+      "scores": {
+        "defect": {
+          "p": 0.6474578354972795,
+          "outside": true
+        },
+        "deterioration": {
+          "p": 0.3345435793965042,
+          "outside": true
+        },
+        "reverse": {
+          "p": 0.2574879272905388,
+          "outside": true
+        },
+        "pooled": {
+          "p": 0.044495831306609154,
+          "outside": true
+        }
+      }
+    }
+  ],
+  "stats": {
+    "defect": {
+      "brier": 0.24678583628743636,
+      "baseline": 0.22222222222222224,
+      "mean": 0.6051734642472391,
+      "fp": 2,
+      "fn": 0
+    },
+    "deterioration": {
+      "brier": 0.1686780499139127,
+      "baseline": 0.2258953168044077,
+      "mean": 0.7448131643136341,
+      "fp": 2,
+      "fn": 0
+    },
+    "reverse": {
+      "brier": 0.22420313006056072,
+      "baseline": 0.2933333333333333,
+      "mean": 0.46389278681919904,
+      "fp": 0,
+      "fn": 2
+    },
+    "pooled": {
+      "brier": 0.09762478425490483,
+      "baseline": 0.2226066897347174,
+      "mean": 0.6220447335344139,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "pairs": [
+    {
+      "site": "Karal",
+      "span": "1",
+      "metric": "Central deflection",
+      "unit": "mm",
+      "before": 5.38,
+      "after": 3.93,
+      "source": "IJSEA",
+      "change": -26.951672862453524,
+      "intervention": "Strengthening",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=4"
+    },
+    {
+      "site": "Karal",
+      "span": "2",
+      "metric": "Central deflection",
+      "unit": "mm",
+      "before": 5.18,
+      "after": 3.65,
+      "source": "IJSEA",
+      "change": -29.536679536679532,
+      "intervention": "Strengthening",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=4"
+    },
+    {
+      "site": "Karal",
+      "span": "1",
+      "metric": "Acceleration",
+      "unit": "mm/s\u00b2",
+      "before": 21.38,
+      "after": 11.43,
+      "source": "IJSEA",
+      "change": -46.53882132834425,
+      "intervention": "Strengthening",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=4"
+    },
+    {
+      "site": "Karal",
+      "span": "2",
+      "metric": "Acceleration",
+      "unit": "mm/s\u00b2",
+      "before": 35.91,
+      "after": 15.93,
+      "source": "IJSEA",
+      "change": -55.639097744360896,
+      "intervention": "Strengthening",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=4"
+    },
+    {
+      "site": "Karal",
+      "span": "1",
+      "metric": "Flexural strain",
+      "unit": "\u00b5\u03b5",
+      "before": 450.0,
+      "after": 198.0,
+      "source": "IJSEA",
+      "change": -56.00000000000001,
+      "intervention": "Strengthening",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=4"
+    },
+    {
+      "site": "Karal",
+      "span": "2",
+      "metric": "Flexural strain",
+      "unit": "\u00b5\u03b5",
+      "before": 407.0,
+      "after": 188.0,
+      "source": "IJSEA",
+      "change": -53.8083538083538,
+      "intervention": "Strengthening",
+      "url": "https://www.ijsea.com/archive/volume4/issue5/IJSEA04051015.pdf#page=4"
+    },
+    {
+      "site": "Ratlam",
+      "span": "2",
+      "metric": "Static deflection",
+      "unit": "mm",
+      "before": 3.9656,
+      "after": 3.08,
+      "source": "IIBE",
+      "change": -22.332055678838003,
+      "intervention": "Strengthening",
+      "url": "https://www.iibe.in/images/Magzine%20final.pdf#page=19"
+    },
+    {
+      "site": "Ratlam",
+      "span": "2",
+      "metric": "Dynamic deflection",
+      "unit": "mm",
+      "before": 3.9055,
+      "after": 3.01,
+      "source": "IIBE",
+      "change": -22.929202406862125,
+      "intervention": "Strengthening",
+      "url": "https://www.iibe.in/images/Magzine%20final.pdf#page=19"
+    },
+    {
+      "site": "Ratlam",
+      "span": "2",
+      "metric": "Dynamic frequency",
+      "unit": "Hz",
+      "before": 8.6435,
+      "after": 9.2885,
+      "source": "IIBE",
+      "change": 7.462254873604457,
+      "intervention": "Strengthening",
+      "url": "https://www.iibe.in/images/Magzine%20final.pdf#page=19"
+    }
+  ],
+  "candidate": {
+    "weights": [
+      -0.6409873213087743,
+      0.5830546446152673
+    ],
+    "intercept": 0.7675484258771772,
+    "mean": [
+      3.2019085162605188,
+      0.47058823529411764
+    ],
+    "scale": [
+      1.0522379045512849,
+      0.4991341984846218
+    ],
+    "bounds": [
+      [
+        1.791759469228055,
+        0.0
+      ],
+      [
+        5.652489180268651,
+        1.0
+      ]
+    ],
+    "slope": 1.561429954544382,
+    "bias": -0.22135359876781996,
+    "baseline": 0.6470588235294118,
+    "sites": [
+      "Dapu",
+      "Debok",
+      "Deran",
+      "Ganol",
+      "Jintal",
+      "Jongme",
+      "Kawlchaw",
+      "Mason",
+      "Mat",
+      "Maudarh",
+      "NH51 km 140+690",
+      "NH51 km 141+928",
+      "Rongkhon",
+      "Rongnabak",
+      "Tuirial",
+      "Zobawk"
+    ],
+    "n": 17
+  },
+  "forecastValidated": false,
+  "evidenceOnly": true
+}
