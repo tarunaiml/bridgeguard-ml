@@ -18,12 +18,13 @@ import { csv, download } from "@/components/Studio/field";
 import "@/components/Studio/studio.css";
 
 const { geometry: g, vibration: v } = families;
-const groups = [g.traffic, g.survey, g.regional, g.additional, v.yAxis, v.xAxis];
+const groups = [g.traffic, g.survey, g.regional, g.additional, g.fresh, v.yAxis, v.xAxis];
 const headings = [
   "Traffic survey · 2013 inspections",
   "Separate survey · 2016",
   "Northeast and Varsova",
-  "New · Mumbai and Vadodara",
+  "Mumbai and Vadodara",
+  "Three case checks",
   "Ponneri · B3 Y",
   "Ponneri · B4 X",
 ];
@@ -33,7 +34,7 @@ const labels = {
 };
 const proxy = traffic.filter((r) => r.scenario);
 const totals = groups
-  .slice(0, 4)
+  .slice(0, 5)
   .reduce(
     (a, d) => [
       a[0] + d.metrics.correct,
@@ -59,6 +60,12 @@ function Result({ task, input }: { task: Task; input: Fields }) {
     <div className="bg-panel" aria-live="polite">
       <span className="bg-kicker">Experimental · {r.model}</span>
       <h3>{r.meaning}</h3>
+      {task === "geometry" && (
+        <div className={r.reviewRequired ? "bg-warn" : "bg-callout"}>
+          <b>Original · {r.prediction ? "Flag" : "No flag"} / Balanced · {r.secondOpinion ? "Flag" : "No flag"}</b>
+          {r.reviewRequired && <p>Inspect the source record. The models disagree, so the combined screen withholds its decision.</p>}
+        </div>
+      )}
       <p>
         {task === "geometry"
           ? "The target is a recorded girder defect at inspection. An unflagged bridge can still have defects."
@@ -71,6 +78,7 @@ function Result({ task, input }: { task: Task; input: Fields }) {
       )}
       <div className="bg-callout">
         <b>Decision path</b>
+        {task === "geometry" && <small>Original classifier contributions</small>}
         {r.path.map((s, i) => (
           <p key={i}>
             {i + 1}. {s}
@@ -80,7 +88,7 @@ function Result({ task, input }: { task: Task; input: Fields }) {
       </div>
       <small>
         {task === "geometry"
-          ? "The model missed both Vadodara defects and raised two false alarms in Mumbai. Do not use for clearance or inspection decisions."
+          ? "Both classifiers missed the Palarivattom and two Vadodara defects. Do not use for clearance or inspection decisions."
           : "Use one axis and consistent units. Transfer to another location or sampling rate remains unverified."}
       </small>
     </div>
@@ -247,21 +255,33 @@ function Lab({ task }: { task: Task }) {
             ))}
             <small>
               {geometry
-                ? "17 development records. The best regional comparison reached only 50% balanced accuracy. Delhi’s missing age uses the training median in each fold."
+                ? "The original uses 17 records. The second model adds Thamirabarani and gives both classes equal total weight. Its regional balanced accuracy was only 34.6%. Missing ages use the training median in each fold."
                 : "Six channels from two instruments provide 288 overlapping windows. Both axes of the third instrument were excluded from training."}
             </small>
           </section>
         </div>
       </div>
       <section className="bg-panel">
-        <h3>Held-out results</h3>
+        <h3>{geometry ? "Original geometry model · held-out results" : "Held-out results"}</h3>
         <div className="bg-callout">
           {geometry ? (
             <>
-              <b>New bridges · 1 of 5 correct against 3 of 5 for the baseline</b>
-              <p>On the original 24 records, matches rose from 13 to 17. Misses fell from 10 to zero, but false alarms rose from one to seven. Excluding the less specific regional checks, the model scores 13/22 against 15/22.</p>
+              <b>When the models disagree · 14 of 32 sent for review</b>
+              <p>The original model raised 10 false alarms and missed 3 defects. The balanced model raised 3 false alarms but missed 10 defects. Each matched 19 of 32 records. Always flagging matched 18.</p>
+              <p>Of 18 cases where both agreed, 3 were false alarms and 3 were missed defects. The 14 deferred cases split evenly between defects and other findings. A review is never counted as a correct prediction.</p>
               <details>
-                <summary>Inspect the five new records</summary>
+                <summary>Inspect three additional cases · original model matched 1 of 3</summary>
+                {g.fresh.rows.map(r => (
+                  <p key={r.bridge}>
+                    <a href={r.source} target="_blank" rel="noreferrer">{r.bridge} ↗</a>
+                    {" · "}{r.finding} · <a href={r.geometrySource} target="_blank" rel="noreferrer">Geometry ↗</a>
+                    {" · "}{r.prediction !== r.secondOpinion ? "Review" : r.label === r.prediction ? "Matched" : r.label ? "Missed" : "False alarm"}
+                  </p>
+                ))}
+                <small>Rudramata length uses ten nominal 16.8 m spans. A second report estimates 120 m overall. Palarivattom uses the 632 m design description. The Tilak case covers only one railway section.</small>
+              </details>
+              <details>
+                <summary>Inspect five Mumbai and Vadodara records</summary>
                 {g.additional.rows.map(r => (
                   <p key={r.bridge}>
                     <a href={byId + "12288031_01.pdf#page=" + r.page} target="_blank" rel="noreferrer">{r.bridge} ↗</a>
@@ -273,7 +293,8 @@ function Lab({ task }: { task: Task }) {
           ) : (
             <>
               <b>Two false alarms across both axes, down from seven</b>
-              <p>Both vibration versions were compared on the same previously reviewed crossing. The extra windows reuse the training signal. No second crossing was available.</p>
+              <p>Both vibration versions were compared on the same previously reviewed crossing. The extra windows reuse the training signal. No independent crossing was available.</p>
+              <a href="https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2019.00148/full" target="_blank" rel="noreferrer">Ponneri study · 31 crossings, recordings available by author request ↗</a>
             </>
           )}
         </div>
@@ -296,7 +317,7 @@ function Lab({ task }: { task: Task }) {
             <tbody>
               {groups.map(
                 (d, i) =>
-                  (geometry ? i < 4 : i >= 4) && (
+                  (geometry ? i < 5 : i >= 5) && (
                     <tr key={i}>
                       <td>{headings[i]}</td>
                       <td>
@@ -333,6 +354,8 @@ function Lab({ task }: { task: Task }) {
                     finding: "finding" in r ? r.finding : "",
                     label: r.label,
                     prediction: r.prediction,
+                    secondOpinion: r.secondOpinion,
+                    disposition: r.prediction !== r.secondOpinion ? "review" : r.prediction ? "flag" : "no_flag",
                     extrapolation: assess("geometry", {
                       age: r.age,
                       metres: r.metres,
@@ -402,7 +425,7 @@ function Coverage() {
                   <td>{r.level}</td>
                   <td>{r.scenario || "Unassigned"}</td>
                   <td>{r.label ? "Defect" : "No qualifying defect"}</td>
-                  <td>{r.prediction ? "Flag" : "No flag"}</td>
+                  <td>{r.prediction !== r.secondOpinion ? "Review" : r.prediction ? "Flag" : "No flag"}</td>
                 </tr>
               ))}
             </tbody>
@@ -423,7 +446,7 @@ function Coverage() {
             </b>
             <p>
               {r.basis}. One held-out case ·{" "}
-              {r.label === r.prediction
+              {r.prediction !== r.secondOpinion ? "Review" : r.label === r.prediction
                 ? "Matched"
                 : r.prediction
                   ? "False alarm"
@@ -509,7 +532,7 @@ export default function Portable() {
         style={{ gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))" }}
       >
         {[
-          ["Geometry matches", totals[0] + " / " + totals[1]],
+          ["Original geometry matches", totals[0] + " / " + totals[1]],
           ["Baseline matches", totals[2] + " / " + totals[1]],
           ["Scenario examples", proxy.length + " / 132"],
           ["Verified scenarios", "0 / 132"],

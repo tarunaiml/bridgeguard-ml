@@ -17,6 +17,7 @@ export const allSites = [
   ...study.geometry.survey.rows,
   ...study.geometry.regional.rows,
   ...study.geometry.additional.rows,
+  ...study.geometry.fresh.rows,
 ];
 export const coverage = catalog.map((s) => {
   const examples = traffic.filter((r) => r.scenario === s.scenario_id);
@@ -95,8 +96,17 @@ export function assess(task: Task, input: Fields) {
       ? votes.reduce((a, b) => a + b, 0) / trees.length > 0.5
       : score > 0,
   );
+  const check = study.geometry.review;
+  const secondOpinion = task === "geometry"
+    ? Number(check.model.weights.reduce((sum, w, i) =>
+        sum + w * ((raw[i] - check.mean[i]) / check.scale[i]), check.model.bias) > 0)
+    : null;
+  const reviewRequired = secondOpinion !== null && secondOpinion !== prediction;
   return {
     task,
+    secondOpinion,
+    reviewRequired,
+    disposition: reviewRequired ? "review" : prediction ? "flag" : "no_flag",
     model: name,
     prediction,
     path,
@@ -104,7 +114,9 @@ export function assess(task: Task, input: Fields) {
     experimental: true,
     meaning:
       task === "geometry"
-        ? prediction
+        ? reviewRequired
+          ? "Review needed"
+          : prediction
           ? "Girder defect flagged"
           : "No flag"
         : prediction

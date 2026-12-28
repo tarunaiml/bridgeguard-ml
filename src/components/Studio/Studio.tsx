@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
+import audit from "@/lib/portableStudy.json";
 import { Vault } from "./Vault";
 import { Outlook } from "./Outlook";
 import Image from "next/image";
@@ -467,7 +468,7 @@ export function Studio() {
           <div className="bg-hero">
             <BridgeScene bridge={b} />
             <section className="bg-panel">
-              <h3>Girder risk screening</h3>
+              <h3>Girder defect screening</h3>
               {s ? (
                 <>
                   <div className="bg-inline">
@@ -486,7 +487,7 @@ export function Studio() {
                     </div>
                     <div>
                       <b>{s.flag ? "Flagged for review" : "Below cutoff"}</b>
-                      <small>50% model cutoff</small>
+                      <small>50% flag threshold</small>
                     </div>
                   </div>
                 </>
@@ -494,6 +495,12 @@ export function Studio() {
                 <p>Construction year unknown. Score withheld.</p>
               )}
               <p>{info}</p>
+              <details>
+                <summary>How accurate is this score?</summary>
+                <p>At the 50% cutoff, the Studio model matched {audit.geometry.studio.correct} of {audit.geometry.studio.n} held-out inspection records. It raised {audit.geometry.studio.fp} false alarms and missed {audit.geometry.studio.fn} defects. Always flagging matched 18 of 31.</p>
+                <p>These retrospective cases include related bridges and different inspection criteria. The percentage on the dial is an uncalibrated score. No failure outcomes were tested.</p>
+                <a href="/portable">Compare the separate geometry models ↗</a>
+              </details>
               {s?.outside && (
                 <p className="bg-warn">
                   Outside training range. Treat as extrapolation.

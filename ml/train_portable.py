@@ -103,17 +103,53 @@ def geometry():
             additional.append(r)
     def inputs(rows):
         return np.array([[r["age"],math.log(r["metres"]/r["spans"]),math.log(r["spans"])] for r in rows])
+    with (ML/"data/portable_cases.csv").open(encoding="utf8") as f:
+        fresh=list(csv.DictReader(f))
+    for row in fresh:
+        for k in ("built","year","spans","label"):
+            row[k]=int(row[k])
+        row.update(metres=float(row["metres"]),age=row["year"]-row["built"])
     x=inputs(development)
     y=np.array([r["label"] for r in development])
     groups=[r["region"] for r in development]
     splits=list(LeaveOneGroupOut().split(x,y,groups))
     model,artifact=fit(x,y,splits)
     artifact["sites"]=[r["bridge"] for r in development]
-    assert len({r["bridge"].casefold() for r in development+audit+survey+regional+additional})==46
+    assert len({r["bridge"].casefold() for r in development+audit+survey+regional+additional+fresh})==49
     assert [r["bridge"] for r in development if np.isnan(r["age"])]==["Nizanuddin"]
     assert len(audit)==8 and len(set(artifact["sites"]) & {r["bridge"] for r in audit+survey+regional+additional})==0
-    for key,rows in [("traffic",audit),("survey",survey),("regional",regional),("additional",additional)]:
+    # Thamirabarani counts once (CRRI pp. 12, 16, 47). Missing ages
+    # are imputed on each training fold, never from the reserved bridges.
+    expanded=development+[dict(bridge="Thamirabarani",region="Tamil Nadu",
+                               age=np.nan,metres=396,spans=15,label=1)]
+    x2=inputs(expanded)
+    y2=np.array([r["label"] for r in expanded])
+    challenger=make_pipeline(SimpleImputer(strategy="median"),StandardScaler(),
+        LogisticRegression(C=.25,class_weight="balanced",random_state=42))
+    oof=np.zeros_like(y2)
+    for a,b in LeaveOneGroupOut().split(x2,y2,[r["region"] for r in expanded]):
+        oof[b]=clone(challenger).fit(x2[a],y2[a]).predict(x2[b])
+    challenger.fit(x2,y2)
+    artifact["review"]=dict(train=len(expanded),cv=metrics(y2,oof),
+        mean=challenger[1].mean_.tolist(),scale=challenger[1].scale_.tolist(),
+        model=export(challenger[-1]))
+    for key,rows in [("traffic",audit),("survey",survey),("regional",regional),("additional",additional),("fresh",fresh)]:
         artifact[key]=evaluate(model,artifact,inputs(rows),rows)
+        for row,pred in zip(rows,challenger.predict(inputs(rows)).tolist()):
+            row["secondOpinion"]=pred
+    # Reproduce the separate Studio dial directly from its frozen coefficients.
+    studio=json.loads((LIB/"fieldChecks.json").read_text())["inventory"]["previous"]
+    inventory={r["bridge"]:r for r in read_data()}
+    checks=[]
+    for r in json.loads((LIB/"upgradeStudy.json").read_text())["girder"]["records"]:
+        assert r["cohort"] in ("external","geographic")
+        rec=inventory[r["bridge"]]
+        checks.append((rec["year"]-rec["built"],rec["length_m"]/rec["spans"],rec["defect"]))
+    checks.extend((r["age"],r["meanSpan"],r["target"]) for r in studio["cases"] if r["target"] is not None)
+    checks.extend((r["age"],r["metres"]/r["spans"],r["label"]) for r in additional+fresh)
+    a,b=studio["weights"]
+    artifact["studio"]=metrics([label for _,_,label in checks],
+        [int(studio["intercept"]+a*age+b*math.log(span)>=0) for age,span,_ in checks])
     return artifact
 
 

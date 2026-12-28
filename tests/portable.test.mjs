@@ -13,14 +13,14 @@ const g = families.geometry,
   v = families.vibration;
 test("survey and traffic sites excluded from all geometry fitting", () => {
   assert.equal(g.train, 17);
-  assert.equal(allSites.length, 29);
+  assert.equal(allSites.length, 32);
   assert.equal(
     new Set([...g.sites, ...allSites.map((r) => r.bridge)]).size,
-    46,
+    49,
   );
   for (const r of allSites)
     assert.equal(assess("geometry", r).prediction, r.prediction);
-  for (const group of [g.traffic, g.survey, g.regional, g.additional, v.yAxis, v.xAxis]) {
+  for (const group of [g.traffic, g.survey, g.regional, g.additional, g.fresh, v.yAxis, v.xAxis]) {
     const m = group.metrics;
     assert.equal(
       m.correct,
@@ -99,4 +99,18 @@ test("separate new cases and preserve the timing holdout boundary", () => {
     assert.equal(d.baseline.correct, 15);
   }
   assert.equal(assess("geometry", g.additional.rows[0]).path.length, 5);
+});
+test("disagreements are deferred, never classified as negatives", () => {
+  let deferred = 0, alarms = 0, misses = 0;
+  for (const r of allSites) {
+    const result = assess("geometry", r);
+    assert.equal(result.secondOpinion, r.secondOpinion);
+    assert.equal(result.disposition === "review", r.prediction !== r.secondOpinion);
+    if (result.reviewRequired) deferred++;
+    else if (result.prediction !== r.label) r.label ? misses++ : alarms++;
+  }
+  assert.deepEqual([deferred, alarms, misses], [14, 3, 3]);
+  assert.deepEqual([g.studio.correct, g.studio.n, g.studio.fp, g.studio.fn], [21, 31, 5, 5]);
+  assert.equal(g.fresh.rows.length, 3);
+  assert.equal(assess("vibration", v.yAxis.rows[0]).secondOpinion, null);
 });
