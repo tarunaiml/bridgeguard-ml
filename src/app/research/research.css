@@ -1,0 +1,117 @@
+.lab-summary {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 28px;
+  background: #102c46;
+  color: #f3fafc;
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 18px;
+  align-items: center;
+}
+.lab-summary h2 {
+  font-size: clamp(21px, 2.3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 6px 0;
+}
+.lab .lab-summary p,
+.lab .lab-summary small {
+  color: #d2e2ef;
+  margin-top: 8px;
+}
+.lab .lab-summary .bg-kicker {
+  color: #72ead2;
+}
+.lab {
+  font-variant-numeric: tabular-nums;
+}
+.lab .loss {
+  display: grid;
+  grid-template-columns: minmax(85px, 1fr) 1fr 42px;
+  align-items: center;
+  gap: 10px;
+  margin: 9px 0;
+}
+.loss i,
+.loss i b {
+  display: block;
+  height: 9px;
+  background: #284b69;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.loss i b {
+  background: #9fc2e3;
+}
+.loss:last-of-type i b {
+  background: #66e1c4;
+}
+.lab-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.lab-matrix div {
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.lab-matrix div:nth-child(2),
+.lab-matrix div:nth-child(3) {
+  background: #fff0db;
+  color: #884411;
+}
+.lab-matrix b {
+  display: block;
+  font-size: 24px;
+}
+.lab input {
+  accent-color: var(--accent);
+}
+.lab input[type="range"] {
+  width: 100%;
+}
+.lab summary,
+.lab label,
+.lab input {
+  cursor: pointer;
+}
+@media (max-width: 780px) {
+  .lab-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media print {
+  .guard,
+  .lab button,
+  .lab .bg-tabs,
+  .lab .actions,
+  .lab input {
+    display: none !important;
+  }
+  .lab-summary,
+  .lab-matrix {
+    print-color-adjust: exact;
+  }
+  .lab .bg-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .lab table {
+    min-width: 0 !important;
+    font-size: 10px;
+  }
+  .lab tr,
+  .lab-summary,
+  .lab .bg-grid {
+    break-inside: avoid;
+  }
+  .lab .bg-panel {
+    padding: 10px;
+  }
+  .lab {
+    gap: 10px;
+  }
+}

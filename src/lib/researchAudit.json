@@ -1,0 +1,84 @@
+{
+  "seed": 132,
+  "repeats": 5000,
+  "studies": {
+    "defect": {
+      "trainingSites": 26,
+      "testSites": 19,
+      "brier": 0.22841081457479975,
+      "difference": 0.03396637013035528,
+      "interval": [
+        -0.005458633305893136,
+        0.07307646454697628
+      ],
+      "ablations": [
+        {
+          "excluded": "Age",
+          "brier": 0.1986063778697355
+        },
+        {
+          "excluded": "Span geometry",
+          "brier": 0.29483843685241967
+        },
+        {
+          "excluded": "Material",
+          "brier": 0.23153932749055045
+        }
+      ]
+    },
+    "deterioration": {
+      "trainingSites": 10,
+      "testSites": 5,
+      "brier": 0.17857892947391285,
+      "difference": -0.16852850854261608,
+      "interval": [
+        -0.3394883237953356,
+        -0.05678386945890797
+      ],
+      "ablations": [
+        {
+          "excluded": "Age",
+          "brier": 0.1972207434217685
+        },
+        {
+          "excluded": "Length",
+          "brier": 0.28440502041263543
+        },
+        {
+          "excluded": "Structural form",
+          "brier": 0.22224334448694688
+        }
+      ]
+    },
+    "reverse": {
+      "trainingSites": 5,
+      "testSites": 10,
+      "brier": 0.18854194777211478,
+      "difference": -0.11691259768243066,
+      "interval": [
+        -0.16238316633704,
+        -0.07606649699584535
+      ],
+      "ablations": [
+        {
+          "excluded": "Age",
+          "brier": 0.2150892616325667
+        },
+        {
+          "excluded": "Length",
+          "brier": 0.235678719323122
+        },
+        {
+          "excluded": "Structural form",
+          "brier": 0.2378844852244556
+        }
+      ]
+    }
+  },
+  "inputSha256": "202e52664e04c04ec09deea3d94ee0d522177589dea8bbc48cac750cdf5da7fb",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1"
+  }
+}

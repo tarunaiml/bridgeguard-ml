@@ -24,6 +24,7 @@ export function Header() {
           {[
             ["/", "Workspace"],
             ["/prediction", "Evidence"],
+            ["/research", "Validation"],
             ["/monitoring", "Trends"],
             ["/simulation", "Simulator"],
             ["/data", "Data"],

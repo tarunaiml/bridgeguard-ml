@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import audit from "@/lib/inspectionCalibration.json";
+import { support } from "@/lib/research";
 import history from "@/lib/inspectionHistory.json";
 import { calibrated, type Study } from "@/lib/inspectionRisk";
 import { csv } from "@/components/Studio/field";
@@ -35,6 +36,9 @@ function Experiment({ id }: { id: Study }) {
   } catch {
     result = null;
   }
+  const reasons = result
+    ? support(result.outside, result.trainingExamples, result.imputedAge)
+    : [];
   const bands = [0, 0.25, 0.5, 0.75].map((low) => ({
     low,
     rows: m.test.filter(
@@ -237,7 +241,16 @@ function Experiment({ id }: { id: Study }) {
               />
             </label>
           )}
-          {result ? (
+          {result && reasons.length ? (
+            <div className="bg-warn" role="status">
+              <b>Individual estimate withheld</b>
+              <p>{reasons.join(" · ")}</p>
+              <small>
+                Historical scores remain in the audit table below so difficult
+                cases stay in the evaluation.
+              </small>
+            </div>
+          ) : result ? (
             <div className="bg-callout">
               <div className="bg-row">
                 <b>Calibrated estimate · research only</b>
@@ -250,6 +263,32 @@ function Experiment({ id }: { id: Study }) {
                 {fmt(result.raw)} · {result.trainingExamples} training records
                 for this form
               </small>
+              <details>
+                <summary>How the model reached this estimate</summary>
+                <p>
+                  Each term shifts the calibrated log odds relative to the
+                  training mean. Positive terms raise the estimate. These
+                  associations do not establish cause.
+                </p>
+                <div className="bg-row">
+                  Intercept <b>{result.explanation.intercept.toFixed(3)}</b>
+                </div>
+                {result.explanation.contributions.map(
+                  ({ feature, logOdds }) => (
+                    <div className="bg-row" key={feature}>
+                      {feature}
+                      <b>
+                        {logOdds > 0 ? "+" : ""}
+                        {logOdds.toFixed(3)}
+                      </b>
+                    </div>
+                  ),
+                )}
+                <small>
+                  Apply the logistic function to the sum to recover the
+                  probability.
+                </small>
+              </details>
               {result.imputedAge && (
                 <small>
                   Missing age replaced with training median of{" "}
@@ -370,6 +409,7 @@ export default function Page() {
           <span className="bg-kicker">India / Inspection evidence</span>
           <h1>Defects and deterioration</h1>
         </div>
+        <Link href="/research">Validation lab ↗</Link>
         <Link href="/materials">Field measurements ↗</Link>
         <Link href="/">Bridge workspace ↗</Link>
       </div>

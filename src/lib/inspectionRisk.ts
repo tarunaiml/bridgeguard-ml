@@ -117,8 +117,17 @@ export function calibrated(
     (sum, w, i) => sum + w * ((x[i] - m.mean[i]) / m.scale[i]),
     m.intercept,
   );
+  const names =
+    study === "defect"
+      ? ["Log age", "Log mean span", "Log span count", "Steel", "Prestressed"]
+      : ["Log age", "Log length", "Slab"];
+  const contributions = m.weights.map((w, i) => ({
+    feature: names[i],
+    logOdds: m.slope * w * ((x[i] - m.mean[i]) / m.scale[i]),
+  }));
   return {
     ...prior,
+    explanation: { intercept: m.slope * m.intercept + m.bias, contributions },
     structure,
     previous: prior.probability,
     raw: 1 / (1 + Math.exp(-z)),
