@@ -1,0 +1,168 @@
+{
+  "sources": [
+    {
+      "title": "CSIR-CRRI annual report 2017–18, pp. 58–59",
+      "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=69"
+    },
+    {
+      "title": "CRRI project list, p. 7",
+      "url": "https://crridom.gov.in/sites/default/files/staff-biodata/RKGARG-17-11-2021.pdf#page=7"
+    },
+    {
+      "title": "RITES prospectus filed with SEBI, p. 171",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2018/1530528252449.pdf#page=171"
+    },
+    {
+      "title": "Ministry of Railways, Rajya Sabha question 443, 9 December 2022",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "title": "NFR itemised works 2025–26, item 755 (mirror)",
+      "url": "https://railduniya.in/wp-content/uploads/2025/05/nfr.pdf#page=129"
+    }
+  ],
+  "evidence": [
+    {
+      "period": "2016-06-14",
+      "scope": "Project",
+      "kind": "Joint venture",
+      "note": "RITES and Geoconsult India agreed to work on monitoring and remedial designs over two monsoons.",
+      "source": "RITES prospectus filed with SEBI, p. 171",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2018/1530528252449.pdf#page=171"
+    },
+    {
+      "period": "2016-06 to 2018-01",
+      "scope": "230, 267, 365",
+      "kind": "Monitoring",
+      "note": "The review reported no significant pier settlement or positional movement and no observed pier tilt. This is a group summary.",
+      "source": "CSIR-CRRI annual report 2017–18, pp. 58–59",
+      "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=69"
+    },
+    {
+      "period": "2017-01",
+      "scope": "230, 267, 365",
+      "kind": "Joint inspection",
+      "note": "CRRI, railway, RITES and consultant representatives inspected the three sites.",
+      "source": "CSIR-CRRI annual report 2017–18, pp. 58–59",
+      "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=69"
+    },
+    {
+      "period": "2016-06 to 2018-01",
+      "scope": "267",
+      "kind": "Embankment",
+      "note": "Local slope deformation was reported away from the abutment. This finding concerns the approach slope.",
+      "source": "CSIR-CRRI annual report 2017–18, pp. 58–59",
+      "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=69"
+    },
+    {
+      "period": "2016-06 to 2018-01",
+      "scope": "365",
+      "kind": "Crack monitoring",
+      "note": "Changes of approximately 0.3 mm and 0.2 mm were reported for side walls near the abutment. No per-crack sequence was published.",
+      "source": "CSIR-CRRI annual report 2017–18, pp. 58–59",
+      "url": "https://crridom.gov.in/sites/default/files/publication/Ann-Rep-2017-18.pdf#page=69"
+    },
+    {
+      "period": "2018",
+      "scope": "Lumding–Badarpur",
+      "kind": "Recommendations",
+      "note": "The Ministry reported recommendations for 31 locations vulnerable to landslides or track settlement. No matching completion dates are supplied.",
+      "source": "Ministry of Railways, Rajya Sabha question 443, 9 December 2022",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "period": "2025–26",
+      "scope": "230",
+      "kind": "Works sanction",
+      "note": "Item 755 includes the Lumding approach and work at Bridge 196. The joint sanction was ₹8.65 crore. No completion date or separate cost for 230 is established.",
+      "source": "NFR itemised works 2025–26, item 755 (mirror)",
+      "url": "https://railduniya.in/wp-content/uploads/2025/05/nfr.pdf#page=129"
+    },
+    {
+      "period": "Undated project entry",
+      "scope": "Project",
+      "kind": "Report locator",
+      "note": "CNP 2256 appears beside the matching project title. The sponsor field lists PWD UP while CRRI’s annual report names RITES. Confirm the identifier with CRRI.",
+      "source": "CRRI project list, p. 7",
+      "url": "https://crridom.gov.in/sites/default/files/staff-biodata/RKGARG-17-11-2021.pdf#page=7"
+    }
+  ],
+  "spending": [
+    {
+      "year": "2015-16",
+      "crore": 0,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2016-17",
+      "crore": 0,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2017-18",
+      "crore": 0,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2018-19",
+      "crore": 1.82,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2019-20",
+      "crore": 2.16,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2020-21",
+      "crore": 16.5,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2021-22",
+      "crore": 0.75,
+      "period": "Full year",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    },
+    {
+      "year": "2022-23",
+      "crore": 108.71,
+      "period": "Through 28 Nov 2022",
+      "scope": "Lumding–Silchar section",
+      "url": "https://sansad.in/getFile/annex/258/AU443.pdf?source=pqars#page=2"
+    }
+  ],
+  "agency": [
+    {
+      "name": "CSIR-CRRI",
+      "id": "crri",
+      "url": "https://crridom.gov.in/en/right-information-cell",
+      "draft": "To the Public Information Officer, CSIR-CRRI\n\nSubject — Lumding–Silchar broad-gauge railway bridges 230, 267 and 365 in Assam\n\nI request electronic copies of existing records concerning these bridges. The 2017–18 annual report, printed pages 58–59, describes a joint January 2017 inspection and a review sponsored by RITES. A staff project list on page 7 gives CNP 2256 for a matching title but lists a different sponsor. Please check the title and bridge numbers if that reference does not match.\n\nPlease provide the final technical review, appendices, field notes, crack maps, instrument schedules and digital measurement tables held for this study, including the June 2016 to January 2018 monitoring period. Please include any later signed follow-up assessments held for these locations, with dates, component references and evidence of stability or progression. Please identify any existing record of the report number and handover to the sponsoring organisation.\n\nWhere available, please retain stable bridge, component and crack identifiers across the records. Native CSV or spreadsheet files are preferred for measurements. Please provide only non-sensitive, releasable extracts. Personal information and precise security-sensitive location details may be redacted. If the records are voluminous, a report index and details of how to inspect them would be helpful. I am requesting existing material and do not seek a new analysis.\n\nThank you."
+    },
+    {
+      "name": "RITES",
+      "id": "rites",
+      "url": "https://www.rites.com/RTI",
+      "draft": "To the Public Information Officer, RITES\n\nSubject — Lumding–Silchar broad-gauge railway bridges 230, 267 and 365 in Assam\n\nI request electronic copies of existing records concerning these bridges. The RITES prospectus records a 14 June 2016 agreement with Geoconsult India for monitoring vulnerable locations over two monsoons. CSIR-CRRI describes a January 2017 joint inspection of these three bridges in its 2017–18 report.\n\nPlease provide the bridge-specific monitoring annexes, original dated readings and baseline surveys from June 2016 to January 2018, including the individual crack gauges on the first reinforced concrete box at Bridge 365. Please include instrument IDs, calibration and zero references, units, observation times, temperature and load notes, reset or replacement logs, and the lookup between sensor IDs and marked cracks where held. Please include the final report, transmittal index, recommendations and any follow-up monitoring or maintenance records held through March 2023.\n\nWhere available, please retain stable bridge, component and crack identifiers across the records. Native CSV or spreadsheet files are preferred for measurements. Please provide only non-sensitive, releasable extracts. Personal information and precise security-sensitive location details may be redacted. If the records are voluminous, a report index and details of how to inspect them would be helpful. I am requesting existing material and do not seek a new analysis.\n\nThank you."
+    },
+    {
+      "name": "Northeast Frontier Railway",
+      "id": "nfr",
+      "url": "https://nfr.indianrailways.gov.in/connect/rti",
+      "draft": "To the Public Information Officer, Northeast Frontier Railway\n\nSubject — Lumding–Silchar broad-gauge railway bridges 230, 267 and 365 in Assam\n\nI request electronic copies of existing records concerning these bridges. Please route to the relevant engineering and bridge records office for Lumding Division. The CSIR-CRRI 2017–18 annual report describes the January 2017 joint inspection. The 2025–26 itemised works list mentions the Lumding approach to Bridge 230 in item 755.\n\nFor April 2015 through March 2023 please supply extracts from bridge registers, inspection books, dated crack charts, monsoon and special inspection reports, and maintenance registers for these three bridges. Please include records covering earlier treatment history if recorded in the registers. For Bridge 365 please include individual readings for each monitored side-wall crack and later signed engineer reviews. For Bridge 267 please distinguish slope works from structural repairs. Please include recorded periods of no work and actual repair start and completion dates for each affected component, including grouting, sealing, strengthening or replacement. Separately, please supply existing sanction, execution and completion extracts for item 755 concerning the Bridge 230 approach, identifying any renumbering.\n\nWhere available, please retain stable bridge, component and crack identifiers across the records. Native CSV or spreadsheet files are preferred for measurements. Please provide only non-sensitive, releasable extracts. Personal information and precise security-sensitive location details may be redacted. If the records are voluminous, a report index and details of how to inspect them would be helpful. I am requesting existing material and do not seek a new analysis.\n\nThank you."
+    }
+  ]
+}

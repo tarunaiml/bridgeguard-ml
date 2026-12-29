@@ -34,6 +34,7 @@ export default function Cracks() {
           <span className="bg-kicker">BridgeGuard ML / India</span>
           <h1>Crack history</h1>
         </div>
+        <Link href="/lumding">Lumding–Silchar study ↗</Link>
         <Link href="/follow-up">Dated measurements ↗</Link>
       </div>
       <div className="bg-warn">
