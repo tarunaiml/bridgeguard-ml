@@ -37,7 +37,7 @@ import {
 } from "./field";
 import { SurveyMap } from "./SurveyMap";
 import { BridgeScene } from "./BridgeScene";
-import { InspectionBrief, ReviewGrid } from "./InspectionBrief";
+import { InspectionBrief, ReviewGrid, localDay as today } from "./InspectionBrief";
 import { PhotoLab } from "./PhotoLab";
 import "./studio.css";
 const tabs = [
@@ -56,7 +56,7 @@ const icons = [
   ScanLine,
   Cloud,
 ];
-const today = () => new Date().toISOString().slice(0, 10);
+
 function result(e: Entry) {
   const v = deck(e);
   return v === null ? e.result || "" : pct(v) + " wide-crack score";

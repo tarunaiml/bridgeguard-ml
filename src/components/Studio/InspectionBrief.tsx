@@ -1,9 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { type Entry, type Bridge, score, pct } from "./field";
 import audit from "@/lib/portableStudy.json";
 
-function localDay() {
+function subscribeDay(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60000);
+  window.addEventListener("focus", refresh);
+  return () => {
+    window.clearInterval(timer);
+    window.removeEventListener("focus", refresh);
+  };
+}
+
+export function localDay() {
   const d = new Date();
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
     .toISOString()
@@ -19,7 +28,7 @@ export function InspectionBrief({
   entries: Entry[];
   print?: boolean;
 }) {
-  const [now] = useState(localDay);
+  const now = useSyncExternalStore(subscribeDay, localDay, () => "");
   const s = score(bridge);
   const past = entries.filter((e) => e.type !== "Reminder");
   const photos = entries.filter((e) => e.photo);
@@ -52,7 +61,7 @@ export function InspectionBrief({
       <div className="bg-row">
         <h3>Inspection summary</h3>
         <small>
-          {past.length} saved records · {now}
+          {past.length} saved records{now && " · " + now}
         </small>
       </div>
       <div className="bg-metrics">
