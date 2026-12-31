@@ -234,6 +234,32 @@ export function ScenarioRouter() {
                   </b>
                 </div>
                 <p>{rationale[result.mode]}</p>
+                <div className="bg-callout">
+                  <b>
+                    {result.mode === "fallback"
+                      ? "Fixed fallback"
+                      : result.ranking[0].score === result.ranking[1].score
+                        ? "Tied reference scores"
+                        : "Lead over " +
+                          result.ranking[1].name +
+                          " · " +
+                          (
+                            (result.ranking[0].score -
+                              result.ranking[1].score) *
+                            100
+                          ).toFixed(2) +
+                          " pp"}
+                  </b>
+                  <p>
+                    {result.mode === "fallback"
+                      ? "This scenario lacks matched evidence."
+                      : result.consensus === 4
+                        ? "All four candidates returned the same class."
+                        : "Candidates disagree. Review the comparison below."}{" "}
+                    Agreement and reference scores cannot quantify confidence on
+                    this bridge.
+                  </p>
+                </div>
               </>
             )}
             {message && <p role="alert">{message}</p>}
@@ -258,6 +284,10 @@ export function ScenarioRouter() {
                         {call(m.call)} · {m.score.toFixed(3)}
                       </span>
                     </div>
+                    <small>
+                      Recall {(m.recall * 100).toFixed(1)}% · Specificity{" "}
+                      {(m.specificity * 100).toFixed(1)}%
+                    </small>
                     <progress value={m.score} max={1} />
                   </div>
                 ))}

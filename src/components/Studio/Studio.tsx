@@ -37,6 +37,7 @@ import {
 } from "./field";
 import { SurveyMap } from "./SurveyMap";
 import { BridgeScene } from "./BridgeScene";
+import { InspectionBrief, ReviewGrid } from "./InspectionBrief";
 import { PhotoLab } from "./PhotoLab";
 import "./studio.css";
 const tabs = [
@@ -288,6 +289,7 @@ export function Studio() {
     }
   }
   async function add(rows: Entry[]) {
+    searchLog("");
     if (
       rows.some(
         (r) =>
@@ -310,6 +312,7 @@ export function Studio() {
     );
   }
   function select(x: Bridge) {
+    searchLog("");
     set({ ...data, current: x.id });
     move(0);
   }
@@ -324,6 +327,13 @@ export function Studio() {
     .sort((x, y) => x.date.localeCompare(y.date));
   const info =
     "Model score for a recorded girder defect. It cannot estimate collapse probability or certify safety.";
+  const [logSearch, searchLog] = useState("");
+  const matches = list.map((e) =>
+    [e.date, e.type, e.point, e.note, result(e)]
+      .join(" ")
+      .toLowerCase()
+      .includes(logSearch.trim().toLowerCase()),
+  );
   const timeline = list.map((e) => (
     <article key={e.id}>
       <div className="bg-row">
@@ -357,13 +367,17 @@ export function Studio() {
         </div>
       </div>
       {e.photo && (
-        <Image
-          alt={"Saved view of " + b.name}
-          width={260}
-          height={260}
-          unoptimized
-          src={e.photo}
-        />
+        <div className="bg-saved-view">
+          <Image
+            alt={"Saved view of " + b.name}
+            width={260}
+            height={260}
+            unoptimized
+            src={e.photo}
+            loading="eager"
+          />
+          <ReviewGrid result={e.result} />
+        </div>
       )}
       {e.width != null && (
         <p>
@@ -424,6 +438,7 @@ export function Studio() {
               className="bg-select"
               value={b.id}
               onChange={(e) => {
+                searchLog("");
                 set({ ...data, current: e.target.value });
                 tell("");
               }}
@@ -498,8 +513,19 @@ export function Studio() {
               <p>{info}</p>
               <details>
                 <summary>How accurate is this score?</summary>
-                <p>At the 50% cutoff, the Studio model matched {audit.geometry.studio.correct} of {audit.geometry.studio.n} held-out inspection records. It raised {audit.geometry.studio.fp} false alarms and missed {audit.geometry.studio.fn} defects. Always flagging matched 18 of 31.</p>
-                <p>These retrospective cases include related bridges and different inspection criteria. The percentage on the dial is an uncalibrated score. No failure outcomes were tested.</p>
+                <p>
+                  At the 50% cutoff, the Studio model matched{" "}
+                  {audit.geometry.studio.correct} of {audit.geometry.studio.n}{" "}
+                  held-out inspection records. It raised{" "}
+                  {audit.geometry.studio.fp} false alarms and missed{" "}
+                  {audit.geometry.studio.fn} defects. Always flagging matched 18
+                  of 31.
+                </p>
+                <p>
+                  These retrospective cases include related bridges and
+                  different inspection criteria. The percentage on the dial is
+                  an uncalibrated score. No failure outcomes were tested.
+                </p>
                 <a href="/portable">Compare the separate geometry models ↗</a>
               </details>
               {s?.outside && (
@@ -520,6 +546,7 @@ export function Studio() {
               )}
             </section>
           </div>
+          <InspectionBrief bridge={b} entries={list} />
           <Outlook bridge={b} entries={list} key={b.id} />
           <div className="bg-stats">
             {[
@@ -825,7 +852,28 @@ export function Studio() {
             >
               Export log CSV
             </button>
-            {list.length ? timeline : <p>No local entries yet.</p>}
+            {list.length > 0 && (
+              <label>
+                Search this log
+                <input
+                  type="search"
+                  value={logSearch}
+                  onChange={(e) => searchLog(e.target.value)}
+                  placeholder="Date, type, note or result"
+                />
+                <small>Exports and reports include the full log.</small>
+              </label>
+            )}
+            {!list.length ? (
+              <p>No local entries yet.</p>
+            ) : matches.some(Boolean) ? (
+              timeline.filter((_, i) => matches[i])
+            ) : (
+              <p role="status">
+                No matching records.{" "}
+                <button onClick={() => searchLog("")}>Clear search</button>
+              </p>
+            )}
           </section>
         </div>
       )}
@@ -942,7 +990,19 @@ export function Studio() {
         <p>
           {b.finding} {b.source}
         </p>
-        {timeline}
+        <InspectionBrief bridge={b} entries={list} print />
+        <h2>Inspection history</h2>
+        {list.some((e) => e.photo) && (
+          <p>
+            Outlined cells show where the classifier focused. Confirm each
+            finding visually. The model assigns a damage type even on intact
+            images.
+          </p>
+        )}
+        {list.length ? timeline : <p>No local inspection entries.</p>}
+        <p>
+          BridgeGuard ML · Software screening only · Engineering review required
+        </p>
       </div>
     </section>
   );

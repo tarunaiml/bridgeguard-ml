@@ -1,3 +1,89 @@
+.bg-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+}
+.bg-metrics > div {
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  background: var(--soft);
+  display: grid;
+  gap: 4px;
+}
+.bg-brief p,
+.bg-studio article {
+  overflow-wrap: anywhere;
+}
+.bg-saved-view {
+  position: relative;
+  width: min(100%, 340px);
+  height: fit-content;
+}
+.bg-saved-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.bg-review-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  pointer-events: none;
+}
+.bg-review-grid b {
+  border: 2px solid #ffcd46;
+  box-shadow: 0 0 0 1px #16243b;
+  color: white;
+  background: #122c4599;
+  font-size: 11px;
+  overflow: hidden;
+}
+@media print {
+  .bg-report {
+    font-size: 10pt;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .bg-report h1 {
+    border-bottom: 3px solid #087e76;
+    padding-bottom: 10px;
+    font-size: 18pt;
+  }
+  .bg-report .bg-brief {
+    margin: 12px 0;
+    border: 1px solid #c6d3dc;
+    background: white;
+    break-inside: avoid;
+  }
+  .bg-report .bg-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bg-report .bg-metrics div {
+    background: white;
+  }
+  .bg-report article {
+    break-inside: avoid;
+    border-top: 1px solid #c6d3dc;
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .bg-report .bg-saved-view {
+    width: 230px;
+  }
+  .bg-report .bg-review-grid b {
+    background: #fff9;
+    border-color: #dd7200;
+    print-color-adjust: exact;
+  }
+  .bg-report h2,
+  .bg-report h3 {
+    break-after: avoid;
+  }
+}
+
 .guard {
   background: #0c233b;
   color: white;

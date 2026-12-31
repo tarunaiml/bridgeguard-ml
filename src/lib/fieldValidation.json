@@ -1,0 +1,142 @@
+{
+  "bridge": {
+    "control_intersection": [],
+    "variation": {
+      "score": {
+        "brier": 0.25759637934686525,
+        "fp": 2,
+        "fn": 1
+      },
+      "baseline": {
+        "brier": 0.25,
+        "fp": 2,
+        "fn": 0
+      },
+      "fewest_fp_at_zero_misses_pooled": 2,
+      "outside": 4
+    },
+    "levels": {
+      "score": {
+        "brier": 0.2638757605700939,
+        "fp": 2,
+        "fn": 2
+      },
+      "baseline": {
+        "brier": 0.25,
+        "fp": 2,
+        "fn": 0
+      },
+      "fewest_fp_at_zero_misses_pooled": 2,
+      "outside": 4
+    },
+    "spread": {
+      "score": {
+        "brier": 0.24504709567175803,
+        "fp": 2,
+        "fn": 1
+      },
+      "baseline": {
+        "brier": 0.25,
+        "fp": 2,
+        "fn": 0
+      },
+      "fewest_fp_at_zero_misses_pooled": 2,
+      "outside": 3
+    },
+    "unfiltered": {
+      "score": {
+        "brier": 0.26249824046135756,
+        "fp": 2,
+        "fn": 2
+      },
+      "baseline": {
+        "brier": 0.25,
+        "fp": 2,
+        "fn": 0
+      },
+      "fewest_fp_at_zero_misses_pooled": 2,
+      "outside": 4
+    },
+    "include_disputed": {
+      "score": {
+        "brier": 0.2822473250760776,
+        "fp": 1,
+        "fn": 2
+      },
+      "baseline": {
+        "brier": 0.27222222222222225,
+        "fp": 1,
+        "fn": 2
+      },
+      "fewest_fp_at_zero_misses_pooled": 3,
+      "outside": 4
+    },
+    "permutation_losses": [
+      0.25759637934686525, 0.24266709497755018, 0.24266709497755024,
+      0.25759637934686525
+    ],
+    "decision": "research only"
+  },
+  "span": {
+    "paired": {
+      "prior": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.25106837606837606,
+        "severe": 10,
+        "missed": 10,
+        "false_alerts": 0
+      },
+      "hammer": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.2664680813514352,
+        "severe": 10,
+        "missed": 10,
+        "false_alerts": 2
+      },
+      "ultrasound": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.2695741440947827,
+        "severe": 10,
+        "missed": 10,
+        "false_alerts": 2
+      },
+      "combined": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.2917134475788172,
+        "severe": 10,
+        "missed": 10,
+        "false_alerts": 4
+      }
+    },
+    "zone": {
+      "prior": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.2500240384615384,
+        "severe": 10,
+        "missed": 10,
+        "false_alerts": 0
+      },
+      "hammer": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.26195941729376443,
+        "severe": 10,
+        "missed": 10,
+        "false_alerts": 0
+      },
+      "ultrasound": {
+        "diagnostic_false_alerts_if_no_misses": 13,
+        "brier": 0.254990158831795,
+        "severe": 10,
+        "missed": 8,
+        "false_alerts": 4
+      },
+      "combined": {
+        "diagnostic_false_alerts_if_no_misses": 16,
+        "brier": 0.2690663965097396,
+        "severe": 10,
+        "missed": 8,
+        "false_alerts": 5
+      }
+    }
+  }
+}

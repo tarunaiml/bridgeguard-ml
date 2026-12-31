@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, ScanLine } from "lucide-react";
+import { focusAreas, photoReview } from "@/lib/photoReview";
 import { pct } from "./field";
 
 type Output = { data: Float32Array };
@@ -76,12 +77,9 @@ async function infer(canvas: HTMLCanvasElement) {
       0,
     ),
   );
-  const peak = Math.max(...cells),
-    best = cells.indexOf(peak);
-  const location =
-    peak > 0
-      ? String.fromCharCode(65 + (best % 7)) + (1 + Math.floor(best / 7))
-      : "none";
+  const peak = Math.max(...cells);
+  if (!Number.isFinite(p) || !Number.isFinite(peak))
+    throw Error("Invalid photo output.");
   const label =
     (p >= m.threshold ? "Crack" : "Concrete loss") +
     " · crack score " +
@@ -89,7 +87,10 @@ async function infer(canvas: HTMLCanvasElement) {
     " · cutoff " +
     pct(m.threshold);
   return {
-    label: label + " · strongest region " + location,
+    label,
+    score: p,
+    crack: p >= m.threshold,
+    threshold: m.threshold,
     cells: cells.map((v) => (peak > 0 ? Math.max(0, v / peak) : 0)),
   };
 }
@@ -107,6 +108,57 @@ export function PhotoLab({
     [note, annotate] = useState("");
   const [cells, map] = useState<number[]>([]);
   const [crop, adjust] = useState([1, 50, 50]);
+  const [overlay, toggle] = useState(true);
+  const areas = focusAreas(cells);
+  async function classify() {
+    run(true);
+    fail("");
+    map([]);
+    show("");
+    toggle(true);
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 224;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(preview.current!, 0, 0, 224, 224);
+      const first = await infer(canvas);
+      ctx.setTransform(-1, 0, 0, 1, 224, 0);
+      ctx.drawImage(preview.current!, 0, 0, 224, 224);
+      const flipped = await infer(canvas);
+      const same = first.crack === flipped.crack;
+      const review = photoReview(first.cells, flipped.cells, same);
+      const margin = Math.abs(first.score - first.threshold) * 100;
+      show(
+        first.label +
+          " · " +
+          margin.toFixed(1) +
+          " pp from cutoff · mirrored score " +
+          pct(flipped.score) +
+          (same
+            ? " · Both views agree"
+            : " · Views disagree — review manually") +
+          " · Review cells " +
+          (review.areas.map((a) => a.id).join(", ") || "none") +
+          " · Crop " +
+          crop[0] +
+          "× (" +
+          crop[1] +
+          "%, " +
+          crop[2] +
+          "%)",
+      );
+      map(review.cells);
+    } catch (err) {
+      ready = undefined;
+      fail(
+        err instanceof Error
+          ? err.message
+          : "Model unavailable. Retry with a network connection.",
+      );
+    } finally {
+      run(false);
+    }
+  }
   const preview = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (!image || !preview.current) return;
@@ -136,6 +188,7 @@ export function PhotoLab({
     show("");
     map([]);
     confirm(false);
+    annotate("");
     set(undefined);
     adjust([1, 50, 50]);
     try {
@@ -185,7 +238,7 @@ export function PhotoLab({
             className="bg-photo"
             style={{ display: "block" }}
           />
-          {cells.length > 0 && (
+          {overlay && cells.length > 0 && (
             <div
               aria-label="Class activation map"
               style={{
@@ -198,24 +251,40 @@ export function PhotoLab({
             >
               {cells.map((v, i) => (
                 <span
+                  title={
+                    String.fromCharCode(65 + (i % 7)) + (1 + Math.floor(i / 7))
+                  }
                   key={i}
                   style={{
                     background: "rgba(255,92,0," + v * 0.55 + ")",
-                    border:
-                      v === 1 ? "3px solid #fef08a" : "1px solid #ffffff22",
+                    border: areas.some((a) => a.x + 7 * a.y === i)
+                      ? "2px solid #fef08a"
+                      : "1px solid #ffffff22",
+                    color: "white",
+                    fontWeight: 800,
+                    fontSize: 12,
+                    textShadow: "0 1px 3px black",
+                    overflow: "hidden",
                   }}
-                />
+                >
+                  {areas.find((a) => a.x + 7 * a.y === i)?.id}
+                </span>
               ))}
             </div>
           )}
         </div>
         {cells.length > 0 && (
-          <small>
-            Orange marks regions supporting the predicted class. Yellow outlines
-            the strongest positive region, if any. Columns A–G run left to right
-            and rows 1–7 from top to bottom. These are model cues, not verified
-            damage boundaries. The gallery saves the clean view and region ID.
-          </small>
+          <>
+            <button type="button" onClick={() => toggle(!overlay)}>
+              {overlay ? "Show clean photo" : "Show review cells"}
+            </button>
+            <small>
+              Orange shows model support. Outlines mark up to three separated
+              peaks on a 7 × 7 grid. Columns A–G run left to right, rows 1–7 top
+              to bottom. These cues cannot measure cracks. The gallery stores
+              the clean crop and review coordinates.
+            </small>
+          </>
         )}
         {image &&
           ["Zoom", "Horizontal position", "Vertical position"].map(
@@ -260,42 +329,33 @@ export function PhotoLab({
             disabled={busy || !image}
             onChange={(e) => {
               confirm(e.target.checked);
+              if (e.target.checked) void classify();
               show("");
               map([]);
             }}
           />
-          I can see cracking or concrete loss in this region.
+          I can see cracking or concrete loss in this region. Check to analyse
+          automatically.
         </label>
         <button
           className="bg-primary"
           disabled={busy || !confirmed || !image}
-          onClick={async () => {
-            run(true);
-            fail("");
-            try {
-              const canvas = document.createElement("canvas");
-              canvas.width = canvas.height = 224;
-              canvas
-                .getContext("2d")!
-                .drawImage(preview.current!, 0, 0, 224, 224);
-              const prediction = await infer(canvas);
-              show(prediction.label);
-              map(prediction.cells);
-            } catch (err) {
-              ready = undefined;
-              fail(
-                err instanceof Error
-                  ? err.message
-                  : "Model unavailable. Retry with a network connection.",
-              );
-            } finally {
-              run(false);
-            }
-          }}
+          onClick={classify}
         >
           {busy ? "Processing…" : "Classify this region"}
         </button>
-        {result && <p className="bg-callout">{result}</p>}
+        {result && (
+          <>
+            <p role="status" className="bg-callout">
+              {result}
+            </p>
+            <small>
+              Scores reflect the two damage types. We compare the crop with its
+              mirror and combine maps only when the labels agree. Agreement does
+              not establish accuracy.
+            </small>
+          </>
+        )}
         {error && <p role="alert">{error}</p>}
         <label>
           Inspection notes
