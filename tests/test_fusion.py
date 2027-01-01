@@ -50,3 +50,22 @@ class FusionStudy(unittest.TestCase):
             self.assertIsNone(m['fp'])
             self.assertEqual(m['miss'],0)
             self.assertAlmostEqual(m['brier'],sum((1-r[key])**2 for r in cases)/8)
+
+    def test_exhaustive_pairing(self):
+        from ml.photo_pairing import pairing_report
+        check=pairing_report()
+        saved=json.loads((ROOT/'src/lib/photoPairing.json').read_text())
+        self.assertEqual(check['assignments'],24*5040)
+        self.assertEqual(check['asGood'],47815)
+        self.assertEqual(check,saved)
+        self.assertEqual(sum(len(b['sites'])*(len(b['sites'])-1) for b in check['blocks']),54)
+        self.assertTrue(all(min(row) >= .5 for b in check['blocks'] for row in b['scores']))
+        # Independent verification of the permutation mean by averaging each row.
+        study=json.loads((ROOT/'src/lib/fusionStudy.json').read_text())
+        targets={r['site']:r for r in study['cases'] if r['group']=='Holdout'}
+        errors=[]
+        for b in check['blocks']:
+            for s,row in zip(b['sites'],b['scores'],strict=True):
+                self.assertEqual(b['region'],targets[s]['region'])
+                errors.append(np.mean((np.array(row)-targets[s]['label'])**2))
+        self.assertAlmostEqual(float(np.mean(errors)),check['mean'])

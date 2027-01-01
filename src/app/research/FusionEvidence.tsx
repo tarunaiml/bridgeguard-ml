@@ -1,4 +1,5 @@
 "use client";
+import { PairingCheck } from "./PairingCheck";
 import { useState } from "react";
 import { csv } from "@/components/Studio/field";
 import study from "@/lib/fusionStudy.json";
@@ -54,6 +55,7 @@ export function FusionEvidence() {
           : external
           ? " These cases were selected for known damage. False alarms cannot be measured here, and the baseline scored better."
           : " Its small score improvement over records alone removed no false alarms. All three sites without a recorded girder defect were flagged."}</p>
+      {group === "Holdout" && <PairingCheck />}
       <details>
         <summary>Inspect individual scores and sources</summary>
         <p>The 1–6 panel number counts photos from the top left in reading order. Labels describe the inspected structure. A defect may be outside the selected view. Scores are uncalibrated.</p>

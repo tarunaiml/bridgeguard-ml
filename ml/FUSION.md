@@ -32,3 +32,9 @@ The reports cover Rewa to Hanumana (VEPL), Vadodara to Kim (VKEPL), Darah to Jha
 For verification, run `python ml/replicate_fusion.py` using the cached features. To extract again, pass a directory with nxt-VEPL.pdf, nxt-VKEPL.pdf, nxt-DJHPL.pdf and svbtc.pdf from the report URLs in src/lib/fusionReplication.json. The script checks the four PDFs by SHA-256. Test with `python -m unittest discover -s tests -p test_fusion.py`.
 
 All eight have findings and seven have fewer spans than any training example. All four methods flagged every case. Brier loss was 0.0227 combined, 0.0255 geometry, 0.1933 image and 0.0331 prevalence. No false alarm rate can be estimated. No learning on these cases or threshold optimization is justified.
+
+## Photo pairing diagnostic
+
+Run `python ml/photo_pairing.py` after reproducing the frozen model. For each of the 11 held-out JICA records, keep its geometry fixed and substitute each view from its own state. The script verifies original scores against fusionStudy.json before forming 4! × 7! = 120,960 assignments using each photo exactly once. This is an exploratory within-state check of a fixed classifier. It neither trains a model nor searches for a cutoff. The 54 single substitutions exclude 11 correct pairs. Every one retained the alert at 0.50.
+
+Original Brier was 0.195506 and the mean over all assignments was 0.198028. In 47,815 assignments including the identity, error was no larger than with the original pairs (tolerance 1e-12). The rank is descriptive. Bridge photos may differ systematically by geometry, visibility, camera angle and site condition even within one state. The comparison cannot establish causation or substitute for more healthy sites. It shows that current alert decisions on these sites do not distinguish correctly paired images from other images in the same state.
