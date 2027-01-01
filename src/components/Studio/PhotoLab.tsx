@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, ScanLine } from "lucide-react";
 import { focusAreas, photoReview } from "@/lib/photoReview";
-import { pct } from "./field";
+import { pct, type Bridge } from "./field";
+import { screenGirder, screeningNote, type Screen } from "@/lib/fusion";
+import { GirderScreen } from "./GirderScreen";
 
 type Output = { data: Float32Array };
 type Session = {
@@ -34,7 +36,7 @@ async function load() {
   });
   return { net, ort };
 }
-async function infer(canvas: HTMLCanvasElement) {
+async function encode(canvas: HTMLCanvasElement) {
   const rgb = canvas.getContext("2d")!.getImageData(0, 0, 224, 224).data;
   const n = 224 * 224,
     x = new Float32Array(n * 3);
@@ -51,12 +53,17 @@ async function infer(canvas: HTMLCanvasElement) {
   }
   if (sq / n - (avg / n) ** 2 < 16)
     throw Error("Too little contrast. Try a clearer photograph.");
-  const [{ net, ort }, { default: study }] = await Promise.all([
-    (ready ??= load()),
-    import("@/lib/upgradeStudy.json"),
-  ]);
+  const { net, ort } = await (ready ??= load());
   const tensor = new ort.Tensor("float32", x, [1, 3, 224, 224]);
   const outputs = await net.run({ [net.inputNames[0]]: tensor });
+  return outputs;
+}
+
+async function infer(canvas: HTMLCanvasElement) {
+  const [outputs, { default: study }] = await Promise.all([
+    encode(canvas),
+    import("@/lib/upgradeStudy.json"),
+  ]);
   const z = outputs["472"].data,
     spatial = outputs["463"].data;
   const norm = Math.hypot(...z),
@@ -96,8 +103,9 @@ async function infer(canvas: HTMLCanvasElement) {
 }
 
 export function PhotoLab({
-  save,
+  save, bridge,
 }: {
+  bridge: Bridge;
   save: (photo: string, result: string, note: string) => Promise<void>;
 }) {
   const [image, set] = useState<ImageBitmap>(),
@@ -110,6 +118,29 @@ export function PhotoLab({
   const [crop, adjust] = useState([1, 50, 50]);
   const [overlay, toggle] = useState(true);
   const areas = focusAreas(cells);
+  const [screen, setScreen] = useState<Screen>();
+  async function reviewBridge() {
+    if (!image || busy) return;
+    setScreen(undefined);
+    fail("");
+    run(true);
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 224;
+      const ctx = canvas.getContext("2d")!;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(image, 0, 0, 224, 224);
+      const [outputs, {default: model}] = await Promise.all([
+        encode(canvas), import("@/lib/fusionModel.json"),
+      ]);
+      setScreen(screenGirder(model, outputs["472"].data, bridge.length, bridge.spans));
+    } catch (err) {
+      ready = undefined;
+      fail(err instanceof Error ? err.message : "Screen unavailable.");
+    } finally {
+      run(false);
+    }
+  }
   async function classify() {
     run(true);
     fail("");
@@ -183,6 +214,8 @@ export function PhotoLab({
   useEffect(() => () => image?.close(), [image]);
   async function upload(file?: File) {
     if (!file) return;
+    setScreen(undefined);
+    set(undefined);
     run(true);
     fail("");
     show("");
@@ -303,6 +336,7 @@ export function PhotoLab({
                   disabled={busy}
                   value={crop[i]}
                   onChange={(e) => {
+                    setScreen(undefined);
                     confirm(false);
                     adjust(crop.map((v, k) => (i === k ? +e.target.value : v)));
                     show("");
@@ -312,6 +346,18 @@ export function PhotoLab({
               </label>
             ),
           )}
+        <hr />
+        <span className="bg-kicker">Research only · Concrete girders</span>
+        <h3>Photo + inspection record</h3>
+        <p>{bridge.name} · {bridge.length} m · {bridge.spans} spans</p>
+        <p>Use a side or underside view of this concrete bridge. The model screens for a recorded girder defect across the bridge. It uses the full photo, length and span count.</p>
+        <p className="bg-warn">It flagged all three comparison sites with no recorded girder defect. Do not use this score to make safety decisions.</p>
+        <button disabled={!image || busy || crop[0] !== 1} onClick={reviewBridge}>
+          Run multimodal screen
+        </button>
+        {crop[0] !== 1 && <small>Return zoom to 1× to screen the full photo.</small>}
+        {screen && <GirderScreen result={screen} />}
+        <a href="/research#multimodal">See held-out bridges and model comparisons ↗</a>
       </div>
       <div className="bg-panel">
         <h3>
@@ -372,7 +418,7 @@ export function PhotoLab({
             try {
               await save(
                 preview.current!.toDataURL("image/jpeg", 0.86),
-                result,
+                [result, screen && screeningNote(screen, bridge.length, bridge.spans)].filter(Boolean).join(" · "),
                 note,
               );
             } finally {

@@ -529,3 +529,26 @@
     background: var(--soft);
   }
 }
+
+.bg-fusion {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.bg-driver {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: 88px 1fr 60px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.bg-driver b { text-align: right; }
+.bg-track {
+  position: relative;
+  background: linear-gradient(to right, transparent 49%, currentColor 49% 51%, transparent 51%), #8097ab30;
+  height: 10px;
+}
+.bg-track i { position: absolute; height: 100%; background: var(--accent); }
+#multimodal { scroll-margin-top: 90px; }

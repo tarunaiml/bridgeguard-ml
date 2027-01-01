@@ -8,6 +8,7 @@ import catalog from "@/lib/passageScenarios.json";
 import { classify, summarize, support } from "@/lib/research";
 import { csv, download } from "@/components/Studio/field";
 import "@/components/Studio/studio.css";
+import { FusionEvidence } from "./FusionEvidence";
 import { FieldEvidence } from "./FieldEvidence";
 import External from "./External";
 import "./research.css";
@@ -358,6 +359,7 @@ export default function Research() {
           </div>
         </section>
       </div>
+      <FusionEvidence />
       <FieldEvidence />
       <External key={id} id={id} />
       <details className="bg-panel">

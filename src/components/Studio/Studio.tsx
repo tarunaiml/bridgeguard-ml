@@ -879,7 +879,8 @@ export function Studio() {
       )}
       {tab === 4 && (
         <PhotoLab
-          key={b.id}
+          bridge={b}
+          key={[b.id,b.length,b.spans].join(":")}
           save={async (photo, result, note) => {
             await add([
               {
