@@ -34,3 +34,19 @@ class FusionStudy(unittest.TestCase):
             self.assertEqual(a['site'],b['site'])
             for k in scores:
                 self.assertAlmostEqual(a[k],b[k],places=6)
+
+    def test_frozen_four_state_replay(self):
+        from ml.replicate_fusion import audit
+        result=audit()
+        saved=json.loads((ROOT/'src/lib/fusionReplication.json').read_text())
+        cases=result['cases']
+        self.assertEqual(len({r['site'] for r in cases}),8)
+        self.assertEqual(len({r['source'] for r in cases}),4)
+        self.assertEqual(sum(r['outside'] for r in cases),7)
+        for a,b in zip(cases,saved['cases'],strict=True):
+            self.assertEqual(a['site'],b['site'])
+            self.assertAlmostEqual(a['combined'],b['combined'],places=7)
+        for key,m in result['results'].items():
+            self.assertIsNone(m['fp'])
+            self.assertEqual(m['miss'],0)
+            self.assertAlmostEqual(m['brier'],sum((1-r[key])**2 for r in cases)/8)
